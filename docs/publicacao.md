@@ -73,6 +73,8 @@ O [ensaio](../tests/compose/run.js) substitui credenciais, usa `.env.example`, p
 
 Com Buildx disponível, o mesmo ensaio publica as imagens em um registro Docker temporário em loopback, resolve os digests, simula a API de releases e executa o deploy no projeto isolado. Confere a imagem de cada container e a persistência após a troca. Os [testes do fluxo](../tests/release.test.js) cobrem também a escolha de versão, imagens pendentes, manifesto inválido e falhas de download e atualização. Não são necessárias credenciais do GitHub nem do GHCR.
 
+Antes de publicar imagens no GHCR, o CI exige que os [links do catálogo](../tests/launch.test.js) e as [URLs de abertura enviadas à Bot API simulada](../tests/compose/launch.js) passem nos testes. O ensaio verifica host e caminho HTTPS, exige o HTML do jogo correto, carrega JavaScript e CSS e usa o código uma única vez. Repete a abertura após o deploy por digest. As requisições vão ao Caddy local. A validação não confirma DNS público, certificado, configuração privada do servidor nem cadastro no BotFather.
+
 ## Inventário e destino
 
 Os nomes abaixo são os padrões dos arquivos anteriores. Confirme no host os mounts reais com `docker inspect --format '{{range .Mounts}}{{println .Name .Destination}}{{end}}' CONTAINER` e ajuste cada variável `<SERVIÇO>_DATA_VOLUME` no novo `.env`. Não use o antigo `FLIPERAMA_DATA_VOLUME` nos serviços novos. Todos os caminhos são relativos a `/data`.

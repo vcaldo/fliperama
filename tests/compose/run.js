@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deploy } from '../../tools/deploy.mjs'
 import { buildServices, pushImages, resolveImages } from '../../tools/images.mjs'
+import { destinations, verifyLaunch } from './launch.js'
 
 const project = 'ensaio-' + randomUUID()
-const games = ['hugatto', 'tabelinha', 'piruckle', 'vestiario']
+const games = Object.keys(destinations)
 const services = ['bot', ...games]
 const tmp = mkdtempSync(join(tmpdir(), project))
 const env = { ...process.env }
@@ -96,7 +97,6 @@ function http(game, path, body, headers = {}, target = proxy) {
 const webhook = '/api/telegram/webhook'
 const auth = { 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
 const update = async data => assert.equal((await http('hugatto', webhook, data, auth)).status, 200)
-const paths = { hugatto: '/games/hugatto', tabelinha: '', vestiario: '/games/vestiario', piruckle: '/games/piruckle' }
 const cookies = {}
 let id = 0
 const commands = {}
@@ -110,9 +110,6 @@ async function verifyRouting() {
     assert.equal((await http(game, '/healthz')).status, 200)
     assert.equal((await http(game, '/internal/launch', {})).status, 404)
     assert.equal((await http(game, webhook, {})).status, game === 'hugatto' ? 403 : 404)
-    const page = await http(game, paths[game] + (game === 'tabelinha' ? '/' : '/telegram'))
-    assert.equal(page.status, 200, game)
-    assert.match(page.text, /<title>/i)
     const direct = port(game)
     const endpoint = game === 'piruckle' ? '/internal/launch' : webhook
     assert.equal((await http(game, endpoint, {}, {}, direct)).status, 403)
@@ -127,21 +124,21 @@ async function play(game) {
   commands[game] = { update_id: ++id, message: { text: '/' + game + '@fliperamagamesbot', chat: { type: 'group', id: -1 } } }
   await update(commands[game])
   await update({ update_id: ++id, callback_query: { id: String(id), game_short_name: game, from: { id: 101, first_name: 'Teste' } } })
-  const [send, answer] = calls(game)
+  const [send, answer] = calls(game).slice(-2)
   assert.equal(send.method, 'sendGame')
   assert.equal(send.game_short_name, game)
   assert.equal(answer.method, 'answerCallbackQuery')
-  const url = new URL(answer.url)
-  assert.equal(url.origin, 'https://' + game + '.dibre.fun')
-  assert.equal(url.pathname, paths[game] + (game === 'tabelinha' ? '/' : '/telegram'))
-  const code = new URLSearchParams(url.hash.slice(1)).get('code')
-  const path = paths[game] + '/api/telegram/session'
-  const response = await http(game, path, { code })
-  assert.equal(response.status, 200)
+  assert.equal(answer.callback_query_id, String(id))
+  const { origin, code } = await verifyLaunch(game, answer.url, http)
+  const path = destinations[game].mount + '/api/telegram/session'
+  const exchange = () => http(game, path, { code }, { Origin: origin })
+  const response = await exchange()
+  assert.equal(response.status, 200, game + ' — falha ao iniciar sessão pelo Telegram')
   cookies[game] = { Cookie: response.headers['set-cookie'][0].split(';')[0] }
-  assert.equal((await http(game, path, { code })).status, 401)
+  assert.equal((await exchange()).status, 401)
+  console.log(game + ' — URL do Telegram, HTML, JS, CSS e sessão OK')
 }
-const scores = (game, body) => http(game, paths[game] + '/api/telegram/scores', body, cookies[game])
+const scores = (game, body) => http(game, destinations[game].mount + '/api/telegram/scores', body, cookies[game])
 let started = false
 try {
   const endpoint = docker('context', 'inspect', '--format', '{{.Endpoints.docker.Host}}')
@@ -151,6 +148,9 @@ try {
   const prod = JSON.parse(compose(['compose.prod.yaml'], 'config', '--format', 'json'))
   const model = JSON.parse(local('config', '--format', 'json'))
   assert.equal(model.name, project)
+  assert.deepEqual(prod.services.bot.environment.TELEGRAM_REMOTE_GAMES.split(',').sort(),
+    games.filter(game => game !== 'piruckle').map(game => game + '=http://' + game + ':8080').sort(),
+    'Destinos do bot incompatíveis com os serviços testados')
   assert.deepEqual(Object.keys(model.volumes).sort(), [...services].sort())
   for (const name of services) {
     assert.ok(!prod.services[name].ports && 'proxy' in prod.services[name].networks)
@@ -180,7 +180,7 @@ try {
     const target = game === 'piruckle' ? 'bot' : game
     local('exec', '-T', target, 'test', '!', '-e', '/tmp/calls')
     if (game !== 'piruckle') {
-      const session = await http(game, paths[game] + '/api/telegram/session', undefined, cookies[game])
+      const session = await http(game, destinations[game].mount + '/api/telegram/session', undefined, cookies[game])
       assert.equal(JSON.parse(session.text).name, 'Teste')
     }
   }
@@ -188,6 +188,8 @@ try {
   assert.match((await scores('vestiario')).text, /"best":3/)
   assert.match((await scores('tabelinha')).text, /"name":"Teste"/)
   assert.equal((await daily()).text, before.text)
+  // Repeat with fresh callbacks on the images pulled by digest, after checking old sessions.
+  for (const game of games) await play(game)
   local('stop', 'bot', 'hugatto', 'tabelinha')
   // Exercise the rollback and split on actual SQLite files from the game images.
   docker('run', '--rm', '--network', 'none', '--user', '1000:1000',
