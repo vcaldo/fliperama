@@ -9,6 +9,7 @@ const code = 'x'.repeat(43)
 const sizes = [
   { width: 1366, height: 768 }, { width: 390, height: 844 }, { width: 844, height: 390 },
   { width: 375, height: 375 }, { width: 320, height: 568 }, { width: 568, height: 320 },
+  { width: 500, height: 490 },
 ]
 const phase = (page, value) => expect(page.locator('#game')).toHaveAttribute('data-phase', value)
 
@@ -55,13 +56,27 @@ async function layout(page) {
       bars: ['speed-meter', 'angle-meter'].map(id => {
         const bar = rect(id)
         const target = document.querySelector('#' + id + ' .target').getBoundingClientRect()
-        return [bar.width > bar.height, Math.abs(bar.x + bar.width / 2 - target.x - target.width / 2) < .5 &&
-          Math.abs(bar.y + bar.height / 2 - target.y - target.height / 2) < .5]
+        const marker = document.querySelector('#' + id + ' .marker').getBoundingClientRect()
+        return {
+          width: bar.width, height: bar.height,
+          centered: Math.abs(bar.x + bar.width / 2 - target.x - target.width / 2) < .5 &&
+            Math.abs(bar.y + bar.height / 2 - target.y - target.height / 2) < .5,
+          travel: marker.x + marker.width / 2 - bar.x,
+        }
       }),
     }
   })
   expect(values).toMatchObject({ stacked: true, inside: true })
-  if (await page.locator('#throw-controls').isVisible()) expect(values.bars).toEqual([[true, true], [false, true]])
+  if (await page.locator('#throw-controls').isVisible()) {
+    const [speed, angle] = values.bars
+    for (const bar of values.bars) {
+      expect(bar.width).toBeGreaterThan(4 * bar.height)
+      expect(bar.centered).toBe(true)
+    }
+    expect(speed.width).toBeCloseTo(angle.width, 1)
+    expect(speed.height).toBeCloseTo(angle.height, 1)
+    if (await page.locator('#angle').isEnabled()) expect(speed.travel).toBeCloseTo(angle.travel, 1)
+  }
 }
 
 test.beforeEach(async ({ page }) => {
@@ -201,12 +216,16 @@ test('as barras, o mapa e o voo por várias pontes sobrevivem à rotação', asy
   await expect(page.locator('#speed')).toHaveClass(/locked/)
   await tick(page, 275)
   await expect(page.locator('#angle-meter')).toHaveAttribute('aria-valuenow', '50')
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await layout(page)
+  }
   await page.click('#angle')
   await tick(page, 400)
   await phase(page, 'flight')
   await expect(page.locator('#speech')).toHaveText('botou na chapa?')
   await expect(page.locator('#receiver')).toHaveText('Bobeto')
-  await tick(page, 6000)
+  await tick(page, 4800)
   for (const size of sizes) {
     await page.setViewportSize(size)
     await layout(page)
@@ -221,7 +240,7 @@ test('as barras, o mapa e o voo por várias pontes sobrevivem à rotação', asy
     expect(map.y).toBeGreaterThan(0)
     expect(map.y).toBeLessThan(.55)
   }
-  await tick(page, 7000)
+  await tick(page, 5600)
   expect(await page.evaluate(() => window.bridges.size)).toBeGreaterThanOrEqual(3)
   await phase(page, 'outcome')
   await expect(page.locator('#score')).toHaveText('0000')
@@ -237,7 +256,7 @@ test('pausa congela o voo e o mouse move Bobeto para pegar o emoji', async ({ pa
   await page.click('#start')
   await throwPlane(page)
   await expect(page.locator('#speech')).toHaveText('e a foto do almoço?')
-  await tick(page, 8000)
+  await tick(page, 6000)
   await page.click('#pause-game')
   await expect(page.locator('#paused')).toBeVisible()
   const map = () => page.locator('#map').evaluate(canvas => canvas.toDataURL())
@@ -280,7 +299,7 @@ test('três recepções pelo teclado, resposta do par, placar reproduzido e posi
     await page.keyboard.down('ArrowRight')
     await tick(page, 2583)
     await page.keyboard.up('ArrowRight')
-    await tick(page, 5200)
+    await tick(page, 2500)
     await page.keyboard.down('ArrowLeft')
     await page.keyboard.down('ArrowDown')
     await tick(page, 600)
@@ -311,7 +330,7 @@ test('dois dedos mantêm a corrida e o braço, inclusive ao soltar em ordem inve
   await open(page)
   await page.tap('#start')
   await throwPlane(page)
-  await tick(page, 11000)
+  await tick(page, 8525)
   const session = await page.context().newCDPSession(page)
   const finger = async (action, id) => {
     const box = await page.locator('[data-action=' + action + ']').boundingBox()
@@ -349,7 +368,7 @@ test('sem armazenamento ou sessão, a web não inventa identidade nem envia pont
   await page.click('#start')
   for (let i = 0; i < 3; i++) {
     await throwPlane(page)
-    await tick(page, 13500)
+    await tick(page, 10800)
     await page.click('#next')
   }
   await expect(page.locator('#position')).toContainText('Jogue pelo Telegram')

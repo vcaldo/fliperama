@@ -18,9 +18,10 @@ const scores = {
   miss: ['Sem recepção', 0],
 }
 export const points = Object.values(scores)
-// A shallow glide crosses the longer field in about 13 s at the green targets.
-// The receiver still runs and dives in real time.
-export const GRAVITY = 10
+// Speed up the same arc without changing the receiver's run or dive.
+// Velocity scales with time and acceleration with its square.
+const FLIGHT_RATE = 1.25
+export const GRAVITY = 10 * FLIGHT_RATE ** 2
 const DIVE_TICKS = 70
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
 
@@ -40,7 +41,7 @@ export function release(launcher, speed, angle) {
   const { receiver } = players(launcher)
   const sender = pose(launcher, THROWER, 1, 'release')
   const { x, y } = sender.hands[0]
-  const velocity = 300 + speed * 70
+  const velocity = (300 + speed * 70) * FLIGHT_RATE
   const radians = (7.5 + angle * 6) * Math.PI / 180
   return {
     launcher: sender, receiver, origin: { x, y }, tick: 0, stride: 0, dive: 0, input: 0,

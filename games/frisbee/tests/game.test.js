@@ -41,18 +41,23 @@ test('velocidade e ângulo percorrem a barra em 550 ms por sentido', () => {
   }
 })
 
-test('o voo central dura de 12 a 14 segundos e os extremos pousam dentro do campo', () => {
+test('o avião percorre a mesma curva 25% mais rápido sem sair do campo', () => {
   for (const id of ['bobeto', 'rotario']) {
-    const times = [0, .5, 1].map(value => {
-      const field = release(id, value, value)
+    for (const speed of [0, .5, 1]) for (const angle of [0, .5, 1]) {
+      const field = release(id, speed, angle)
+      const velocity = 300 + speed * 70
+      const radians = (7.5 + angle * 6) * Math.PI / 180
+      const vy = velocity * Math.sin(radians)
+      // Flight time and range before the 25% increase, with gravity of 10.
+      const time = (vy + Math.sqrt(vy ** 2 + 20 * (field.origin.y - PLANE_RADIUS))) / 10
+      const landing = field.origin.x + velocity * Math.cos(radians) * time
+      close(Math.hypot(field.plane.vx, field.plane.vy), velocity * 1.25)
       while (field.points === undefined) step(field, 0)
+      assert.equal(field.tick, Math.ceil(time * HZ / 1.25))
+      assert.ok(Math.abs(field.plane.x - landing) < field.plane.vx / HZ)
       assert.equal(field.plane.y, PLANE_RADIUS)
       assert.ok(field.plane.x < FIELD)
-      return field.tick / HZ
-    })
-    assert.ok(times[0] > 8 && times[0] < times[1])
-    assert.ok(times[1] >= 12 && times[1] <= 14)
-    assert.ok(times[2] > 16 && times[2] < 19)
+    }
   }
 })
 
@@ -174,14 +179,14 @@ test('a mesma altura fica ao alcance de Bobeto e acima de Rotário', () => {
 // These run without moving the plane or the players from their initial positions.
 const routes = {
   bobeto: [
-    [RIGHT, 130, 1440, RIGHT, 200], [RIGHT, 220, 1536, RIGHT | DIVE, 300],
-    [RIGHT, 300, 1502, LEFT, 250], [RIGHT, 310, 1536, LEFT | DIVE, 350],
-    [0, 0, 1327, RIGHT | HIGH, 150],
+    [RIGHT, 130, 1131, RIGHT, 200], [RIGHT, 175, 1200, RIGHT | DIVE, 300],
+    [RIGHT, 300, 1193, LEFT, 250], [RIGHT, 310, 1215, LEFT | DIVE, 350],
+    [0, 0, 1028, RIGHT | HIGH, 150],
   ],
   rotario: [
-    [LEFT, 25, 1358, RIGHT, 200], [RIGHT, 25, 1416, RIGHT | DIVE, 300],
-    [RIGHT, 90, 1376, LEFT, 250], [RIGHT, 130, 1405, LEFT | DIVE, 350],
-    [0, 0, 1100, LEFT | HIGH, 150],
+    [LEFT, 25, 1077, RIGHT, 200], [0, 0, 1112, RIGHT | DIVE, 300],
+    [RIGHT, 90, 1085, LEFT, 250], [RIGHT, 130, 1108, LEFT | DIVE, 350],
+    [0, 0, 850, LEFT | HIGH, 150],
   ],
 }
 

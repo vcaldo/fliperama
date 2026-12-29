@@ -15,7 +15,7 @@ const scores = '/api/telegram/scores'
 const secret = 'secret_for_local_tests'
 const user = { id: 7000000000001, first_name: 'Joa\u0303o', last_name: "D'Ávila" }
 const missed = { speed: .5, angle: .5, controls: [] }
-const caught = { ...missed, controls: [[600, RIGHT], [910, 0], [1536, LEFT | DIVE]] }
+const caught = { ...missed, controls: [[600, RIGHT], [910, 0], [1215, LEFT | DIVE]] }
 const game = (...attempts) => ({ launcher: 'bobeto', attempts })
 
 async function fixture(t) {

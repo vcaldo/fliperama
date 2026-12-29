@@ -4,7 +4,7 @@ Envie `/tabelinha` ao [@fliperamagamesbot](https://t.me/fliperamagamesbot?game=t
 
 ## Jogar
 
-Escolha o lançador para as três tentativas. Confirme a velocidade e depois o ângulo no centro do alvo verde. Cada marcador cruza a barra em 0,55 s. Com os dois no centro, o avião leva cerca de 13 segundos para chegar ao chão.
+Escolha o lançador para as três tentativas. Confirme a velocidade e depois o ângulo no centro do alvo verde. As duas barras são horizontais, têm o mesmo comprimento e levam 0,55 s para cada travessia do marcador. Com os dois marcadores no centro, o avião leva de 10,2 a 10,7 segundos para chegar ao chão, dependendo do lançador.
 
 A câmera segue o avião desde a soltura. Use o minimapa para posicionar o outro jogador antes que ele entre em cena. Bobeto veste a 7 e Rotário a 11. As setas no mapa destacam o receptor.
 

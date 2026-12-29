@@ -329,14 +329,16 @@ h1 img {
   justify-content: space-between;
   gap: 1em;
 }
+#throw-controls { gap: max(28px, 1.5em); }
 .parameter {
   display: flex;
   align-items: center;
-  gap: 1.1em;
+  gap: 1em;
   height: 100%;
+  min-width: 0;
   flex: 1;
 }
-.angle { flex: .72; justify-content: space-between; }
+.parameter:last-child { flex-direction: row-reverse; }
 .confirm {
   flex-direction: column;
   text-transform: uppercase;
@@ -362,37 +364,31 @@ kbd {
 }
 .meter {
   position: relative;
-  background: #eb5647;
+  flex: 1;
+  height: .85em;
+  background: linear-gradient(to right, #e54934 0 20%, #fb9132 20% 35%, #ffdc3a 35% 65%, #fb9132 65% 80%, #e54934 80%);
   outline: 4px solid var(--ink);
   box-shadow: 0 0 0 6px #4e77b2;
 }
-.meter::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--along), #e54934 0 20%, #fb9132 20% 35%, #ffdc3a 35% 65%, #fb9132 65% 80%, #e54934 80%);
-}
-.horizontal { --along: to right; height: .85em; flex: 1; }
-.vertical { --along: to top; width: .85em; height: 76%; margin: 0 auto; }
-.target { position: absolute; background: #1ae273; }
+.confirm:disabled:not(.locked) + .meter { opacity: .63; }
+.target { position: absolute; inset: 0 40%; background: #1ae273; }
 .target::before {
   content: "";
   position: absolute;
+  inset: 0 calc(50% - 1px);
   background: #056b41;
 }
-.horizontal .target { inset: 0 40%; }
-.vertical .target { inset: 40% 0; }
-.horizontal .target::before { inset: 0 calc(50% - 1px); }
-.vertical .target::before { inset: calc(50% - 1px) 0; }
 .marker {
   position: absolute;
+  left: var(--value);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 145%;
   background: #fff;
   outline: 3px solid var(--ink);
   box-shadow: 0 0 0 5px #fff;
 }
-.horizontal .marker { left: var(--value); width: 5px; height: 145%; top: 50%; transform: translate(-50%, -50%); }
-.vertical .marker { bottom: var(--value); width: 145%; height: 5px; left: 50%; transform: translate(-50%, 50%); }
-.angle:has(.confirm:not(.active):not(.locked)) .meter { opacity: .63; }
 .pad, .actions { display: flex; gap: .32em; height: 78%; }
 .pad button { width: 3.25em; }
 .pad svg { width: 1.25em; height: 1.25em; }
@@ -428,12 +424,7 @@ kbd {
   #pause-game { font-size: 21px; }
 }
 @container (max-width: 660px) {
-  #controls { font-size: clamp(16px, 5.8cqw, 31px); padding-inline: 3cqw; }
-  .parameter:not(.angle) { flex: 1; flex-direction: column-reverse; gap: .92em; justify-content: center; }
-  .angle { flex: 1.1; gap: 0; }
-  .horizontal { width: 84%; flex: none; }
-  .confirm { height: 54%; width: 100%; }
-  .angle .confirm { width: 66%; }
+  #controls { font-size: clamp(16px, min(5.8cqw, 3.75cqh), 31px); padding-inline: 3cqw; }
   .actions, .pad { height: 70%; gap: .18em; }
   .actions button { min-width: 0; width: 4.84em; flex-direction: column; font-size: .86em; }
   .pad button { width: 3.25em; flex-direction: column; }
@@ -445,20 +436,29 @@ kbd {
   #hud { font-size: clamp(16px, 5cqh, 22px); gap: 1.8cqw; padding: 4px 1.5cqw 6px; }
   .readout strong { font-size: 1.22em; }
   #pause-game { font-size: 21px; }
-  #controls { padding: 7px 2cqw 2px; font-size: clamp(19px, 5.85cqh, 27px); }
-  .angle { flex: .75; gap: .85em; }
+  #controls { padding: 7px 2cqw 2px; font-size: clamp(19px, min(5.85cqh, 4.5cqw), 27px); }
   #controls button { --rim: 3px; --depth: 4px; }
   .confirm { height: 86%; width: 6.3em; }
-  .vertical { height: 66%; }
-  .parameter:not(.angle) { flex-direction: row; gap: .85em; }
-  .horizontal { flex: 1; }
   .pad, .actions { height: 90%; }
   .pad button { width: 3.9em; }
   .actions button { flex-direction: row; width: auto; min-width: 4.55em; }
 }
+@container (max-width: 660px) {
+  #throw-controls { gap: .65em; font-size: min(1em, 3.25cqh); }
+  #throw-controls .parameter { flex-direction: column-reverse; justify-content: center; gap: .85em; }
+  .meter { width: calc(100% - 22px); flex: none; }
+  .confirm { width: 100%; height: 54%; }
+}
+@container (max-width: 660px) and (max-height: 500px) and (aspect-ratio >= 1) {
+  #throw-controls { font-size: 1em; }
+  #throw-controls .parameter { gap: 10px; }
+  .meter { height: clamp(9px, 2.8cqh, 14px); }
+  .marker { outline-width: 2px; box-shadow: 0 0 0 3px #fff; }
+  .confirm { height: max(40px, 53%); flex-direction: row; }
+}
 @container (max-width: 490px) and (aspect-ratio >= 1) {
   #controls { font-size: clamp(16px, 4.7cqw, 21px); }
-  .confirm { width: 5.5em; }
+  .confirm kbd { display: none; }
   .pad button { width: 3.25em; }
   .actions button { width: 5.3em; flex-direction: column; gap: .1em; }
   @media (pointer: fine) {
