@@ -1,6 +1,6 @@
 # Bot do Fliperama no Telegram
 
-O [@fliperamagamesbot](https://t.me/fliperamagamesbot) recebe mensagens e callbacks em `POST /api/telegram/webhook`. O [registro de jogos](../server/games.js) define os comandos, e o bot envia o cartão de jogo ou o botão de Mini App correspondente.
+O [@fliperamagamesbot](https://t.me/fliperamagamesbot) recebe mensagens e callbacks em `POST /api/telegram/webhook`. O bot reúne as entradas do [registro de jogos locais](../server/games.js) e do [serviço do Piruckle](../server/piruckle.js).
 
 ## Configuração compartilhada
 
@@ -13,15 +13,25 @@ Crie o bot com `/newbot` no [BotFather](https://t.me/BotFather) se necessário. 
 | `TELEGRAM_WEBHOOK_SECRET` | Segredo aleatório, por exemplo gerado por `openssl rand -hex 32` |
 | `TELEGRAM_ORIGIN` | Origem HTTPS do webhook, hoje `https://hugatto.dibre.fun` |
 
-O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. A integração do Telegram fica indisponível sem as credenciais e os jogos continuam abrindo pela web.
+O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o Hugatto continua disponível na web e o bot fica desativado.
 
 ## Jogos em containers próprios
 
-`TELEGRAM_REMOTE_GAMES` lista os jogos que rodam fora deste servidor, como `vestiario=http://vestiario:8080`, separados por vírgula. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam. Sem a variável, só os jogos do [registro](../server/games.js) respondem.
+`TELEGRAM_REMOTE_GAMES` lista os jogos que recebem o update e respondem ao Telegram pelo próprio container, como `vestiario=http://vestiario:8080`, separados por vírgula. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam.
+
+Mantenha o Piruckle fora de `TELEGRAM_REMOTE_GAMES`. O servidor compartilhado responde ao Telegram e chama a API interna do Piruckle com `PIRUCKLE_INTERNAL_SECRET`. O serviço do jogo recebe apenas os campos necessários para a sessão ou a coleta.
 
 ## Comandos
 
-Use `/setcommands` no BotFather para publicar a lista de comandos. As entradas são `hugatto - Jogar Hugatto` e `vestiario - Jogar Um Dia no Vestiário`. Em grupos, os jogadores podem enviar `/hugatto@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Veja [como registrar novos comandos](jogos.md).
+Use `/setcommands` no BotFather para publicar a lista completa. Preserve quaisquer outras entradas já cadastradas.
+
+```text
+hugatto - Jogar Hugatto
+vestiario - Jogar Um Dia no Vestiário
+piruckle - Jogar Piruckle
+```
+
+Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
 
 ## Registrar e conferir o webhook
 
@@ -31,6 +41,6 @@ Com o [deploy](publicacao.md) saudável, rode do diretório do Fliperama no serv
 docker compose -f compose.yaml -f compose.prod.yaml exec -T fliperama node tools/telegram-webhook.js info
 ```
 
-Na primeira configuração ou após trocar endereço ou segredo, reexecute com `set`. O utilitário confere a identidade do bot via `getMe` e verifica a URL, a fila e os tipos `message` e `callback_query`. `set` atualiza a configuração sem descartar a fila. Um bot usa um webhook compartilhado, inclusive quando você adiciona outros jogos. [Bot API](https://core.telegram.org/bots/api#setwebhook)
+O utilitário confere a identidade do bot via `getMe` e verifica a URL, a fila e os tipos `message` e `callback_query`. Use `piruckle` no lugar de `info` para consultar também a permissão de leitura no grupo. Ambos são somente de consulta. O Piruckle mantém o webhook do Hugatto. Para um cadastro inicial ou uma troca de URL ou segredo, obtenha confirmação antes de executar `set`, que atualiza a configuração sem descartar a fila. [Bot API](https://core.telegram.org/bots/api#setwebhook)
 
 O webhook valida o segredo antes de ler o JSON. O servidor guarda recibos de updates em `/data/telegram.sqlite` por 48 horas para evitar duplicação, inclusive após reinícios. O mesmo arquivo pode conter sessões temporárias, que devem ficar fora dos backups de placar.

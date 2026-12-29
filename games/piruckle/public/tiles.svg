@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <path id="petal" d="M0-4C-8-9-18-22 0-40C18-22 8-9 0-4Z"/>
+    <g id="bloom">
+      <use href="#petal"/><use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+      <path d="M-25-25Q0-8 25-25Q8 0 25 25Q0 8-25 25Q-8 0-25-25Z" fill="none" stroke="#bcead8" stroke-width="3"/>
+      <circle r="5"/>
+    </g>
+    <g id="tile">
+      <rect x="1" y="1" width="98" height="98" rx="8" fill="none" stroke="#bcead8" stroke-width="1.5"/>
+      <path d="M0 19Q19 19 19 0H0ZM81 0Q81 19 100 19V0ZM100 81Q81 81 81 100H100ZM19 100Q19 81 0 81V100Z"/>
+    </g>
+  </defs>
+  <g fill="#bcead8">
+    <use href="#tile"/><use href="#tile" x="100"/><use href="#tile" y="100"/><use href="#tile" x="100" y="100"/>
+    <use href="#bloom" x="50" y="50"/><use href="#bloom" x="150" y="150"/>
+    <use href="#bloom" transform="translate(50 150) rotate(45)"/>
+    <use href="#bloom" transform="translate(150 50) rotate(45)"/>
+  </g>
+</svg>

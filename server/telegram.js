@@ -3,6 +3,26 @@ import { json, readJson } from './http.js'
 
 export const WEBHOOK_PATH = '/api/telegram/webhook'
 export const updates = ['message', 'callback_query']
+const graphemes = new Intl.Segmenter('pt', { granularity: 'grapheme' })
+
+function cleanName(value) {
+  const text = value.normalize('NFC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/[^\p{L}\p{M}\p{N}._'’-]+/gu, ' ')
+    .replace(/^[^\p{L}\p{N}]+/u, '')
+  let name = ''
+  // Match the Hugatto leaderboard's 20 UTF-16 units without cutting a grapheme.
+  for (const { segment } of graphemes.segment(text)) {
+    if (name.length + segment.length > 20) break
+    name += segment
+  }
+  return name.trim()
+}
+
+export function telegramName({ first_name, last_name, username }) {
+  const display = [first_name, last_name].filter(part => typeof part === 'string').join(' ')
+  return cleanName(display) || (typeof username === 'string' && cleanName(username)) || 'Jogador Telegram'
+}
 
 export function httpsOrigin(value) {
   const url = new URL(value)
@@ -57,7 +77,7 @@ function commandName(message, username) {
   if (match && (!match[2] || match[2].toLowerCase() === username)) return match[1].toLowerCase()
 }
 
-export function createTelegramBot(config, store, entries, send = fetch, remotes = new Map()) {
+export function createTelegramBot(config, store, entries, send = fetch, remotes = new Map(), collect) {
   const commands = new Map()
   const games = new Map()
   for (const entry of entries) {
@@ -154,15 +174,18 @@ export function createTelegramBot(config, store, entries, send = fetch, remotes 
     const { update_id, message, callback_query: query } = update
     if (!Number.isSafeInteger(update_id) || update_id < 0) return json(res, 400, { error: 'Update inválido.' })
     const isQuery = typeof query?.id === 'string' && query.id && typeof query.game_short_name === 'string'
-    const remote = remotes.get(isQuery ? query.game_short_name : commandName(message, config.username))
+    const collection = !isQuery && message && collect?.(message)
+    const command = !isQuery && commandName(message, config.username)
+    const remote = remotes.get(isQuery ? query.game_short_name : command)
     if (remote) {
       await forward(remote, update)
     } else if (isQuery) {
       if (store.claim(update_id)) await answer(query)
     } else {
-      const entry = commands.get(commandName(message, config.username))
+      const entry = commands.get(command)
       if (entry && store.claim(update_id)) await sendEntry(entry, message)
     }
+    await collection
     json(res, 200, { ok: true })
   }
 }

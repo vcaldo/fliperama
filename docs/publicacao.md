@@ -1,18 +1,20 @@
 # Publicar o Fliperama
 
-O serviço `fliperama` serve todos os jogos e o webhook na mesma instância Node.js. O [Dockerfile](../Dockerfile) instala as dependências de produção e copia os módulos de [server/](../server/) e [games/](../games/). O container roda como usuário `node`, com raiz somente leitura e um volume gravável em `/data`.
+O serviço `fliperama` serve o Hugatto e o webhook compartilhado. O [serviço do Piruckle](../games/piruckle/Dockerfile) tem outra imagem e outra base. Ambos rodam como usuário `node`, com raiz somente leitura e um volume gravável em `/data` por serviço.
 
 | Componente | Configuração |
 | --- | --- |
 | Diretório recomendado no servidor | `/opt/stacks/fliperama` |
 | Compose | [compose.yaml](../compose.yaml) e [compose.prod.yaml](../compose.prod.yaml) |
 | Rede externa do proxy | `beammp-manager_default`, configurável por `PROXY_NETWORK` |
-| Destino interno do Caddy | `fliperama:8080`, com alias `hugatto:8080` para a instalação anterior |
+| Destinos internos do Caddy | `fliperama:8080`, com alias `hugatto:8080`, e `piruckle:8080` |
 | Saúde do servidor | `GET /healthz` |
-| Volume externo | `hugatto_scores` por padrão, configurável por `FLIPERAMA_DATA_VOLUME` |
-| Domínio em uso | `hugatto.dibre.fun` |
+| Volumes externos | `hugatto_scores` e `piruckle_data`, configuráveis por `FLIPERAMA_DATA_VOLUME` e `PIRUCKLE_DATA_VOLUME` |
+| Domínios | `hugatto.dibre.fun` para o jogo web e o webhook, `piruckle.dibre.fun` para a sessão do Piruckle |
 
 Use uma instância por volume. O Rubinho e os outros serviços atrás do Caddy têm seus próprios volumes e continuam sob seus respectivos projetos.
+
+Antes de publicar, obtenha confirmação. Siga a [ordem de ativação do Piruckle](../games/piruckle/README.md#ativação-em-produção) para conferir o DNS, preparar o segundo volume e importar um backup novo depois de validar a coleta.
 
 ## Preparar a versão
 
@@ -31,10 +33,10 @@ No servidor, prepare o [`.env` do Telegram](telegram.md) se for habilitar o bot.
 cd /opt/stacks/fliperama
 docker network inspect beammp-manager_default --format '{{.Name}}'
 docker compose -f compose.yaml -f compose.prod.yaml config -q
-docker compose -f compose.yaml -f compose.prod.yaml build fliperama
+docker compose -f compose.yaml -f compose.prod.yaml build fliperama piruckle
 ```
 
-Em uma instalação nova, crie o volume com `docker volume create hugatto_scores` ou escolha outro nome e configure `FLIPERAMA_DATA_VOLUME`. Em uma migração, confira o volume existente e siga a seção abaixo antes de subir o serviço.
+Em uma instalação nova, crie os volumes com `docker volume create hugatto_scores` e `docker volume create piruckle_data` ou configure nomes próprios. Em uma migração, confira o volume existente e siga a seção abaixo antes de subir o serviço.
 
 ## Migrar o deploy do Hugatto
 
@@ -58,15 +60,17 @@ Se a cópia falhar, investigue antes de iniciar o serviço novo. Os endereços `
 
 ```sh
 cd /opt/stacks/fliperama
+docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait piruckle
 docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait fliperama
 docker compose -f compose.yaml -f compose.prod.yaml ps
 docker exec beammp-caddy wget -qO- http://fliperama:8080/healthz
 docker exec beammp-caddy wget -qO- http://fliperama:8080/games/hugatto/api/scores
+docker exec beammp-caddy wget -qO- http://piruckle:8080/healthz
 ```
 
 O [Caddyfile.fliperama](../Caddyfile.fliperama) é o bloco de referência para uma instalação nova. Em produção, o container `beammp-caddy` já recebe as portas 80 e 443 e lê `/opt/stacks/beammp-manager/caddy/Caddyfile` no host. Se adicionar um domínio, aponte o DNS para esse proxy e valide o arquivo do Caddy antes de recarregá-lo. A migração no domínio atual funciona com a configuração em uso.
 
-Confira o [webhook](telegram.md#registrar-e-conferir-o-webhook) com `info` e use `set` se a configuração mudou. Da máquina local, rode os seguintes testes. O verificador consulta o ranking sem gravar partidas.
+Confira o [webhook](telegram.md#registrar-e-conferir-o-webhook) com `info`. A inclusão do Piruckle dispensa mudanças no webhook. Da máquina local, rode os seguintes testes. O verificador consulta o ranking sem gravar partidas.
 
 ```sh
 curl -fsS https://hugatto.dibre.fun/healthz

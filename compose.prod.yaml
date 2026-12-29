@@ -1,4 +1,6 @@
 services:
+  piruckle:
+    networks: [proxy]
   fliperama:
     networks:
       proxy:
@@ -8,5 +10,7 @@ networks:
     external: true
     name: ${PROXY_NETWORK:-beammp-manager_default}
 volumes:
+  piruckle:
+    external: true
   scores:
     external: true

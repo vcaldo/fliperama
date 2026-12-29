@@ -12,5 +12,10 @@ games/**/docs/
 games/**/tests/
 games/**/README.md
 games/**/verify.js
+games/piruckle/**
+!games/piruckle/source.js
+**/*.sqlite*
+**/*.sql*
+**/node_modules/
 **/.env
 **/.env.*

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#207785">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Piruckle · Fliperama</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="cup" viewBox="0 0 32 32">
+      <path d="M8 6H2v3c0 5 4 8 9 8m13-11h6v3c0 5-4 8-9 8M16 20v6m-6 2h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <path d="M7 3h18c0 13-4 18-9 18S7 16 7 3z" fill="#ffb332" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M11 7q0 4 1.5 6" stroke="#fff9cd" fill="none" stroke-linecap="round" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="erase" viewBox="0 0 32 32">
+      <path d="M12 6h15q2 0 2 2v16q0 2-2 2H12L3 16zM15 12l8 8m0-8-8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 32 32">
+      <path d="m5 17 7 7L27 8" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="5" fill="currentColor"/>
+      <path d="M3 21v-2a9 6.2 0 0 1 18 0v2z" fill="currentColor"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5" fill="currentColor"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div id="gate">
+    <img src="logo.png" width="640" height="360" alt="Piruckle">
+    <p id="notice" role="status">Abrindo o Piruckle…</p>
+    <button id="retry" hidden>Tentar de novo</button>
+    <noscript>Ative o JavaScript e abra o jogo pelo Telegram.</noscript>
+  </div>
+
+  <main id="game" hidden>
+    <header>
+      <button id="help" class="round" aria-label="Como jogar" aria-haspopup="dialog">?</button>
+      <h1><img src="logo.png" width="640" height="360" alt="Piruckle"></h1>
+      <button id="ranking" class="round" aria-label="Ranking do dia" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#cup"/></svg>
+      </button>
+    </header>
+    <div class="details">
+      <svg aria-hidden="true"><use href="#sun"/></svg><time id="today"></time>
+      <span></span><svg aria-hidden="true"><use href="#person"/></svg><bdi id="name"></bdi>
+    </div>
+
+    <section id="play" aria-label="Tabuleiro">
+      <div id="board" role="list"></div>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="keyboard" aria-label="Teclado"></section>
+    <section id="finished" hidden>
+      <button id="summary">Ver resultado</button>
+      <button id="standings"><svg aria-hidden="true"><use href="#cup"/></svg> Ranking</button>
+    </section>
+  </main>
+
+  <dialog id="help-panel" aria-labelledby="help-title">
+    <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+    <h2 id="help-title">Como jogar</h2>
+    <p>Descubra a palavra que escapou do dicionário. Vale qualquer combinação de <b id="size"></b> letras, com ou sem acento.</p>
+    <div class="legend">
+      <div><b data-mark="correct">P</b> Letra no lugar certo</div>
+      <div><b data-mark="present">I</b> Letra em outro lugar</div>
+      <div><b data-mark="absent">R</b> Letra ausente ou sem outra cópia</div>
+    </div>
+    <p>Toque em <strong>✓</strong> ou aperte Enter para enviar. Você tem <b id="limit"></b> tentativas.</p>
+    <p>Ganhe um ponto pelo acerto e mais um por tentativa que sobrar. Se errar todas, fica com zero.</p>
+    <p>Todo dia à meia-noite há uma nova palavra para todos. Seu nome do Telegram aparece no ranking.</p>
+  </dialog>
+  <dialog id="ranking-panel" aria-labelledby="ranking-title">
+    <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+    <h2 id="ranking-title">Ranking do dia</h2>
+    <p id="ranking-date"></p>
+    <ol id="scores"></ol>
+    <p id="ranking-status" role="status"></p>
+    <button id="refresh">Atualizar</button>
+  </dialog>
+  <dialog id="result-panel" aria-labelledby="result-title">
+    <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+    <h2 id="result-title"></h2>
+    <p id="score"></p>
+    <strong id="answer"></strong>
+    <p id="spelling">No grupo, a palavra apareceu como <bdi id="original"></bdi></p>
+    <blockquote dir="auto" id="source"></blockquote>
+    <time id="source-date"></time>
+    <button id="show-ranking"><svg aria-hidden="true"><use href="#cup"/></svg> Ver ranking do dia</button>
+  </dialog>
+</body>
+</html>

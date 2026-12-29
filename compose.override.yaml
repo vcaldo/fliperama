@@ -1,5 +1,8 @@
 # Local only. Compose automatically includes this file without explicit -f.
 services:
+  piruckle:
+    ports:
+      - "127.0.0.1:${PIRUCKLE_PORT:-8182}:8080"
   fliperama:
     ports:
       - "127.0.0.1:${FLIPERAMA_PORT:-${HUGATTO_PORT:-8181}}:8080"

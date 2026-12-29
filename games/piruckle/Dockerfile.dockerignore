@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!server/http.js
+!server/static.js
+!server/telegram.js
+!server/telegram-store.js
+!games/piruckle/*.js
+!games/piruckle/public/**
+!games/piruckle/dictionary/*.js
+!games/piruckle/dictionary/hunspell.c
+!games/piruckle/tools/import.js
+!games/piruckle/tools/review.js

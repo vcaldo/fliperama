@@ -6,8 +6,9 @@ O [@fliperamagamesbot](https://t.me/fliperamagamesbot) reúne jogos e Mini Apps 
 | --- | --- | --- |
 | [Hugatto](games/hugatto/README.md) | `/hugatto` | [Jogar Hugatto](https://hugatto.dibre.fun/games/hugatto/) |
 | [Um Dia no Vestiário](games/vestiario/README.md) | `/vestiario` | Só pelo [Telegram](https://t.me/fliperamagamesbot?game=vestiario) |
+| [Piruckle](games/piruckle/README.md) | `/piruckle` | [Exclusivo do Telegram](https://t.me/fliperamagamesbot?game=piruckle) |
 
-Em grupos, envie `/hugatto@fliperamagamesbot` e toque em **Jogar**. O Hugatto compartilha o placar entre web e Telegram.
+Em grupos, envie o comando com o nome do bot, como `/piruckle@fliperamagamesbot`, e toque em **Jogar**. O Hugatto compartilha o placar entre web e Telegram. O Piruckle tem um desafio e um ranking por dia.
 
 ## Executar localmente
 
@@ -28,6 +29,8 @@ docker compose up -d --build --wait
 
 Abra [Hugatto no Docker local](http://127.0.0.1:8181/games/hugatto/).
 
+O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus dois dicionários. A porta local `8182` serve para diagnóstico. A partida exige o botão do Telegram e uma sessão HTTPS. Veja a [configuração e a carga inicial do Piruckle](games/piruckle/README.md).
+
 ## Estrutura
 
 | Caminho | Responsabilidade |
@@ -37,7 +40,7 @@ Abra [Hugatto no Docker local](http://127.0.0.1:8181/games/hugatto/).
 | [tools/telegram-webhook.js](tools/telegram-webhook.js) | Registrar e consultar o webhook compartilhado |
 | [docs/](docs/) | Guias para adicionar jogos, configurar o bot e publicar o Fliperama |
 
-O servidor monta os jogos em `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. O Vestiário roda em [container próprio](games/vestiario/docs/publicacao.md), e o webhook repassa os comandos dele. Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
+Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa os comandos do [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md), cada um em seu container. Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
 
 ## Testes
 

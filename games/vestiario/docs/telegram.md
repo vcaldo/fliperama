@@ -16,6 +16,7 @@ O jogo já está cadastrado com o nome curto `vestiario`, e o link dele é [t.me
 ```text
 hugatto - Jogar Hugatto
 vestiario - Jogar Um Dia no Vestiário
+piruckle - Jogar Piruckle
 ```
 
 ## Do comando ao ranking
