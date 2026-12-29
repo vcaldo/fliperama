@@ -28,7 +28,7 @@ x-telegram: &telegram
   TELEGRAM_ORIGIN: ${TELEGRAM_ORIGIN:-https://hugatto.dibre.fun}
 
 x-piruckle: &piruckle
-  PIRUCKLE_ORIGIN: ${PIRUCKLE_ORIGIN:-https://piruckle.dibre.fun}
+  PIRUCKLE_ORIGIN: ${PIRUCKLE_ORIGIN:-https://piruckle.fliperama.fun}
   PIRUCKLE_INTERNAL_SECRET: ${PIRUCKLE_INTERNAL_SECRET:-}
   PIRUCKLE_SOURCE_USER_ID: ${PIRUCKLE_SOURCE_USER_ID:-}
   PIRUCKLE_SOURCE_CHAT_ID: ${PIRUCKLE_SOURCE_CHAT_ID:-}
@@ -49,13 +49,14 @@ services:
       <<: *telegram
       FLIPERAMA_SERVICE: hugatto
       HUGATTO_TELEGRAM_GAME_SHORT_NAME: ${HUGATTO_TELEGRAM_GAME_SHORT_NAME:-${TELEGRAM_GAME_SHORT_NAME:-hugatto}}
-      HUGATTO_ORIGIN: ${HUGATTO_ORIGIN:-}
+      HUGATTO_ORIGIN: ${HUGATTO_ORIGIN:-https://hugatto.fliperama.fun}
     volumes: [hugatto:/data]
   tabelinha:
     <<: *service
     environment:
       <<: *telegram
       FLIPERAMA_SERVICE: frisbee
+      TABELINHA_ORIGIN: ${TABELINHA_ORIGIN:-https://tabelinha.fliperama.fun}
     volumes: [tabelinha:/data]
   piruckle:
     <<: *service
@@ -72,7 +73,7 @@ services:
     command: ["node", "games/vestiario/server.js"]
     environment:
       <<: *telegram
-      VESTIARIO_ORIGIN: ${VESTIARIO_ORIGIN:-https://vestiario.dibre.fun}
+      VESTIARIO_ORIGIN: ${VESTIARIO_ORIGIN:-https://vestiario.fliperama.fun}
     volumes: [vestiario:/data]
 
 volumes:

@@ -1,6 +1,6 @@
 import { json, readJson } from '../../server/http.js'
 import { SESSION_SECONDS } from '../../server/telegram-store.js'
-import { httpsOrigin, telegramName } from '../../server/telegram.js'
+import { gameOrigins, telegramName } from '../../server/telegram.js'
 
 export { telegramName }
 
@@ -8,7 +8,7 @@ const COOKIE = '__Secure-hugatto'
 const REOPEN = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
 
 export function hugattoTelegram({ mount, env, config, sessions, board }) {
-  const origin = httpsOrigin(env.HUGATTO_ORIGIN || config.origin)
+  const { origin, allows } = gameOrigins('hugatto', env.HUGATTO_ORIGIN || config.origin)
   const gameShortName = env.HUGATTO_TELEGRAM_GAME_SHORT_NAME || env.TELEGRAM_GAME_SHORT_NAME || 'hugatto'
   if (!/^\w+$/.test(gameShortName)) throw new Error('Nome curto do Hugatto inválido.')
 
@@ -28,7 +28,7 @@ export function hugattoTelegram({ mount, env, config, sessions, board }) {
         res.setHeader('Allow', session ? 'GET, POST' : 'POST')
         return json(res, 405, { error: 'Método inválido.' })
       }
-      if (req.headers.origin && req.headers.origin !== origin) return json(res, 403, { error: 'Origem inválida.' })
+      if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
       const body = req.method === 'POST' && await readJson(req, res)
       if (req.method === 'POST' && !body) return
       if (session && body) {

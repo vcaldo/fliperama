@@ -1,6 +1,6 @@
 # Hugatto no Telegram
 
-Abra o [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e toque em **Jogar**. Em grupos, use `/hugatto@fliperamagamesbot`. Cada pessoa que toca no botão recebe uma entrada própria para o jogo e participa do placar que também aparece [na web](https://hugatto.dibre.fun/games/hugatto/).
+Abra o [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e toque em **Jogar**. Em grupos, use `/hugatto@fliperamagamesbot`. Cada pessoa que toca no botão recebe uma entrada própria para o jogo e participa do placar que também aparece [na web](https://hugatto.fliperama.fun/games/hugatto/).
 
 ## Cadastrar e configurar
 

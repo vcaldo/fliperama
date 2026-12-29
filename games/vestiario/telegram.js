@@ -1,6 +1,6 @@
 import { json, readJson } from '../../server/http.js'
 import { SESSION_SECONDS } from '../../server/telegram-store.js'
-import { httpsOrigin } from '../../server/telegram.js'
+import { gameOrigins } from '../../server/telegram.js'
 import { MAX_NAME, playerName } from './public/js/score-rules.js'
 
 const COOKIE = '__Secure-vestiario'
@@ -27,7 +27,7 @@ export function telegramName({ first_name, last_name, username }) {
 }
 
 export function vestiarioTelegram({ mount, env, config, sessions, board }) {
-  const origin = httpsOrigin(env.VESTIARIO_ORIGIN || config.origin)
+  const { origin, allows } = gameOrigins('vestiario', env.VESTIARIO_ORIGIN || config.origin)
 
   return {
     entry: {
@@ -46,7 +46,7 @@ export function vestiarioTelegram({ mount, env, config, sessions, board }) {
         res.setHeader('Allow', 'GET, POST')
         return json(res, 405, { error: 'Método inválido.' })
       }
-      if (req.headers.origin && req.headers.origin !== origin) return json(res, 403, { error: 'Origem inválida.' })
+      if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
       const body = req.method === 'POST' && await readJson(req, res)
       if (req.method === 'POST' && !body) return
       if (session && body) {

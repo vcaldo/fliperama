@@ -4,7 +4,7 @@ import test from 'node:test'
 import { destinations, verifyLaunch } from './compose/launch.js'
 
 const code = 'a'.repeat(43)
-const page = 'https://hugatto.dibre.fun/games/hugatto/telegram'
+const page = 'https://hugatto.fliperama.fun/games/hugatto/telegram'
 const launch = page + '#code=' + code
 
 test('os comandos e links t.me do catálogo correspondem aos jogos do ensaio', () => {
@@ -19,7 +19,7 @@ test('os comandos e links t.me do catálogo correspondem aos jogos do ensaio', (
     assert.ok(links.length, command + ' — falta link de abertura')
     for (const [, link] of links) {
       assert.ok(link === 'https://t.me/fliperamagamesbot?game=' + command ||
-        link === 'https://' + command + '.dibre.fun' + mount + '/', command + ' — link do catálogo incorreto')
+        link === 'https://' + command + '.fliperama.fun' + mount + '/', command + ' — link do catálogo incorreto')
     }
     commands.push(command)
   }
@@ -33,7 +33,7 @@ test('rejeita jogo inexistente e URL inválida antes da requisição, sem exibir
   for (const value of [
     undefined, 'inválida', page, page + '?code=' + code, launch + '&code=' + code,
     launch.replace('https:', 'http:'), launch.replace('https://', 'https://user@'),
-    launch.replace('hugatto.dibre.fun', 'outro.dibre.fun'), launch.replace('/telegram', '/inexistente'),
+    launch.replace('hugatto.fliperama.fun', 'outro.fliperama.fun'), launch.replace('/telegram', '/inexistente'),
   ]) {
     await assert.rejects(verifyLaunch('hugatto', value, http), error =>
       error.message.includes('URL') && !error.message.includes(code))

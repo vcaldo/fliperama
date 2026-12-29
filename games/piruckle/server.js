@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { json, readJson } from '../../server/http.js'
 import { serveFile } from '../../server/static.js'
-import { httpsOrigin } from '../../server/telegram.js'
+import { gameOrigins } from '../../server/telegram.js'
 import { SESSION_SECONDS, telegramStore } from '../../server/telegram-store.js'
 import { openGame } from './database.js'
 import { sourceConfig } from './source.js'
@@ -21,7 +21,7 @@ function methodError(res, allow) {
 
 export function createPiruckleServer(env, { known, now = Date.now }) {
   const directory = env.FLIPERAMA_DATA_DIR || fileURLToPath(new URL('../../data/piruckle/', import.meta.url))
-  const origin = httpsOrigin(env.PIRUCKLE_ORIGIN || 'https://piruckle.dibre.fun')
+  const { allows } = gameOrigins('piruckle', env.PIRUCKLE_ORIGIN || 'https://piruckle.fliperama.fun')
   const secret = env.PIRUCKLE_INTERNAL_SECRET
   if (secret && !/^[\w-]{32,}$/.test(secret)) throw new Error('PIRUCKLE_INTERNAL_SECRET inválido.')
   const expected = secret && Buffer.from('Bearer ' + secret)
@@ -61,7 +61,7 @@ export function createPiruckleServer(env, { known, now = Date.now }) {
   }
 
   async function api(req, res, path) {
-    if (req.headers.origin && req.headers.origin !== origin) return json(res, 403, { error: 'Origem inválida.' })
+    if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
     if (!expected) return json(res, 401, { error: REOPEN })
     if (path === '/api/telegram/session') {
       if (req.method !== 'POST') return methodError(res, 'POST')

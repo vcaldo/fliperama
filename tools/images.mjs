@@ -13,7 +13,10 @@ export function docker(args, input, stderr = 'inherit') {
 
 export function buildServices(compose, run = docker) {
   const config = run(['compose', '--env-file', '.env.example', '-f', '-', 'config', '--format', 'json'], compose)
-  const { services } = JSON.parse(config)
+  return buildNames(JSON.parse(config).services)
+}
+
+export function buildNames(services) {
   const names = Object.keys(services).filter(name => services[name].build).sort()
   if (!names.length) throw Error('Nenhum serviço com build no Compose')
   return names

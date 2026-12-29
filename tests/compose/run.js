@@ -5,17 +5,22 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { deploy } from '../../tools/deploy.mjs'
+import { pinnedFiles, planRelease } from '../../infra/terraform/dns/release.mjs'
 import { buildServices, pushImages, resolveImages, tagReleaseImages } from '../../tools/images.mjs'
 import { destinations, verifyLaunch } from './launch.js'
 
 const project = 'ensaio-' + randomUUID()
 const games = Object.keys(destinations)
 const services = ['bot', ...games]
+const legacy = { hugatto: 'hugatto', frisbee: 'tabelinha', piruckle: 'piruckle', vestiario: 'vestiario' }
+const oldHost = game => legacy[destinations[game].id] && legacy[destinations[game].id] + '.dibre.fun'
+const shortName = game => game.replaceAll('-', '_')
+const variables = services.map(name => shortName(name).toUpperCase() + '_')
 const tmp = mkdtempSync(join(tmpdir(), project))
 const env = { ...process.env }
 for (const key of Object.keys(env)) {
-  if (/^(COMPOSE|TELEGRAM|BOT|FLIPERAMA|HUGATTO|TABELINHA|VESTIARIO|PIRUCKLE|PROXY_NETWORK|GH_TOKEN|GITHUB_TOKEN)/i.test(key)) delete env[key]
+  if (/^(COMPOSE|TELEGRAM|FLIPERAMA|LINODE|TF_|GH_TOKEN|GITHUB_TOKEN)/i.test(key) ||
+      variables.some(prefix => key.toUpperCase().startsWith(prefix))) delete env[key]
 }
 Object.assign(env, {
   COMPOSE_PROJECT_NAME: project,
@@ -26,8 +31,9 @@ Object.assign(env, {
 const overrides = {}
 const testImages = []
 for (const service of services) {
-  env[service.toUpperCase() + '_PORT'] = '0'
-  env[service.toUpperCase() + '_DATA_VOLUME'] = project + '_' + service
+  const key = shortName(service).toUpperCase()
+  env[key + '_PORT'] = '0'
+  env[key + '_DATA_VOLUME'] = project + '_' + service
   const image = project + '-' + service + ':local'
   testImages.push(image)
   overrides[service] = { image }
@@ -37,9 +43,11 @@ for (const service of services) {
   })
 }
 const caddy = join(tmp, 'Caddyfile')
-writeFileSync(caddy, readFileSync('Caddyfile.fliperama', 'utf8').replace(/^(\w+\.dibre\.fun) /gm, 'http://$1 '))
-overrides.proxy = {
-  image: 'caddy:2-alpine', ports: ['127.0.0.1:0:80'],
+writeFileSync(caddy, readFileSync('Caddyfile.fliperama', 'utf8')
+  .replace(/^[a-z0-9., -]+(?= \{$)/gm, line => line.split(', ').map(host => 'http://' + host).join(', ')))
+overrides.caddy = {
+  image: readFileSync('compose.prod.yaml', 'utf8').match(/image: (caddy:\S+@sha256:[0-9a-f]{64})/)[1],
+  ports: ['127.0.0.1:0:80'],
   volumes: [caddy + ':/etc/caddy/Caddyfile:ro'],
 }
 overrides.registry = {
@@ -79,10 +87,24 @@ async function deployLocal() {
     ['git/ref/tags/' + version]: { object: { type: 'commit', sha } },
     'releases/assets/1': manifest,
   }
-  await deploy(undefined, {
-    prefix, run, api: path => responses[path],
-    compose: ['compose', '--env-file', '.env.example', '-p', project, '-f', 'compose.yaml',
-      '-f', 'compose.override.yaml', '-f', extra],
+  const topology = { games: {}, legacy }
+  for (const [service, { id, mount }] of Object.entries(destinations)) {
+    topology.games[id] = { name: service, service, path: mount ? mount + '/telegram' : '/' }
+  }
+  const read = (commit, path) => {
+    assert.equal(commit, sha)
+    return readFileSync(path, 'utf8')
+  }
+  const pin = await planRelease(topology, { prefix, read, api: path => responses[path] })
+  const files = await pinnedFiles(pin, read)
+  const fake = Object.fromEntries(Object.entries(env).filter(([key]) =>
+    key.startsWith('TELEGRAM_') || variables.some(prefix => key.startsWith(prefix))))
+  const windows = process.platform === 'win32'
+  execFileSync(windows ? 'wsl' : 'python3', [
+    ...(windows ? ['--exec', 'python3'] : []), '-B', 'tests/compose/rehearse.py',
+  ], {
+    env, stdio: ['pipe', 'inherit', 'inherit'],
+    input: JSON.stringify({ project, pin, files, fake, server: '127.0.0.1' }),
   })
   for (const name of names) {
     assert.equal(docker('inspect', '--format', '{{.Config.Image}}', local('ps', '-q', name)), manifest.images[name])
@@ -92,7 +114,7 @@ let proxy
 function http(game, path, body, headers = {}, target = proxy) {
   return new Promise((resolve, reject) => {
     const req = request({ hostname: '127.0.0.1', port: target, path, method: body ? 'POST' : 'GET',
-      headers: { Host: game + '.dibre.fun', 'Content-Type': 'application/json', ...headers } }, res => {
+      headers: { Host: game + '.fliperama.fun', 'Content-Type': 'application/json', ...headers } }, res => {
       let text = ''
       res.setEncoding('utf8')
       res.on('data', chunk => { text += chunk })
@@ -103,7 +125,7 @@ function http(game, path, body, headers = {}, target = proxy) {
   })
 }
 const webhook = '/api/telegram/webhook'
-const auth = { 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
+const auth = { Host: 'hugatto.dibre.fun', 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
 const update = async data => assert.equal((await http('hugatto', webhook, data, auth)).status, 200)
 const cookies = {}
 let id = 0
@@ -113,11 +135,19 @@ function calls(game) {
 }
 
 async function verifyRouting() {
-  proxy = port('proxy', 80)
+  proxy = port('caddy', 80)
+  const home = await http('', '/', undefined, { Host: 'fliperama.fun' })
+  assert.equal(home.status, 302)
+  assert.equal(home.headers.location, 'https://t.me/fliperamagamesbot')
+  assert.equal((await http('hugatto', webhook, {}, {}, port('bot'))).status, 404)
   for (const game of games) {
-    assert.equal((await http(game, '/healthz')).status, 200)
-    assert.equal((await http(game, '/internal/launch', {})).status, 404)
-    assert.equal((await http(game, webhook, {})).status, game === 'hugatto' ? 403 : 404)
+    for (const Host of [game + '.fliperama.fun', oldHost(game)].filter(Boolean)) {
+      assert.equal((await http(game, '/healthz', undefined, { Host })).status, 200)
+      for (const path of ['/internal/launch', '/internal/stats', '/internal/messages']) {
+        assert.equal((await http(game, path, {}, { Host })).status, 404)
+      }
+      assert.equal((await http(game, webhook, {}, { Host })).status, Host === 'hugatto.dibre.fun' ? 403 : 404)
+    }
     const direct = port(game)
     const endpoint = game === 'piruckle' ? '/internal/launch' : webhook
     assert.equal((await http(game, endpoint, {}, {}, direct)).status, 403)
@@ -129,21 +159,27 @@ async function verifyRouting() {
   assert.equal((await http('hugatto', '/', undefined, {}, port('bot'))).status, 404)
 }
 async function play(game) {
-  commands[game] = { update_id: ++id, message: { text: '/' + game + '@fliperamagamesbot', chat: { type: 'group', id: -1 } } }
+  commands[game] = { update_id: ++id, message: { text: '/' + shortName(game) + '@fliperamagamesbot', chat: { type: 'group', id: -1 } } }
   await update(commands[game])
-  await update({ update_id: ++id, callback_query: { id: String(id), game_short_name: game, from: { id: 101, first_name: 'Teste' } } })
+  await update({ update_id: ++id, callback_query: { id: String(id), game_short_name: shortName(game), from: { id: 101, first_name: 'Teste' } } })
   const [send, answer] = calls(game).slice(-2)
   assert.equal(send.method, 'sendGame')
-  assert.equal(send.game_short_name, game)
+  assert.equal(send.game_short_name, shortName(game))
   assert.equal(answer.method, 'answerCallbackQuery')
   assert.equal(answer.callback_query_id, String(id))
   const { origin, code } = await verifyLaunch(game, answer.url, http)
   const path = destinations[game].mount + '/api/telegram/session'
   const exchange = () => http(game, path, { code }, { Origin: origin })
+  const old = oldHost(game)
+  if (old) {
+    assert.equal((await http(game, path, { code }, { Host: old, Origin: origin })).status, 403)
+    assert.equal((await http(game, path, { code }, { Origin: 'https://' + old })).status, 403)
+  }
   const response = await exchange()
   assert.equal(response.status, 200, game + ' — falha ao iniciar sessão pelo Telegram')
   cookies[game] = { Cookie: response.headers['set-cookie'][0].split(';')[0] }
   assert.equal((await exchange()).status, 401)
+  if (old) assert.equal((await http(game, path, { code }, { Host: old, Origin: 'https://' + old })).status, 401)
   console.log(game + ' — URL do Telegram, HTML, JS, CSS e sessão OK')
 }
 const scores = (game, body) => http(game, destinations[game].mount + '/api/telegram/scores', body, cookies[game])
@@ -152,21 +188,37 @@ try {
   const endpoint = docker('context', 'inspect', '--format', '{{.Endpoints.docker.Host}}')
   assert.match(env.DOCKER_HOST || endpoint, /^(unix|npipe):\/\//)
   assert.match(endpoint, /^(unix|npipe):\/\//)
+  const bridge = JSON.parse(run(['run', '--rm', '--network', 'none', '-i', overrides.caddy.image, 'caddy',
+    'adapt', '--config', '-', '--adapter', 'caddyfile', '--validate'], readFileSync('infra/terraform/dns/Caddyfile.bridge')))
+  const relays = bridge.apps.http.servers.srv0.routes
+  assert.deepEqual(relays.flatMap(route => route.match[0].host).sort(),
+    ['hugatto.dibre.fun', 'piruckle.dibre.fun', 'tabelinha.dibre.fun', 'vestiario.dibre.fun'])
+  for (const route of relays) {
+    const host = route.match[0].host[0]
+    const handler = route.handle[0].routes.flatMap(rule => rule.handle).find(h => h.handler === 'reverse_proxy')
+    assert.equal(handler.upstreams[0].dial, '172.233.108.136:443')
+    assert.equal(handler.transport.tls.server_name, host)
+    assert.deepEqual(handler.headers.request.set.Host, [host])
+  }
   for (const variant of ['override', 'prod']) compose(['compose.' + variant + '.yaml'], 'config', '--quiet')
   const prod = JSON.parse(compose(['compose.prod.yaml'], 'config', '--format', 'json'))
   const model = JSON.parse(local('config', '--format', 'json'))
   assert.equal(model.name, project)
   assert.deepEqual(prod.services.bot.environment.TELEGRAM_REMOTE_GAMES.split(',').sort(),
-    games.filter(game => game !== 'piruckle').map(game => game + '=http://' + game + ':8080').sort(),
+    games.filter(game => game !== 'piruckle').map(game => shortName(game) + '=http://' + game + ':8080').sort(),
     'Destinos do bot incompatíveis com os serviços testados')
   assert.deepEqual(Object.keys(model.volumes).sort(), [...services].sort())
   for (const name of services) {
-    assert.ok(!prod.services[name].ports && 'proxy' in prod.services[name].networks)
+    assert.ok(!prod.services[name].ports && 'default' in prod.services[name].networks)
     assert.ok(prod.volumes[name].external)
     assert.equal(model.volumes[name].name, project + '_' + name)
     assert.ok(!model.volumes[name].external)
     assert.equal(model.services[name].ports[0].host_ip, '127.0.0.1')
   }
+  assert.deepEqual(Object.keys(prod.networks), ['default'])
+  assert.ok(prod.volumes.caddy_data.external && prod.volumes.caddy_config.external)
+  assert.deepEqual(prod.services.caddy.ports.map(p => p.published + '/' + p.protocol).sort(),
+    ['443/tcp', '80/tcp'])
   started = true
   local('up', '-d', '--build', '--wait')
   await verifyRouting()
@@ -210,6 +262,10 @@ try {
 } finally {
   if (started) {
     local('down', '--volumes')
+    for (const name of ['caddy_data', 'caddy_config']) {
+      const volume = project + '_' + name
+      if (docker('volume', 'ls', '-q').split('\n').includes(volume)) docker('volume', 'rm', volume)
+    }
     for (const tag of testImages) {
       if (docker('image', 'ls', '-q', tag)) docker('image', 'rm', tag)
     }

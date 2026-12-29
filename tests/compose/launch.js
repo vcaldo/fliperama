@@ -13,7 +13,7 @@ export async function verifyLaunch(game, value, http) {
   assert.ok(Object.hasOwn(destinations, game), 'Jogo sem destino de teste')
   const { id, mount } = destinations[game]
   const path = mount ? mount + '/telegram' : '/'
-  const prefix = 'https://' + game + '.dibre.fun' + path + '#code='
+  const prefix = 'https://' + game + '.fliperama.fun' + path + '#code='
   // Check the raw URL before parsing. Never print a session URL or send its fragment to Caddy.
   assert.ok(typeof value === 'string' && value.startsWith(prefix) &&
     /^[A-Za-z0-9_-]{43}$/.test(value.slice(prefix.length)), game + ' — URL ou código de abertura inválido')

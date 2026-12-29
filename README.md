@@ -4,12 +4,14 @@ O [@fliperamagamesbot](https://t.me/fliperamagamesbot) reúne jogos e Mini Apps 
 
 | Jogo | Comando no Telegram | Web |
 | --- | --- | --- |
-| [Hugatto](games/hugatto/README.md) | `/hugatto` | [Jogar Hugatto](https://hugatto.dibre.fun/games/hugatto/) |
+| [Hugatto](games/hugatto/README.md) | `/hugatto` | [Jogar Hugatto](https://hugatto.fliperama.fun/games/hugatto/) |
 | [Um Dia no Vestiário](games/vestiario/README.md) | `/vestiario` | Só pelo [Telegram](https://t.me/fliperamagamesbot?game=vestiario) |
 | [Piruckle](games/piruckle/README.md) | `/piruckle` | [Exclusivo do Telegram](https://t.me/fliperamagamesbot?game=piruckle) |
-| [Tabelinha no Telegram com Bobeto e Rotário](games/frisbee/README.md) | [`/tabelinha`](https://t.me/fliperamagamesbot?game=tabelinha) | [Jogar Tabelinha](https://tabelinha.dibre.fun/) |
+| [Tabelinha no Telegram com Bobeto e Rotário](games/frisbee/README.md) | [`/tabelinha`](https://t.me/fliperamagamesbot?game=tabelinha) | [Jogar Tabelinha](https://tabelinha.fliperama.fun/) |
 
 Em grupos, envie o comando com o nome do bot, como `/piruckle@fliperamagamesbot`, e toque em **Jogar**. O Hugatto compartilha o placar entre web e Telegram. O Piruckle tem um desafio e um ranking por dia.
+
+[fliperama.fun](https://fliperama.fun/) leva ao bot. Os cartões abrem os jogos em `hugatto.fliperama.fun`, `tabelinha.fliperama.fun`, `piruckle.fliperama.fun` e `vestiario.fliperama.fun`. Os quatro endereços em `dibre.fun` continuam atendendo links e sessões antigos. No domínio novo, toque de novo em **Jogar** para obter o cookie desse host.
 
 ## Criar um jogo
 
@@ -40,7 +42,9 @@ O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus do
 
 ## Releases e deploy
 
-O CI publica no GHCR as imagens dos cinco serviços após os testes da `main`. Execute **Publicar release** no GitHub Actions com a versão e o SHA completo. O workflow adiciona a tag da versão às mesmas imagens, por exemplo `ghcr.io/vcaldo/fliperama/hugatto:v1.2.3`. O deploy continua usando os digests do manifesto. No servidor já migrado, use `node tools/deploy.mjs` para a última versão estável ou `node tools/deploy.mjs v1.2.3` para uma versão específica. Veja [preparação, acesso privado e reversão](docs/publicacao.md#releases-e-deploy-manual).
+O CI publica os builds da `main` aprovada no GHCR com o SHA completo. Execute **Publicar release** no GitHub Actions com a versão e esse SHA. A release vincula as mesmas imagens aos digests de `manifest.json`. O GitHub não acessa produção.
+
+No computador do operador, use [o estado Terraform existente](infra/terraform/dns/README.md). O `terraform apply` manual instala o bot, cada jogo com seu volume e o Caddy do projeto `fliperama` em `172.233.108.136`. Só o proxy publica portas. Sem versão, o plano fixa a última release estável. Use `-var='release_version=v1.2.3'` **no plano** para instalar ou reverter uma versão compatível. Veja [preparação, publicação e reversão](docs/publicacao.md#releases-e-deploy-manual).
 
 ## Estrutura
 
@@ -59,6 +63,8 @@ Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks 
 npm test
 npx playwright install chromium firefox webkit
 npm run test:browser
+python3 -B -m unittest discover -s tests -p '*.py'
+node tests/compose/run.js
 ```
 
 A suíte Node.js usa bancos temporários e simula a Bot API. A suíte de navegador usa um servidor local com banco em `test-results/board`. Para testar uma instalação existente, use `BASE_URL` com a origem do site. Nesse modo, os testes simulam os envios ao placar.

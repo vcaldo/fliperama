@@ -1,7 +1,26 @@
-hugatto.dibre.fun {
+{
+	servers {
+		protocols h1 h2
+	}
+	# Proxy errors can include the Telegram secret header. No request logs.
+	log default {
+		exclude http.log.error
+	}
+}
+
+fliperama.fun {
+	redir / https://t.me/fliperamagamesbot 302
+	respond 404
+}
+
+hugatto.fliperama.fun, hugatto.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
-	handle /api/telegram/webhook {
+	@webhook {
+		host hugatto.dibre.fun
+		path /api/telegram/webhook
+	}
+	handle @webhook {
 		reverse_proxy bot:8080
 	}
 	@frisbee path /games/frisbee /games/frisbee/*
@@ -17,7 +36,7 @@ hugatto.dibre.fun {
 	}
 }
 
-tabelinha.dibre.fun {
+tabelinha.fliperama.fun, tabelinha.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 	@public path / /index.html /style.css /assets/* /js/* /mensagens.json /api/telegram/session /api/telegram/scores /games/frisbee /games/frisbee/* /healthz
@@ -31,7 +50,7 @@ tabelinha.dibre.fun {
 	}
 }
 
-piruckle.dibre.fun {
+piruckle.fliperama.fun, piruckle.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 	@public path /games/piruckle/* /healthz
@@ -43,7 +62,7 @@ piruckle.dibre.fun {
 	}
 }
 
-vestiario.dibre.fun {
+vestiario.fliperama.fun, vestiario.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
 	@public path / /games/vestiario /games/vestiario/* /healthz

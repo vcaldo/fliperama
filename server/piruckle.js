@@ -9,7 +9,7 @@ export function piruckleBot(env, entries, remotes) {
   const gameShortName = env.PIRUCKLE_TELEGRAM_GAME_SHORT_NAME || 'piruckle'
   let origin
   try {
-    origin = httpsOrigin(env.PIRUCKLE_ORIGIN || 'https://piruckle.dibre.fun')
+    origin = httpsOrigin(env.PIRUCKLE_ORIGIN || 'https://piruckle.fliperama.fun')
     const url = new URL(service)
     if (!/^https?:$/.test(url.protocol) || url.href !== url.origin + '/' ||
         !/^[\w-]{32,}$/.test(secret) || !/^\w+$/.test(gameShortName) ||

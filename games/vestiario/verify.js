@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { join, relative, sep } from 'node:path'
 
-const site = new URL('/games/vestiario/', process.argv[2] ?? 'https://vestiario.dibre.fun')
+const site = new URL('/games/vestiario/', process.argv[2] ?? 'https://vestiario.fliperama.fun')
 const options = () => ({ signal: AbortSignal.timeout(10000), redirect: 'error' })
 const root = fileURLToPath(new URL('./public/', import.meta.url))
 

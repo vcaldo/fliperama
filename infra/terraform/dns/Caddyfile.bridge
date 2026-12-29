@@ -1,0 +1,26 @@
+# Only the old reverse proxy. Keep the four hostnames and verify SNI at the new IP.
+(fliperama-bridge) {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy https://172.233.108.136 {
+		header_up Host {args[0]}
+		transport http {
+			tls_server_name {args[0]}
+		}
+	}
+}
+
+hugatto.dibre.fun {
+	import fliperama-bridge hugatto.dibre.fun
+}
+
+tabelinha.dibre.fun {
+	import fliperama-bridge tabelinha.dibre.fun
+}
+
+piruckle.dibre.fun {
+	import fliperama-bridge piruckle.dibre.fun
+}
+
+vestiario.dibre.fun {
+	import fliperama-bridge vestiario.dibre.fun
+}

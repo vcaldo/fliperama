@@ -1,19 +1,32 @@
 services:
-  bot:
-    networks: [proxy]
-  hugatto:
-    networks: [proxy]
-  tabelinha:
-    networks: [proxy]
-  piruckle:
-    networks: [proxy]
-  vestiario:
-    networks: [proxy]
-networks:
-  proxy:
-    external: true
-    name: ${PROXY_NETWORK:-beammp-manager_default}
+  caddy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Stable directory, so an atomic rename is visible to caddy reload.
+      - ./proxy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+    logging:
+      driver: local
+
 volumes:
+  caddy_data:
+    name: fliperama_caddy_data
+    external: true
+  caddy_config:
+    name: fliperama_caddy_config
+    external: true
   bot:
     external: true
   hugatto:

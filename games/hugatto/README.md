@@ -1,6 +1,6 @@
 # Hugatto
 
-**[Jogar Hugatto](https://hugatto.dibre.fun/games/hugatto/)**
+**[Jogar Hugatto](https://hugatto.fliperama.fun/games/hugatto/)**
 
 No [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e toque em **Jogar**. Em grupos, use `/hugatto@fliperamagamesbot`. O Telegram e a página web compartilham o mesmo jogo e as mesmas 10 melhores partidas.
 
@@ -84,4 +84,4 @@ npm run test:browser -- games/hugatto
 npm run verify:hugatto -- http://127.0.0.1:4173
 ```
 
-A suíte cobre a física, a progressão, a repetição de cenários, o placar compartilhado e a abertura pelo Telegram com sessão simulada. A verificação compara os arquivos públicos da instalação byte a byte, confirma o isolamento dos arquivos privados e consulta o placar sem enviar partidas. Sem argumento, verifica a instalação publicada em `hugatto.dibre.fun`.
+A suíte cobre a física, a progressão, a repetição de cenários, o placar compartilhado e a abertura pelo Telegram com sessão simulada. A verificação compara os arquivos públicos da instalação byte a byte, confirma o isolamento dos arquivos privados e consulta o placar sem enviar partidas. Sem argumento, verifica a instalação publicada em `hugatto.fliperama.fun`.

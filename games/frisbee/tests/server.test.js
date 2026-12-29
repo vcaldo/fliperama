@@ -8,7 +8,7 @@ import test from 'node:test'
 import { createFliperamaServer } from '../../../server/server.js'
 import { DIVE, LEFT, RIGHT } from '../public/js/flight.js'
 
-const origin = 'https://tabelinha.dibre.fun'
+const origin = 'https://tabelinha.fliperama.fun'
 const webhook = '/api/telegram/webhook'
 const session = '/api/telegram/session'
 const scores = '/api/telegram/scores'
@@ -18,7 +18,7 @@ const missed = { speed: .5, angle: .5, controls: [] }
 const caught = { ...missed, controls: [[600, RIGHT], [910, 0], [1215, LEFT | DIVE]] }
 const game = (...attempts) => ({ launcher: 'bobeto', attempts })
 
-async function fixture(t) {
+async function fixture(t, environment = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'tabelinha-'))
   let server, port, time = Date.now(), counter = 0
   const calls = []
@@ -31,6 +31,7 @@ async function fixture(t) {
       TELEGRAM_BOT_TOKEN: '98765:fake', TELEGRAM_BOT_USERNAME: 'fliperamagamesbot',
       TELEGRAM_WEBHOOK_SECRET: secret, TELEGRAM_ORIGIN: 'https://hugatto.dibre.fun',
       FLIPERAMA_DATA_DIR: dir,
+      ...environment,
     }, {
       now: () => time,
       send: async (url, opts) => {
@@ -52,7 +53,7 @@ async function fixture(t) {
     return new Promise((resolve, reject) => {
       const req = httpRequest({
         hostname: '127.0.0.1', port, path, method: body === undefined ? 'GET' : 'POST',
-        headers: { Host: 'tabelinha.dibre.fun', Origin: origin, 'Content-Type': 'application/json', ...headers },
+        headers: { Host: 'tabelinha.fliperama.fun', Origin: origin, 'Content-Type': 'application/json', ...headers },
       }, async res => {
         const chunks = []
         for await (const chunk of res) chunks.push(chunk)
@@ -70,7 +71,7 @@ async function fixture(t) {
     await update({ callback_query: { id: 'query', game_short_name: 'tabelinha', from } })
     const answer = calls.at(-1)
     assert.equal(answer.method, 'answerCallbackQuery')
-    assert.match(answer.url, /^https:\/\/tabelinha\.dibre\.fun\/#code=[\w-]{43}$/)
+    assert.match(answer.url, /^https:\/\/tabelinha\.fliperama\.fun\/#code=[\w-]{43}$/)
     assert.ok(!answer.url.includes(String(from.id)))
     return answer.url.split('#code=')[1]
   }
@@ -113,6 +114,24 @@ test('domínio próprio, pasta local e JSON de falas sem publicar os pacotes pri
     assert.match(clip.headers['content-type'], /^audio\/mpeg/)
   }
   assert.equal((await request('/assets/audio/menu.mp3')).status, 404)
+})
+
+test('mantém a raiz antiga e separa os dois hosts ao trocar um código', async t => {
+  const { request, launch } = await fixture(t)
+  const old = { Host: 'tabelinha.dibre.fun', Origin: 'https://tabelinha.dibre.fun' }
+  assert.match((await request('/', undefined, old)).text, /<title>Tabelinha/)
+  const code = await launch()
+  assert.equal((await request(session, { code }, { Origin: old.Origin })).status, 403)
+  assert.equal((await request(session, { code }, { Host: old.Host })).status, 403)
+  assert.equal((await request(session, { code }, old)).status, 200)
+})
+
+test('a origem configurada define a raiz e a abertura, sem confiar nos aliases em outro ambiente', async t => {
+  const { request, update, calls } = await fixture(t, { TABELINHA_ORIGIN: 'https://jogar.example.org/' })
+  await update({ callback_query: { id: 'query', game_short_name: 'tabelinha', from: user } })
+  assert.ok(calls.at(-1).url.startsWith('https://jogar.example.org/#code='))
+  assert.match((await request('/', undefined, { Host: 'jogar.example.org' })).text, /<title>Tabelinha/)
+  assert.doesNotMatch((await request('/')).text, /<title>Tabelinha/)
 })
 
 test('/tabelinha envia o cartão, com Jogar em grupos, e a sessão vem da conta que clicou', async t => {

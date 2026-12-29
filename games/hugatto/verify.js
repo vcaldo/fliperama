@@ -5,7 +5,7 @@ import { join, relative, sep } from 'node:path'
 import { playerName, validScore, TOP } from './public/js/score-rules.js'
 import { skinById } from './public/js/skins.js'
 
-const site = new URL('/games/hugatto/', process.argv[2] ?? 'https://hugatto.dibre.fun')
+const site = new URL('/games/hugatto/', process.argv[2] ?? 'https://hugatto.fliperama.fun')
 const options = () => ({ signal: AbortSignal.timeout(10000), redirect: 'error' })
 const root = fileURLToPath(new URL('./public/', import.meta.url))
 

@@ -32,6 +32,23 @@ export function httpsOrigin(value) {
   return url.origin
 }
 
+// Cookies belong to one host. Never accept a POST from one alias on the other.
+export function gameOrigins(name, configured) {
+  const origin = httpsOrigin(configured)
+  const hosts = [new URL(origin).hostname]
+  if (origin === 'https://' + name + '.fliperama.fun') hosts.push(name + '.dibre.fun')
+  return {
+    origin, hosts,
+    allows(req) {
+      const supplied = req.headers.origin
+      if (!supplied) return true
+      if (hosts.length === 1) return supplied === origin
+      const host = req.headers.host?.split(':', 1)[0].toLowerCase()
+      return hosts.includes(host) && supplied === 'https://' + host
+    },
+  }
+}
+
 export function telegramConfig(env) {
   const token = env.TELEGRAM_BOT_TOKEN
   const secret = env.TELEGRAM_WEBHOOK_SECRET

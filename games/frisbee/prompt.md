@@ -1,5 +1,7 @@
 # Tabelinha no Telegram com Bobeto e Rotário
 
+Registro histórico da integração inicial. O domínio atual é `tabelinha.fliperama.fun`. Veja o [guia do jogo](README.md).
+
 Crie **Tabelinha no Telegram com Bobeto e Rotário** usando o framework do **Fliperama**. O jogo será uma interpretação original da modalidade *Flying Disc* de *California Games* para o Master System.
 
 Bobeto e Rotário trocam mensagens do Telegram arremessando o **aviãozinho de papel do Telegram** no lugar de um disco comum. Os dois podem lançar e receber. Cada lançamento começa uma mensagem e cada recepção bem-sucedida completa a conversa.

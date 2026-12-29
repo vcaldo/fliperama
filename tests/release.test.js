@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { prepareRelease } from '../tools/ci.mjs'
-import { deploy } from '../tools/deploy.mjs'
+import { operational, pinnedFiles, planRelease } from '../infra/terraform/dns/release.mjs'
 import { pushImages, tagReleaseImages } from '../tools/images.mjs'
 
 const prefix = 'ghcr.io/vcaldo/fliperama'
@@ -121,10 +121,10 @@ test('recusa digest divergente após a criação da tag', () => {
 })
 
 function fixture() {
+  const request = { games: {}, legacy: { hugatto: 'hugatto' } }
   const release = { tag_name: version, draft: false, prerelease: false, published_at: '2026-01-01',
     assets: [{ id: 7, name: 'manifest.json' }] }
-  const manifest = { version, sha, images: { ...images } }
-  const calls = []
+  const manifest = { version, sha, images: {} }
   const paths = []
   function api(path, binary) {
     paths.push(path)
@@ -134,35 +134,79 @@ function fixture() {
     assert.equal(binary, true)
     return manifest
   }
-  function run(args, input) {
-    if (args.includes('config')) return config
-    calls.push({ args, input })
+
+  const model = { services: {}, volumes: {} }
+  const routes = []
+  const caddy = { apps: { http: { servers: { main: { listen: [':443'], routes } } } } }
+  const site = (host, children) => ({
+    match: [{ host }], handle: [{ handler: 'subroute', routes: [...children, {
+      handle: [{ handler: 'static_response', status_code: 404 }],
+    }] }],
+  })
+  routes.push(site(['fliperama.fun'], [{ match: [{ path: ['/'] }],
+    handle: [{ handler: 'static_response', status_code: 302 }] }]))
+  model.services.caddy = {
+    image: 'caddy:2.11.9-alpine@' + digest, volumes: [{ type: 'volume', target: '/data' }],
+    ports: ['80/tcp', '443/tcp'].map(port => {
+      const [published, protocol] = port.split('/')
+      return { published, protocol }
+    }),
   }
-  return { release, manifest, calls, paths, api, run }
+  function service(name, environment) {
+    model.services[name] = { build: {}, environment, healthcheck: {}, volumes: [{ source: name, target: '/data' }] }
+    model.volumes[name] = { external: true, name: 'test_' + name }
+    manifest.images[name] = prefix + '/' + name + '@' + digest
+  }
+  const bot = { TELEGRAM_ORIGIN: 'https://hugatto.dibre.fun', TELEGRAM_BOT_USERNAME: 'fliperamagamesbot',
+    TELEGRAM_REMOTE_GAMES: '', TELEGRAM_BOT_TOKEN: 'never-forward-this' }
+  service('bot', bot)
+  function add(name) {
+    const host = name + '.fliperama.fun'
+    const old = name === 'hugatto'
+    service(name, { [name.toUpperCase() + '_ORIGIN']: 'https://' + host })
+    bot.TELEGRAM_REMOTE_GAMES += ',' + name + '=http://' + name + ':8080'
+    request.games[name] = { name, service: name, path: '/games/' + name + '/telegram' }
+    const proxy = (match, upstream) => ({ match: [match], handle: [{
+      handler: 'reverse_proxy', upstreams: [{ dial: upstream + ':8080' }],
+    }] })
+    const handlers = [proxy({ path: ['/games/' + name + '/*', '/healthz'] }, name)]
+    if (old) handlers.push(proxy({ host: ['hugatto.dibre.fun'], path: ['/api/telegram/webhook'] }, 'bot'))
+    routes.push(site([host, ...(old ? ['hugatto.dibre.fun'] : [])], handlers))
+  }
+  add('hugatto')
+  const read = (commit, path) => {
+    assert.equal(commit, sha)
+    return 'pinned ' + path
+  }
+  return { request, release, manifest, paths, api, read, model, routes, add, inspect: () => ({ model, caddy }) }
 }
 
-test('deploy padrão e rollback explícito baixam tudo antes do único up em produção', async () => {
-  for (const requested of [undefined, version]) {
-    const f = fixture()
-    await deploy(requested, f)
-    assert.equal(f.paths[0], requested ? 'releases/tags/' + version : 'releases/latest')
-    assert.deepEqual(f.calls.map(call => call.args), [
-      ['pull', images.bot], ['pull', images.piruckle],
-      ['compose', '-p', 'fliperama', '-f', 'compose.yaml', '-f', 'compose.prod.yaml', '-f', '-',
-        'up', '-d', '--no-build', '--pull', 'never', '--no-deps', '--wait', ...names],
-    ])
-    assert.deepEqual(JSON.parse(f.calls[2].input), {
-      services: { bot: { image: images.bot }, piruckle: { image: images.piruckle } },
-    })
-  }
+test('última estável e versão explícita produzem o mesmo plano e o apply não resolve a versão outra vez', async () => {
+  const f = fixture()
+  const pin = await planRelease(f.request, f)
+  assert.equal(f.paths[0], 'releases/latest')
+  assert.deepEqual(pin.images, f.manifest.images)
+  assert.ok(!JSON.stringify(pin).includes('never-forward-this'))
+  f.paths.length = 0
+  assert.deepEqual(await planRelease({ ...f.request, version }, f), pin)
+  assert.equal(f.paths[0], 'releases/tags/' + version)
+  f.release.tag_name = 'v9.0.0'
+  f.paths.length = 0
+  assert.deepEqual(Object.keys(await pinnedFiles(pin, f.read)), operational)
+  assert.deepEqual(f.paths, [])
+  await assert.rejects(pinnedFiles(pin, () => 'working tree'), /diverge do plano/)
 })
 
-test('deploy recusa releases e manifestos incompatíveis antes de baixar qualquer imagem', async () => {
+test('recusa release, tag ou manifesto incompatível antes de entregar qualquer plano ao servidor', async () => {
   for (const change of [
     f => { f.release.draft = true },
     f => { f.release.prerelease = true },
+    f => { f.release.published_at = null },
     f => { f.release.tag_name = 'v2.0.0' },
     f => { f.release.assets = [] },
+    f => { f.release.assets.push(f.release.assets[0]) },
+    f => { const api = f.api; f.api = path => path.startsWith('git/') ? { object: { type: 'tag', sha } } : api(path) },
+    f => { const api = f.api; f.api = path => path.startsWith('git/') ? { object: { type: 'commit', sha: 'abc' } } : api(path) },
     f => { f.manifest.version = 'v0.0.1' },
     f => { f.manifest.sha = 'e'.repeat(40) },
     f => { delete f.manifest.images.bot },
@@ -174,19 +218,35 @@ test('deploy recusa releases e manifestos incompatíveis antes de baixar qualque
   ]) {
     const f = fixture()
     change(f)
-    await assert.rejects(deploy(version, f))
-    assert.deepEqual(f.calls, [])
+    await assert.rejects(planRelease({ ...f.request, version }, f))
   }
 })
 
-test('falha no último pull impede o up e falha no up chega ao operador', async () => {
-  for (const failure of [images.piruckle, 'up']) {
-    const f = fixture()
-    await assert.rejects(deploy(version, { api: f.api, run(args, input) {
-      const result = f.run(args, input)
-      if (args.includes(failure)) throw Error('falha simulada')
-      return result
-    } }), failure === 'up' ? /atualizar/ : /baixar piruckle/)
-    assert.equal(f.calls.length, failure === 'up' ? 3 : 2)
+test('um novo jogo exige entrada, volume exclusivo, build, imagem, origem e rota na mesma revisão', async () => {
+  const f = fixture()
+  f.request.games.novo = { name: 'novo', service: 'novo', path: '/games/novo/telegram' }
+  await assert.rejects(planRelease(f.request, f), /incompatíveis/)
+  f.add('novo')
+  const pin = await planRelease(f.request, f)
+  assert.equal(pin.images.novo, prefix + '/novo@' + digest)
+  assert.match(pin.html.novo, /^[a-f0-9]{64}$/)
+  for (const change of [
+    f => { f.request.games.novo.name = 'errado' },
+    f => { f.request.games.novo.path = '/' },
+    f => { f.request.games.novo.service = 'hugatto' },
+    f => { f.model.volumes.novo.name = f.model.volumes.bot.name },
+    f => { f.model.services.novo.ports = [{ published: '8099' }] },
+    f => { f.model.services.novo.environment.NOVO_ORIGIN = 'https://exemplo.org' },
+    f => { f.model.services.caddy.image = 'caddy:2' },
+    f => { f.routes[2].handle[0].routes[0].handle[0].upstreams[0].dial = 'hugatto:8080' },
+    f => { f.routes[2].handle[0].routes[0].match[0].path.push('/internal/*') },
+    f => { delete f.routes[1].handle[0].routes[1].match[0].host },
+    f => { delete f.model.services.novo.build },
+    f => { delete f.manifest.images.novo },
+  ]) {
+    const bad = fixture()
+    bad.add('novo')
+    change(bad)
+    await assert.rejects(planRelease(bad.request, bad))
   }
 })

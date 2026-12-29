@@ -59,6 +59,9 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
     const pathname = req.url.split('?')[0]
     try {
       if (pathname === WEBHOOK_PATH) {
+        if (service === 'bot' && config && req.headers.host?.split(':', 1)[0].toLowerCase() !== new URL(config.origin).hostname) {
+          return json(res, 404, { error: 'Rota desconhecida.' })
+        }
         return bot ? await bot(req, res) : json(res, 404, { error: 'Telegram indisponível.' })
       }
       if (pathname === '/healthz' && ['GET', 'HEAD'].includes(req.method)) {
@@ -67,7 +70,7 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
       // Serve a game at the root of its own domain, keeping its usual mount
       // available for local development and links on the shared site.
       const host = req.headers.host?.split(':', 1)[0].toLowerCase()
-      const site = apps.find(app => app.hostname && app.hostname === host)
+      const site = apps.find(app => app.hosts?.includes(host) || (app.hostname && app.hostname === host))
       if (site && pathname !== site.mount && !pathname.startsWith(site.mount + '/')) {
         return await site.handle(req, res, pathname, '')
       }

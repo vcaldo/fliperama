@@ -4,11 +4,10 @@ import { fileURLToPath } from 'node:url'
 import { json, readJson } from '../../server/http.js'
 import { serveFile } from '../../server/static.js'
 import { SESSION_SECONDS } from '../../server/telegram-store.js'
-import { telegramName } from '../../server/telegram.js'
+import { gameOrigins, telegramName } from '../../server/telegram.js'
 import { leaderboard } from './leaderboard.js'
 import { replay } from './public/js/flight.js'
 
-const origin = 'https://tabelinha.dibre.fun'
 const root = fileURLToPath(new URL('./public/', import.meta.url))
 const cookieName = '__Secure-tabelinha'
 const reopen = 'Volte ao Telegram e toque em Jogar para renovar a sessão.'
@@ -21,12 +20,13 @@ function account(req, sessions) {
 
 export const frisbee = {
   id: 'frisbee',
-  create({ dataDir, store }) {
+  create({ dataDir, store, env }) {
+    const { origin, hosts, allows } = gameOrigins('tabelinha', env.TABELINHA_ORIGIN || 'https://tabelinha.fliperama.fun')
     const sessions = store?.sessions('frisbee')
     const board = leaderboard(join(dataDir, 'frisbee'))
 
     return {
-      hostname: new URL(origin).hostname,
+      hosts,
       telegram: sessions && {
         command: 'tabelinha',
         gameShortName: 'tabelinha',
@@ -50,7 +50,7 @@ export const frisbee = {
           res.setHeader('Allow', 'GET, POST')
           return json(res, 405, { error: 'Método inválido.' })
         }
-        if (req.method === 'POST' && req.headers.origin && req.headers.origin !== origin) {
+        if (req.method === 'POST' && !allows(req)) {
           return json(res, 403, { error: 'Origem inválida.' })
         }
         if (session && req.method === 'POST') {

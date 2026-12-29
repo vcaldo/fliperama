@@ -18,7 +18,7 @@ Ao acertar, você ganha um ponto pelo acerto e um por tentativa que sobrou. A de
 1. A [Gaming Platform](https://core.telegram.org/bots/games) usa `/newgame` no [BotFather](https://t.me/BotFather). O jogo já foi registrado para `@fliperamagamesbot` com o nome curto `piruckle`. A [capa de 640 × 360](public/logo.png) está no repositório.
 2. Em `/setcommands`, mantenha os comandos existentes e inclua `piruckle - Jogar Piruckle`. Veja a [lista do bot](../../docs/telegram.md#comandos).
 3. O [webhook compartilhado](../../server/telegram.js) envia `sendGame`. No callback, o [adaptador](../../server/piruckle.js) usa o ID e o nome de quem tocou em **Jogar**. O serviço emite um código opaco de uso único válido por 90 segundos.
-4. O Telegram abre `https://piruckle.dibre.fun/games/piruckle/telegram#code=…`. O cliente remove o fragmento do histórico e troca o código por um cookie `HttpOnly`, `Secure` e `SameSite=Strict` com duração de 12 horas. Só os hashes ficam no `telegram.sqlite` do serviço.
+4. O Telegram abre `https://piruckle.fliperama.fun/games/piruckle/telegram#code=…`. O cliente remove o fragmento do histórico e troca o código por um cookie `HttpOnly`, `Secure` e `SameSite=Strict` com duração de 12 horas. Só os hashes ficam no `telegram.sqlite` do serviço.
 5. O servidor exige a sessão para abrir a partida, enviar palpites e consultar o ranking. O endereço sem código ou cookie orienta a voltar ao Telegram. Reabra pelo botão para retomar depois que a sessão expirar.
 
 ## Configuração
@@ -28,7 +28,7 @@ Use o [`.env.example`](../../.env.example) e mantenha os valores reais no `.env`
 | Variável | Uso |
 | --- | --- |
 | `PIRUCKLE_TELEGRAM_GAME_SHORT_NAME` | Nome cadastrado no BotFather, `piruckle` |
-| `PIRUCKLE_ORIGIN` | Origem HTTPS sem caminho, `https://piruckle.dibre.fun` |
+| `PIRUCKLE_ORIGIN` | Origem HTTPS sem caminho, `https://piruckle.fliperama.fun` |
 | `PIRUCKLE_TIMEZONE` | Fuso IANA da virada e da data da mensagem, `America/Sao_Paulo` por padrão |
 | `PIRUCKLE_INTERNAL_SECRET` | Segredo exclusivo dos dois serviços, gerado com `openssl rand -hex 32`. Em branco, desativa a integração |
 | `PIRUCKLE_SOURCE_USER_ID` | ID positivo do autor indicado no prompt privado |
@@ -37,7 +37,6 @@ Use o [`.env.example`](../../.env.example) e mantenha os valores reais no `.env`
 | `FLIPERAMA_DATA_DIR` | Diretório de dados dentro de cada container, `/data` |
 | `PIRUCKLE_PORT` | Porta local do Compose, `127.0.0.1:8182` por padrão |
 | `PIRUCKLE_SERVICE_URL` | Para rodar o bot fora do Compose, use `http://127.0.0.1:8182`. Dentro da rede ele acessa `http://piruckle:8080` |
-| `PROXY_NETWORK` | Rede externa do Caddy em produção, `beammp-manager_default` por padrão |
 
 O único webhook continua em `https://hugatto.dibre.fun/api/telegram/webhook`. As rotas `/internal/launch`, `/internal/messages` e `/internal/stats` exigem o segredo entre serviços. O [Caddy](../../Caddyfile.fliperama) publica apenas o caminho do jogo e `/healthz` no domínio do Piruckle.
 
@@ -85,13 +84,15 @@ O validador abre o banco para leitura. O diretório `/data` precisa aceitar o ar
 
 ## Ativação em produção
 
-1. Obtenha confirmação para publicar. O domínio confirmado é `piruckle.dibre.fun`. O [Terraform](../../infra/terraform/dns/README.md) já gerencia o registro. Verifique a resolução para o proxy, adicione o bloco dedicado ao Caddy e valide a configuração antes de recarregar. O Caddy faz o TLS automático. Mantenha o domínio e o webhook do Hugatto.
-2. Siga o [guia de publicação](../../docs/publicacao.md), configure os IDs e o segredo nos serviços, prepare o volume externo e suba o Piruckle antes de atualizar o bot. Use uma única instância por volume.
+1. Com autorização para publicar, confira `piruckle.fliperama.fun` e o alias `piruckle.dibre.fun` no [Terraform](../../infra/terraform/dns/README.md) e no Caddy do projeto. Preserve o único webhook no host antigo do Hugatto.
+2. Siga o [guia de publicação](../../docs/publicacao.md), configure os IDs e o segredo e preserve o volume externo. O `terraform apply` manual instala o Piruckle por digest antes de atualizar o bot. Use uma única instância por volume.
 3. No servidor, confira as permissões e os totais abaixo. O primeiro comando consulta `getMe`, `getChatMember` e `getWebhookInfo`. O bot [recebe mensagens comuns](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get) se for administrador ou estiver no grupo com a privacidade desativada. Se necessário, use `/setprivacy` → **Disable** no BotFather e remova e adicione o bot de novo ao grupo. Não é preciso registrar outro webhook. Peça confirmação antes de qualquer alteração no webhook.
 
 ```sh
 fliperama_compose() {
-  docker compose -f compose.yaml -f compose.prod.yaml "$@"
+  base=/opt/stacks/fliperama
+  docker compose -p fliperama --project-directory "$base" --env-file "$base/current/.env" \
+    -f "$base/current/compose.yaml" -f "$base/current/compose.prod.yaml" -f "$base/current/images.json" "$@"
 }
 fliperama_compose exec -T bot node tools/telegram-webhook.js piruckle
 fliperama_compose run --rm --no-deps -T piruckle node games/piruckle/tools/import.js --stats
