@@ -3,6 +3,26 @@ import { json, readJson } from './http.js'
 
 export const WEBHOOK_PATH = '/api/telegram/webhook'
 export const updates = ['message', 'callback_query']
+const graphemes = new Intl.Segmenter('pt', { granularity: 'grapheme' })
+
+function cleanName(value) {
+  const text = value.normalize('NFC')
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/[^\p{L}\p{M}\p{N}._'’-]+/gu, ' ')
+    .replace(/^[^\p{L}\p{N}]+/u, '')
+  let name = ''
+  // Match the Hugatto leaderboard's 20 UTF-16 units without cutting a grapheme.
+  for (const { segment } of graphemes.segment(text)) {
+    if (name.length + segment.length > 20) break
+    name += segment
+  }
+  return name.trim()
+}
+
+export function telegramName({ first_name, last_name, username }) {
+  const display = [first_name, last_name].filter(part => typeof part === 'string').join(' ')
+  return cleanName(display) || (typeof username === 'string' && cleanName(username)) || 'Jogador Telegram'
+}
 
 export function httpsOrigin(value) {
   const url = new URL(value)
@@ -20,6 +40,21 @@ export function telegramConfig(env) {
   if (!/^\d+:[\w-]+$/.test(token || '') || !/^[\w-]{1,256}$/.test(secret || '') ||
       !/^\w+$/.test(username || '')) throw new Error('Configuração do Telegram inválida.')
   return { token, secret, username, origin: httpsOrigin(env.TELEGRAM_ORIGIN) }
+}
+
+// Games in their own containers, as "nome=http://servico:porta" separated by commas.
+// The name is both the bot command and the BotFather short name.
+export function remoteGames(value = '') {
+  const remotes = new Map()
+  for (const item of value.split(',').map(part => part.trim()).filter(Boolean)) {
+    const [, name, address] = /^([a-z0-9_]{1,32})=(\S+)$/.exec(item) || []
+    const url = name && new URL(address)
+    if (!url || !/^https?:$/.test(url.protocol) || url.href !== url.origin + '/' || remotes.has(name)) {
+      throw new Error('Lista de jogos remotos inválida.')
+    }
+    remotes.set(name, url.origin + WEBHOOK_PATH)
+  }
+  return remotes
 }
 
 export async function botRequest(token, method, params, send = fetch) {
@@ -42,7 +77,7 @@ function commandName(message, username) {
   if (match && (!match[2] || match[2].toLowerCase() === username)) return match[1].toLowerCase()
 }
 
-export function createTelegramBot(config, store, entries, send) {
+export function createTelegramBot(config, store, entries, send = fetch, remotes = new Map(), collect) {
   const commands = new Map()
   const games = new Map()
   for (const entry of entries) {
@@ -63,6 +98,9 @@ export function createTelegramBot(config, store, entries, send) {
     }
     commands.set(entry.command, entry)
   }
+  for (const name of remotes.keys()) {
+    if (commands.has(name) || games.has(name)) throw new Error(`Jogo remoto duplicado: ${name}`)
+  }
   const expected = Buffer.from(config.secret)
   const call = (method, params) => botRequest(config.token, method, params, send)
 
@@ -80,6 +118,28 @@ export function createTelegramBot(config, store, entries, send) {
     const text = game ? `Não foi possível abrir o jogo. Envie /${game.command} e tente novamente.` :
       'Este jogo não está disponível no Fliperama.'
     await reply({ show_alert: true, text })
+  }
+
+  // The game's own container answers with the same bot. If it is down, only this
+  // update is lost: Telegram still gets its 200 and the other games keep playing.
+  async function forward(url, update) {
+    try {
+      const response = await send(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': config.secret },
+        body: JSON.stringify(update),
+        signal: AbortSignal.timeout(9000),
+        redirect: 'error',
+      })
+      if (!response.ok) throw new Error()
+    } catch {
+      console.error('Um jogo remoto do Fliperama não respondeu.')
+      if (!update.callback_query) return
+      await call('answerCallbackQuery', {
+        callback_query_id: update.callback_query.id, cache_time: 0, show_alert: true,
+        text: 'O jogo está fora do ar. Tente novamente em alguns minutos.',
+      }).catch(() => { /* The query may have been answered already. */ })
+    }
   }
 
   async function sendEntry(entry, message) {
@@ -113,12 +173,19 @@ export function createTelegramBot(config, store, entries, send) {
     if (!update) return
     const { update_id, message, callback_query: query } = update
     if (!Number.isSafeInteger(update_id) || update_id < 0) return json(res, 400, { error: 'Update inválido.' })
-    if (typeof query?.id === 'string' && query.id && typeof query.game_short_name === 'string') {
+    const isQuery = typeof query?.id === 'string' && query.id && typeof query.game_short_name === 'string'
+    const collection = !isQuery && message && collect?.(message)
+    const command = !isQuery && commandName(message, config.username)
+    const remote = remotes.get(isQuery ? query.game_short_name : command)
+    if (remote) {
+      await forward(remote, update)
+    } else if (isQuery) {
       if (store.claim(update_id)) await answer(query)
     } else {
-      const entry = commands.get(commandName(message, config.username))
+      const entry = commands.get(command)
       if (entry && store.claim(update_id)) await sendEntry(entry, message)
     }
+    await collection
     json(res, 200, { ok: true })
   }
 }

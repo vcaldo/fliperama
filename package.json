@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "node server/server.js",
+    "start:vestiario": "node games/vestiario/server.js",
     "test": "node --test server games",
     "test:browser": "playwright test",
+    "verify:piruckle": "docker build -f games/piruckle/Dockerfile -t fliperama-piruckle:test . && docker run --rm -i --network none --read-only --memory 128m --memory-swap 128m --tmpfs /data:rw,mode=1777,size=8m fliperama-piruckle:test node --max-old-space-size=32 --input-type=module < games/piruckle/tests/dictionary.check.js",
     "verify:hugatto": "node games/hugatto/verify.js",
+    "verify:vestiario": "node games/vestiario/verify.js",
     "verify": "npm run verify:hugatto --"
   },
   "engines": {

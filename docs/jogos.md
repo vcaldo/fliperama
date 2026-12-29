@@ -1,5 +1,7 @@
 # Adicionar um jogo ou Mini App
 
+Os passos abaixo valem para jogos no processo compartilhado. O [Piruckle](../games/piruckle/README.md) usa um serviço próprio. Apenas o adaptador do bot fica em [server/piruckle.js](../server/piruckle.js). O webhook continua único.
+
 1. Escolha um identificador único, como `meu-jogo`, e crie `games/meu-jogo/`. Guarde a interface e os assets em `public/` e mantenha handlers HTTP, testes e documentação do jogo na mesma pasta.
 2. Exporte o jogo em `index.js` com `id` e `create({ mount, env, dataDir, config, store })`. Importe o módulo e inclua-o no [registro](../server/games.js). O servidor monta a interface em `/games/meu-jogo/` e entrega o restante do caminho para o handler do jogo. Use URLs relativas para os assets e as chamadas à API do jogo.
 3. Configure a entrada `telegram` no retorno de `create` conforme o tipo abaixo. Use um comando único em minúsculas, com até 32 letras ASCII, números ou sublinhados. Cadastre-o junto com os existentes no menu do bot via `/setcommands` no BotFather.

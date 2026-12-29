@@ -1,30 +1,11 @@
 import { json, readJson } from '../../server/http.js'
 import { SESSION_SECONDS } from '../../server/telegram-store.js'
-import { httpsOrigin } from '../../server/telegram.js'
-import { MAX_NAME, playerName } from './public/js/score-rules.js'
+import { httpsOrigin, telegramName } from '../../server/telegram.js'
+
+export { telegramName }
 
 const COOKIE = '__Secure-hugatto'
 const REOPEN = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
-const graphemes = new Intl.Segmenter('pt', { granularity: 'grapheme' })
-
-function cleanName(value) {
-  const text = value.normalize('NFC')
-    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
-    .replace(/[^\p{L}\p{M}\p{N}._'’-]+/gu, ' ')
-    .replace(/^[^\p{L}\p{N}]+/u, '')
-  let name = ''
-  // The shared rule counts UTF-16 units. Stop before a whole grapheme would overflow.
-  for (const { segment } of graphemes.segment(text)) {
-    if (name.length + segment.length > MAX_NAME) break
-    name += segment
-  }
-  return playerName(name)
-}
-
-export function telegramName({ first_name, last_name, username }) {
-  const display = [first_name, last_name].filter(part => typeof part === 'string').join(' ')
-  return cleanName(display) || (typeof username === 'string' && cleanName(username)) || 'Jogador Telegram'
-}
 
 export function hugattoTelegram({ mount, env, config, sessions, board }) {
   const origin = httpsOrigin(env.HUGATTO_ORIGIN || config.origin)

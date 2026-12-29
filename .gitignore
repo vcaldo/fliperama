@@ -4,5 +4,9 @@ node_modules/
 playwright-report/
 test-results/
 .env
+*.sqlite*
+*.sql.gz
+games/piruckle/*prompt.md
+games/piruckle/Gemini*.png
 .DS_Store
 Thumbs.db

@@ -2,8 +2,9 @@ import { createServer } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { games } from './games.js'
 import { json } from './http.js'
-import { createTelegramBot, telegramConfig, WEBHOOK_PATH } from './telegram.js'
+import { createTelegramBot, remoteGames, telegramConfig, WEBHOOK_PATH } from './telegram.js'
 import { telegramStore } from './telegram-store.js'
+import { piruckleBot } from './piruckle.js'
 
 export function createFliperamaServer(env = process.env, { send, now, registry = games } = {}) {
   const dataDir = env.FLIPERAMA_DATA_DIR || env.HUGATTO_DATA_DIR ||
@@ -24,7 +25,17 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
     const mount = '/games/' + game.id
     return { mount, ...game.create({ mount, env, dataDir, config, store }) }
   })
-  const bot = config && createTelegramBot(config, store, apps.flatMap(app => app.telegram ?? []), send)
+  let remotes
+  try {
+    remotes = remoteGames(env.TELEGRAM_REMOTE_GAMES)
+  } catch {
+    console.error('Jogos remotos desativados. Verifique TELEGRAM_REMOTE_GAMES.')
+  }
+  const entries = apps.flatMap(app => app.telegram ?? [])
+  // Only the shared webhook handles Piruckle, never a remote game's server.
+  const piruckle = config && registry === games && piruckleBot(env, entries, remotes)
+  if (piruckle?.entry) entries.push(piruckle.entry)
+  const bot = config && createTelegramBot(config, store, entries, send, remotes, piruckle?.collect)
 
   const server = createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')

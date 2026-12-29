@@ -1,10 +1,11 @@
 import { botRequest, telegramConfig, updates, WEBHOOK_PATH } from '../server/telegram.js'
+import { sourceConfig } from '../games/piruckle/source.js'
 
 // Run explicitly on the server. Keep credentials out of argv and stdout,
 // including in the event of a network or Telegram error.
 const command = process.argv[2]
-if (!['set', 'info'].includes(command)) {
-  console.error('Uso: node tools/telegram-webhook.js set|info')
+if (!['set', 'info', 'piruckle'].includes(command)) {
+  console.error('Uso: node tools/telegram-webhook.js set|info|piruckle')
   process.exitCode = 1
 } else {
   try {
@@ -16,6 +17,15 @@ if (!['set', 'info'].includes(command)) {
       await botRequest(token, 'setWebhook', {
         url, secret_token: secret, allowed_updates: updates,
       })
+    }
+    if (command === 'piruckle') {
+      const { chat } = sourceConfig(process.env)
+      const member = await botRequest(token, 'getChatMember', { chat_id: chat, user_id: bot.id })
+      const admin = ['administrator', 'creator'].includes(member.status)
+      const present = member.status === 'member' || member.is_member === true
+      const canCollect = admin || (present && bot.can_read_all_group_messages === true)
+      console.log({ status: member.status, privacyDisabled: !!bot.can_read_all_group_messages, canCollect })
+      if (!canCollect) process.exitCode = 1
     }
     const info = await botRequest(token, 'getWebhookInfo', {})
     const activeUpdates = info.allowed_updates || []

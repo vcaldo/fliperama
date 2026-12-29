@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="description" content="Futebol de cabeça no vestiário: chute, cabeceie e faça mais gols que a máquina." />
+    <title>Um Dia no Vestiário</title>
+    <meta name="theme-color" content="#17131f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <div id="frame">
+      <div id="stage" data-screen="loading">
+        <canvas id="field" aria-label="Campo de jogo"></canvas>
+
+        <section class="screen" id="loading">
+          <div class="loading">
+            <p id="loading-text">Carregando o vestiário…</p>
+            <a class="btn main" id="open-bot" href="https://t.me/fliperamagamesbot?game=vestiario" hidden>Abrir no Telegram</a>
+          </div>
+        </section>
+
+        <section class="screen scenic" id="menu">
+          <div class="duo" aria-hidden="true">
+            <img src="assets/gilson.webp" alt="" /><img src="assets/sanches.webp" alt="" />
+          </div>
+          <div class="slab">
+            <h1><small>Um dia no</small>Vestiário</h1>
+            <nav>
+              <button class="btn main" data-go="setup">Jogar</button>
+              <button class="btn" data-go="ranking">Artilheiros</button>
+              <button class="btn" data-go="help">Como jogar</button>
+              <button class="btn" data-sound>Som: ligado</button>
+            </nav>
+          </div>
+          <p class="tip">Obs.: Se estiver no desktop, maximize o jogo e jogue com o teclado.</p>
+        </section>
+
+        <section class="screen scenic" id="setup">
+          <form class="sheet" id="setup-form" autocomplete="off">
+            <h2>Escalação</h2>
+            <div class="cols">
+              <div>
+                <div id="telegram-player">
+                  <span class="field">Seu nome no ranking público</span>
+                  <bdi id="telegram-name"></bdi>
+                </div>
+                <fieldset>
+                  <legend>Você joga com</legend>
+                  <div class="cards" id="characters"></div>
+                </fieldset>
+              </div>
+              <div>
+                <fieldset id="scene-box">
+                  <legend>Cenário</legend>
+                  <div class="cards wide" id="scenes"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Dificuldade da máquina</legend>
+                  <div class="seg" id="difficulties"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Duração</legend>
+                  <div class="seg" id="durations"></div>
+                </fieldset>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn" type="button" data-go="menu">Voltar</button
+              ><button class="btn main" type="submit">Entrar em campo</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="screen scenic" id="ranking">
+          <div class="sheet">
+            <h2>Artilheiros</h2>
+            <p class="note" id="rank-status" role="status"></p>
+            <div class="scroll" id="rank-box" tabindex="0" hidden aria-label="Lista de artilheiros">
+              <table>
+                <thead>
+                  <tr>
+                    <th rowspan="2">Pos.</th>
+                    <th rowspan="2">Nome</th>
+                    <th rowspan="2">Recorde<br />de gols</th>
+                    <th colspan="3" class="wins">Vitórias</th>
+                  </tr>
+                  <tr>
+                    <th>Fácil</th>
+                    <th>Médio</th>
+                    <th>Difícil</th>
+                  </tr>
+                </thead>
+                <tbody id="rank-body"></tbody>
+              </table>
+            </div>
+            <p class="note small">
+              O recorde é o máximo de gols em uma partida e define a ordem. No empate, valem as vitórias no Difícil, depois
+              no Médio e no Fácil. O ranking é compartilhado entre a web e o Telegram.
+            </p>
+            <div class="row">
+              <button class="btn" data-go="menu">Voltar</button
+              ><button class="btn quiet" id="refresh">Atualizar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen scenic" id="help">
+          <div class="sheet">
+            <h2>Como jogar</h2>
+            <div class="cols">
+              <dl class="keys">
+                <div>
+                  <dt><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd></dt>
+                  <dd>Andar</dd>
+                </div>
+                <div>
+                  <dt><kbd>↑</kbd> ou <kbd>W</kbd></dt>
+                  <dd>Pular e cabecear</dd>
+                </div>
+                <div>
+                  <dt><kbd>Espaço</kbd></dt>
+                  <dd>Chutar</dd>
+                </div>
+                <div>
+                  <dt><kbd>Shift</kbd> ou <kbd>↓</kbd></dt>
+                  <dd>Superchute</dd>
+                </div>
+                <div>
+                  <dt><kbd>P</kbd> ou <kbd>Esc</kbd></dt>
+                  <dd>Pausar</dd>
+                </div>
+                <div>
+                  <dt><kbd>M</kbd></dt>
+                  <dd>Som</dd>
+                </div>
+              </dl>
+              <ul class="rules">
+                <li>Você ataca para a direita. Faça mais gols que a máquina antes do relógio zerar.</li>
+                <li>No celular, use os botões na parte de baixo da tela. Dá para jogar em pé ou deitado.</li>
+                <li>Bola baixa sai por cima, bola alta sai reta. Escolha a hora do chute.</li>
+                <li>
+                  A barra embaixo do seu nome enche com o tempo e com toques na bola. Cheia, ela libera o superchute.
+                </li>
+                <li>Empatou? Gol de ouro: 30 segundos, quem marcar leva.</li>
+              </ul>
+            </div>
+            <div class="row"><button class="btn" data-go="menu">Voltar</button></div>
+          </div>
+        </section>
+
+        <section id="hud" aria-label="Placar">
+          <div class="board">
+            <img class="face px" id="f0" alt="" />
+            <div class="team">
+              <span class="tname" id="n0"></span><span class="cname" id="c0"></span
+              ><span class="energy"><i id="e0"></i></span>
+            </div>
+            <output class="pts" id="s0">0</output>
+            <div class="clock"><span id="clock">60</span><small id="golden">Gol de ouro</small></div>
+            <output class="pts" id="s1">0</output>
+            <div class="team right">
+              <span class="tname" id="n1"></span><span class="cname" id="c1"></span
+              ><span class="energy"><i id="e1"></i></span>
+            </div>
+            <img class="face px b" id="f1" alt="" />
+          </div>
+          <button class="icon" id="pause-btn" aria-label="Pausar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+          </button>
+          <button class="icon" id="sound-btn" data-sound-icon aria-label="Som">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 8h4v8H2zM6 6h2v12H6zM8 4h2v16H8zM10 2h2v20h-2z" />
+              <path class="wave" d="M14 8h2v8h-2zM18 4h2v2h-2zM20 6h2v12h-2zM18 18h2v2h-2z" />
+              <path
+                class="cross"
+                d="M14 8h2v2h-2zM16 10h2v2h-2zM18 12h2v2h-2zM20 14h2v2h-2zM20 8h2v2h-2zM18 10h2v2h-2zM16 12h2v2h-2zM14 14h2v2h-2z"
+              />
+            </svg>
+          </button>
+        </section>
+
+        <div id="shout" role="status"></div>
+
+        <div id="touch" aria-hidden="true">
+          <span data-act="left"
+            ><svg viewBox="0 0 24 24"><path d="M14 4h4v16h-4zM10 8h4v8h-4zM6 10h4v4H6z" /></svg
+          ></span>
+          <span data-act="right"
+            ><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM10 8h4v8h-4zM14 10h4v4h-4z" /></svg
+          ></span>
+          <span data-act="super">Super</span>
+          <span data-act="kick">Chute</span>
+          <span data-act="jump"
+            ><svg viewBox="0 0 24 24"><path d="M4 14h16v4H4zM8 10h8v4H8zM10 6h4v4h-4z" /></svg>Pulo</span
+          >
+        </div>
+
+        <section class="screen veil" id="pause">
+          <div class="sheet narrow">
+            <h2>Pausa</h2>
+            <button class="btn main" id="resume">Continuar</button>
+            <button class="btn" id="restart">Reiniciar</button>
+            <button class="btn" data-sound>Som: ligado</button>
+            <label class="range">Música<input type="range" id="vol-music" min="0" max="1" step="0.05" /></label>
+            <label class="range">Efeitos<input type="range" id="vol-effects" min="0" max="1" step="0.05" /></label>
+            <button class="btn quiet" id="quit">Sair para o menu</button>
+          </div>
+        </section>
+
+        <section class="screen veil" id="result">
+          <div class="sheet narrow">
+            <h2 id="res-title"></h2>
+            <p class="final">
+              <span
+                ><img class="px" id="g0" alt="" /><span class="who" id="res-0"></span
+                ><span class="cname" id="d0"></span></span
+              ><b id="res-score"></b
+              ><span
+                ><img class="px b" id="g1" alt="" /><span class="who" id="res-1"></span
+                ><span class="cname" id="d1"></span
+              ></span>
+            </p>
+            <p class="note" id="res-rank" role="status"></p>
+            <button class="btn" id="retry" hidden>Tentar salvar de novo</button>
+            <button class="btn main" id="again">Jogar de novo</button>
+            <button class="btn" id="see-rank">Ver artilheiros</button>
+            <button class="btn quiet" data-go="menu">Menu</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <noscript>Ative o JavaScript para jogar Um Dia no Vestiário.</noscript>
+  </body>
+</html>

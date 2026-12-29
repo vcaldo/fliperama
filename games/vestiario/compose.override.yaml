@@ -1,0 +1,5 @@
+# Local only. Compose automatically includes this file without explicit -f.
+services:
+  vestiario:
+    ports:
+      - "127.0.0.1:${VESTIARIO_PORT:-8182}:8080"

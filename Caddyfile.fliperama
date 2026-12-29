@@ -3,3 +3,14 @@ hugatto.dibre.fun {
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy fliperama:8080
 }
+
+# Somente o cliente e a API do jogo. A coleta e a emissão de códigos são internas.
+piruckle.dibre.fun {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	@public path /games/piruckle/* /healthz
+	handle @public {
+		reverse_proxy piruckle:8080
+	}
+	respond 404
+}

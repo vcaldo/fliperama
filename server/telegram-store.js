@@ -76,7 +76,7 @@ export function telegramStore(directory, bot, now = Date.now) {
         },
         session(cookie) {
           if (!valid(cookie)) return
-          return open().get(`SELECT name FROM tickets WHERE hash = ? AND bot = ? AND kind = 'session'
+          return open().get(`SELECT user_id, name FROM tickets WHERE hash = ? AND bot = ? AND kind = 'session'
             AND expires > ?`, [digest(cookie), scope, now()])
         },
       }

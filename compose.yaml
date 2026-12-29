@@ -12,6 +12,12 @@ services:
       TELEGRAM_ORIGIN: ${TELEGRAM_ORIGIN:-https://hugatto.dibre.fun}
       HUGATTO_TELEGRAM_GAME_SHORT_NAME: ${HUGATTO_TELEGRAM_GAME_SHORT_NAME:-}
       HUGATTO_ORIGIN: ${HUGATTO_ORIGIN:-}
+      TELEGRAM_REMOTE_GAMES: ${TELEGRAM_REMOTE_GAMES:-}
+      PIRUCKLE_TELEGRAM_GAME_SHORT_NAME: ${PIRUCKLE_TELEGRAM_GAME_SHORT_NAME:-piruckle}
+      PIRUCKLE_ORIGIN: ${PIRUCKLE_ORIGIN:-https://piruckle.dibre.fun}
+      PIRUCKLE_INTERNAL_SECRET: ${PIRUCKLE_INTERNAL_SECRET:-}
+      PIRUCKLE_SOURCE_USER_ID: ${PIRUCKLE_SOURCE_USER_ID:-}
+      PIRUCKLE_SOURCE_CHAT_ID: ${PIRUCKLE_SOURCE_CHAT_ID:-}
     volumes:
       - scores:/data
     tmpfs:
@@ -23,7 +29,33 @@ services:
     pids_limit: 24
     logging:
       driver: local
+  piruckle:
+    build:
+      context: .
+      dockerfile: games/piruckle/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    environment:
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-fliperamagamesbot}
+      PIRUCKLE_ORIGIN: ${PIRUCKLE_ORIGIN:-https://piruckle.dibre.fun}
+      PIRUCKLE_TIMEZONE: ${PIRUCKLE_TIMEZONE:-America/Sao_Paulo}
+      PIRUCKLE_INTERNAL_SECRET: ${PIRUCKLE_INTERNAL_SECRET:-}
+      PIRUCKLE_SOURCE_USER_ID: ${PIRUCKLE_SOURCE_USER_ID:-}
+      PIRUCKLE_SOURCE_CHAT_ID: ${PIRUCKLE_SOURCE_CHAT_ID:-}
+    volumes:
+      - piruckle:/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 24
+    logging:
+      driver: local
 volumes:
+  piruckle:
+    name: ${PIRUCKLE_DATA_VOLUME:-piruckle_data}
   scores:
     # Keep the existing deployment and its SQLite files across the project rename.
     name: ${FLIPERAMA_DATA_VOLUME:-hugatto_scores}

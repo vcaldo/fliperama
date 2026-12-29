@@ -1,0 +1,28 @@
+name: vestiario
+services:
+  vestiario:
+    build: ../..
+    image: vestiario
+    command: ["node", "games/vestiario/server.js"]
+    restart: unless-stopped
+    read_only: true
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
+      TELEGRAM_ORIGIN: ${TELEGRAM_ORIGIN:-https://hugatto.dibre.fun}
+      VESTIARIO_ORIGIN: ${VESTIARIO_ORIGIN:-https://vestiario.dibre.fun}
+    volumes:
+      - scores:/data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 24
+    logging:
+      driver: local
+volumes:
+  scores:
+    name: ${VESTIARIO_DATA_VOLUME:-vestiario_scores}
