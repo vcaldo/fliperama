@@ -4,6 +4,13 @@ hugatto.dibre.fun {
 	reverse_proxy fliperama:8080
 }
 
+tabelinha.dibre.fun {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	respond /api/telegram/webhook 404
+	reverse_proxy fliperama:8080
+}
+
 # Somente o cliente e a API do jogo. A coleta e a emissão de códigos são internas.
 piruckle.dibre.fun {
 	encode zstd gzip

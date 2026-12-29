@@ -49,6 +49,13 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
       if (pathname === '/healthz' && ['GET', 'HEAD'].includes(req.method)) {
         return json(res, 200, { ok: true })
       }
+      // Serve a game at the root of its own domain, keeping its usual mount
+      // available for local development and links on the shared site.
+      const host = req.headers.host?.split(':', 1)[0].toLowerCase()
+      const site = apps.find(app => app.hostname && app.hostname === host)
+      if (site && pathname !== site.mount && !pathname.startsWith(site.mount + '/')) {
+        return await site.handle(req, res, pathname, '')
+      }
       for (const app of apps) {
         if (pathname === app.mount && ['GET', 'HEAD'].includes(req.method)) {
           res.writeHead(308, { Location: app.mount + '/' + req.url.slice(pathname.length) }).end()

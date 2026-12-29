@@ -1,0 +1,6 @@
+[
+  { "mensagem": "fzd?", "resposta": "sentado ponte e vc" },
+  { "mensagem": "e a foto do almoço?", "resposta": { "tipo": "emoji_comida_aleatorio" } },
+  { "mensagem": "ql a boa", "resposta": "ytb" },
+  { "mensagem": "botou na chapa?", "resposta": "nada mein, so paguei o uber" }
+]

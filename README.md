@@ -7,6 +7,7 @@ O [@fliperamagamesbot](https://t.me/fliperamagamesbot) reúne jogos e Mini Apps 
 | [Hugatto](games/hugatto/README.md) | `/hugatto` | [Jogar Hugatto](https://hugatto.dibre.fun/games/hugatto/) |
 | [Um Dia no Vestiário](games/vestiario/README.md) | `/vestiario` | Só pelo [Telegram](https://t.me/fliperamagamesbot?game=vestiario) |
 | [Piruckle](games/piruckle/README.md) | `/piruckle` | [Exclusivo do Telegram](https://t.me/fliperamagamesbot?game=piruckle) |
+| [Tabelinha no Telegram com Bobeto e Rotário](games/frisbee/README.md) | [`/tabelinha`](https://t.me/fliperamagamesbot?game=tabelinha) | [Jogar Tabelinha](https://tabelinha.dibre.fun/) |
 
 Em grupos, envie o comando com o nome do bot, como `/piruckle@fliperamagamesbot`, e toque em **Jogar**. O Hugatto compartilha o placar entre web e Telegram. O Piruckle tem um desafio e um ranking por dia.
 
@@ -27,7 +28,7 @@ Com Docker, o serviço local usa a porta 8181. Defina `FLIPERAMA_PORT` para muda
 docker compose up -d --build --wait
 ```
 
-Abra [Hugatto no Docker local](http://127.0.0.1:8181/games/hugatto/).
+Abra [Hugatto](http://127.0.0.1:8181/games/hugatto/) ou [Tabelinha](http://127.0.0.1:8181/games/frisbee/) no Docker local. A Tabelinha também funciona [com npm start](http://127.0.0.1:4173/games/frisbee/). Para registrar um recorde, entre pelo cartão do Telegram.
 
 O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus dois dicionários. A porta local `8182` serve para diagnóstico. A partida exige o botão do Telegram e uma sessão HTTPS. Veja a [configuração e a carga inicial do Piruckle](games/piruckle/README.md).
 

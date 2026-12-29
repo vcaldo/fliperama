@@ -1,6 +1,6 @@
 # Publicar o Fliperama
 
-O serviço `fliperama` serve o Hugatto e o webhook compartilhado. O [serviço do Piruckle](../games/piruckle/Dockerfile) tem outra imagem e outra base. Ambos rodam como usuário `node`, com raiz somente leitura e um volume gravável em `/data` por serviço.
+O serviço `fliperama` serve o Hugatto, a Tabelinha e o webhook compartilhado. O [serviço do Piruckle](../games/piruckle/Dockerfile) tem outra imagem e outra base. Ambos rodam como usuário `node`, com raiz somente leitura e um volume gravável em `/data` por serviço.
 
 | Componente | Configuração |
 | --- | --- |
@@ -10,7 +10,7 @@ O serviço `fliperama` serve o Hugatto e o webhook compartilhado. O [serviço do
 | Destinos internos do Caddy | `fliperama:8080`, com alias `hugatto:8080`, e `piruckle:8080` |
 | Saúde do servidor | `GET /healthz` |
 | Volumes externos | `hugatto_scores` e `piruckle_data`, configuráveis por `FLIPERAMA_DATA_VOLUME` e `PIRUCKLE_DATA_VOLUME` |
-| Domínios | `hugatto.dibre.fun` para o jogo web e o webhook, `piruckle.dibre.fun` para a sessão do Piruckle |
+| Domínios | `hugatto.dibre.fun` para o Hugatto e o webhook, `tabelinha.dibre.fun` para a Tabelinha e `piruckle.dibre.fun` para a sessão do Piruckle |
 
 Use uma instância por volume. O Rubinho e os outros serviços atrás do Caddy têm seus próprios volumes e continuam sob seus respectivos projetos.
 
@@ -70,6 +70,13 @@ docker exec beammp-caddy wget -qO- http://piruckle:8080/healthz
 
 O [Caddyfile.fliperama](../Caddyfile.fliperama) é o bloco de referência para uma instalação nova. Em produção, o container `beammp-caddy` já recebe as portas 80 e 443 e lê `/opt/stacks/beammp-manager/caddy/Caddyfile` no host. Se adicionar um domínio, aponte o DNS para esse proxy e valide o arquivo do Caddy antes de recarregá-lo. A migração no domínio atual funciona com a configuração em uso.
 
+Para a Tabelinha, inclua o bloco de `tabelinha.dibre.fun` no Caddy ativo e preserve o cabeçalho `Host` ao fazer proxy para `fliperama:8080`. Verifique o título da página na raiz e a lista de falas. Depois, use [o cartão da Tabelinha](https://t.me/fliperamagamesbot?game=tabelinha) para conferir o nome de exibição no Telegram.
+
+```sh
+curl -fsS https://tabelinha.dibre.fun/ | grep -F 'Tabelinha no Telegram'
+curl -fsS https://tabelinha.dibre.fun/mensagens.json
+```
+
 Confira o [webhook](telegram.md#registrar-e-conferir-o-webhook) com `info`. A inclusão do Piruckle dispensa mudanças no webhook. Da máquina local, rode os seguintes testes. O verificador consulta o ranking sem gravar partidas.
 
 ```sh
@@ -81,7 +88,7 @@ BASE_URL=https://hugatto.dibre.fun npm run test:browser -- games/hugatto
 
 ## Persistência e rollback
 
-O volume externo sobrevive à recriação dos containers. Para fazer uma cópia consistente do placar depois da migração, pare `fliperama`, copie `fliperama:/data/scores.sqlite` com `docker compose cp` e religue o serviço. Preserve o volume e guarde apenas o arquivo do placar no backup. O banco do bot contém dados temporários de sessão.
+O volume externo sobrevive à recriação dos containers. Para fazer uma cópia consistente dos placares, pare `fliperama`, copie `fliperama:/data/scores.sqlite` (Hugatto) e `fliperama:/data/frisbee/scores.sqlite` (Tabelinha, após a primeira consulta) com `docker compose cp` e religue o serviço. Separe os arquivos por jogo. Preserve o volume e guarde apenas os placares no backup. O banco do bot contém dados temporários de sessão.
 
 Se precisar voltar ao deploy anterior durante a migração, pare o Fliperama e volte a subir o serviço `hugatto` no diretório anterior, com os arquivos Compose originais. Se o Caddy passou a usar `fliperama:8080`, restaure o destino `hugatto:8080`. O volume permanece disponível para o serviço anterior.
 

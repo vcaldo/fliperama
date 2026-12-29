@@ -8,13 +8,13 @@ Bobeto e Rotário trocam mensagens do Telegram arremessando o **aviãozinho de p
 
 O jogo **Tabelinha no Telegram com Bobeto e Rotário** já foi criado no Telegram. Use o cadastro existente no bot [@fliperamagamesbot](https://t.me/fliperamagamesbot).
 
-- **Domínio do jogo** — `frisbee.dibre.fun`
-- **URL pública** — https://frisbee.dibre.fun/
-- **Nome curto no Telegram** (`gameShortName`) — `frisbee`
-- **Comando do bot** — `/frisbee`
-- **Link do jogo no Telegram** — https://t.me/fliperamagamesbot?game=frisbee
+- **Domínio do jogo** — `tabelinha.dibre.fun`
+- **URL pública** — https://tabelinha.dibre.fun/
+- **Nome curto no Telegram** (`gameShortName`) — `tabelinha`
+- **Comando do bot** — `/tabelinha`
+- **Link do jogo no Telegram** — https://t.me/fliperamagamesbot?game=tabelinha
 
-Ao receber `/frisbee`, o bot deve enviar o cartão do jogo. O botão **Jogar** deve abrir o jogo no domínio `frisbee.dibre.fun`, preservando a identificação do jogador pelo Telegram.
+Ao receber `/tabelinha`, o bot deve enviar o cartão do jogo. O botão **Jogar** deve abrir o jogo no domínio `tabelinha.dibre.fun`, preservando a identificação do jogador pelo Telegram.
 
 ## Tela inicial
 
@@ -83,11 +83,11 @@ Some os pontos das três tentativas. Mantenha no servidor um ranking persistente
 
 ## Sprites do jogo
 
-Use os sprites fornecidos pelo usuário nos **três arquivos ZIP na raiz do jogo** (`games/frisbee/`). Confira o conteúdo dos três arquivos e identifique os recursos pelo que contêm, sem depender de nomes de arquivo predefinidos. Use a arte fornecida para montar os personagens, o cenário, o aviãozinho e os balões. Preserve a transparência e os pixels bem definidos.
+Use os sprites fornecidos pelo usuário nos **arquivos ZIP na raiz do jogo** (`games/frisbee/`), incluindo o pacote adicional de arremessos e árvores. Confira o conteúdo dos arquivos e identifique os recursos pelo que contêm, sem depender de nomes de arquivo predefinidos. Use a arte fornecida para montar os personagens, o cenário, o aviãozinho e os balões. Preserve a transparência e os pixels bem definidos.
 
 ## Trilha sonora e efeitos sonoros
 
-Use a trilha sonora e os efeitos sonoros da [adaptação de *California Games* para BBC Micro](https://github.com/huppy/California-Games-for-BBC-Micro), baseada no Commodore 64, a partir dos arquivos de áudio fornecidos pelo usuário. Toque a faixa de abertura na tela inicial e associe os efeitos da prova *Flying Disk* às ações equivalentes do aviãozinho.
+Use as faixas fornecidas pelo usuário, *Louie Louie* na tela inicial e *Flying Disk* na partida, a 10% do volume. Deixe `02 - Menu.flac` de fora. Associe os efeitos da prova *Flying Disk* da [adaptação de *California Games* para BBC Micro](https://github.com/huppy/California-Games-for-BBC-Micro), baseada no Commodore 64, às ações equivalentes do aviãozinho.
 
 ## Cenário em movimento
 
@@ -145,7 +145,7 @@ Ao concluir a implementação e os testes, abra um pull request da branch `feat/
 
 ## Referência visual para o Nano Banana
 
-Esta seção descreve a arte de referência. Na implementação do jogo, use os sprites dos três ZIPs. Para a geração de referências visuais, use o contexto do jogo, incluindo a mecânica das barras, e gere oito imagens estáticas separadas, cada uma em seu próprio arquivo. Não desenhe as barras, não misture a interface com os personagens e não reúna os elementos em uma cena ou folha de sprites.
+Esta seção descreve a arte de referência. Na implementação do jogo, use os sprites dos ZIPs. Para a geração de referências visuais, use o contexto do jogo, incluindo a mecânica das barras, e gere oito imagens estáticas separadas, cada uma em seu próprio arquivo. Não desenhe as barras, não misture a interface com os personagens e não reúna os elementos em uma cena ou folha de sprites.
 
 Use pixel art original com o espírito dos jogos esportivos de 8 bits e o acabamento de 16 bits. Imagine o clima de *California Games* no Super Nintendo, com pixels bem definidos e sem copiar sprites existentes. Mantenha a paleta e o tamanho aparente dos pixels consistentes entre as oito imagens.
 

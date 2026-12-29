@@ -13,7 +13,7 @@ Crie o bot com `/newbot` no [BotFather](https://t.me/BotFather) se necessário. 
 | `TELEGRAM_WEBHOOK_SECRET` | Segredo aleatório, por exemplo gerado por `openssl rand -hex 32` |
 | `TELEGRAM_ORIGIN` | Origem HTTPS do webhook, hoje `https://hugatto.dibre.fun` |
 
-O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o Hugatto continua disponível na web e o bot fica desativado.
+O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o Hugatto e a Tabelinha continuam disponíveis na web e o bot fica desativado.
 
 ## Jogos em containers próprios
 
@@ -29,9 +29,12 @@ Use `/setcommands` no BotFather para publicar a lista completa. Preserve quaisqu
 hugatto - Jogar Hugatto
 vestiario - Jogar Um Dia no Vestiário
 piruckle - Jogar Piruckle
+tabelinha - Jogar Tabelinha no Telegram com Bobeto e Rotário
 ```
 
 Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
+
+O comando `/tabelinha` ou `/tabelinha@fliperamagamesbot` envia o [cartão já cadastrado](https://t.me/fliperamagamesbot?game=tabelinha). **Jogar** abre `https://tabelinha.dibre.fun/` com um código de uso único da pessoa que tocou no botão. O [módulo local](../games/frisbee/README.md) compartilha o webhook do Hugatto. Mantenha `TELEGRAM_ORIGIN` e `TELEGRAM_REMOTE_GAMES` como estão.
 
 ## Registrar e conferir o webhook
 

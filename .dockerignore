@@ -12,6 +12,9 @@ games/**/docs/
 games/**/tests/
 games/**/README.md
 games/**/verify.js
+games/frisbee/*.zip
+games/frisbee/*.flac
+games/frisbee/prompt.md
 games/piruckle/**
 !games/piruckle/source.js
 **/*.sqlite*

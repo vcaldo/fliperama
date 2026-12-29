@@ -1,0 +1,341 @@
+import { readFile } from 'node:fs/promises'
+import { test, expect } from '@playwright/test'
+import { replay } from '../public/js/flight.js'
+
+const base = '/games/frisbee/'
+const pairs = JSON.parse(await readFile(new URL('../mensagens.json', import.meta.url), 'utf8'))
+const name = "João D'Ávila"
+const code = 'x'.repeat(43)
+const sizes = [
+  { width: 1366, height: 768 }, { width: 390, height: 844 }, { width: 844, height: 390 },
+  { width: 375, height: 375 }, { width: 320, height: 568 }, { width: 568, height: 320 },
+]
+const phase = (page, value) => expect(page.locator('#game')).toHaveAttribute('data-phase', value)
+
+async function tick(page, ms) {
+  while (ms > 0) {
+    await page.clock.fastForward(Math.min(100, ms))
+    ms -= 100
+  }
+}
+
+async function open(page) {
+  await page.goto(base + '#code=' + code)
+  await expect(page.locator('#start')).toBeEnabled()
+  await page.evaluate(() => document.fonts.ready)
+}
+
+async function throwPlane(page) {
+  await tick(page, 550)
+  await page.keyboard.press('Space')
+  await phase(page, 'angle')
+  await tick(page, 550)
+  await page.keyboard.press('Space')
+  await phase(page, 'windup')
+  await tick(page, 400)
+  await phase(page, 'flight')
+}
+
+async function layout(page) {
+  // WebKit can deliver the visualViewport resize one frame after the window.
+  await expect.poll(() => page.evaluate(() => {
+    const root = document.documentElement.style
+    return ['height', 'width'].every(dimension =>
+      Math.abs(parseFloat(root.getPropertyValue('--v' + dimension[0])) - visualViewport[dimension]) < 1)
+  })).toBe(true)
+  const values = await page.evaluate(() => {
+    const rect = id => document.getElementById(id).getBoundingClientRect()
+    const map = rect('map'), pitch = rect('pitch'), controls = rect('controls')
+    const shown = [...document.querySelectorAll('#controls button')].map(button => button.getBoundingClientRect())
+      .filter(r => r.width > 0)
+    return {
+      stacked: map.bottom <= pitch.top + .5 && pitch.bottom <= controls.top + .5 && pitch.height > 100,
+      inside: shown.length > 0 && shown.every(r => r.left >= 0 && r.right <= innerWidth + 1 &&
+        r.top >= controls.top && r.bottom <= innerHeight + 1 && r.height >= 40 && r.width >= 40),
+      bars: ['speed-meter', 'angle-meter'].map(id => {
+        const bar = rect(id)
+        const target = document.querySelector('#' + id + ' .target').getBoundingClientRect()
+        return [bar.width > bar.height, Math.abs(bar.x + bar.width / 2 - target.x - target.width / 2) < .5 &&
+          Math.abs(bar.y + bar.height / 2 - target.y - target.height / 2) < .5]
+      }),
+    }
+  })
+  expect(values).toMatchObject({ stacked: true, inside: true })
+  if (await page.locator('#throw-controls').isVisible()) expect(values.bars).toEqual([[true, true], [false, true]])
+}
+
+test.beforeEach(async ({ page }) => {
+  const time = new Date('2026-03-01T10:00:00Z')
+  await page.clock.install({ time })
+  await page.clock.pauseAt(new Date(time.getTime() + 1000))
+  await page.addInitScript(seed => {
+    Math.random = () => seed
+    window.music = []
+    const Audio = window.Audio
+    window.Audio = function (src) {
+      const track = new Audio(src)
+      window.music.push(track)
+      return track
+    }
+  }, 3.5 / pairs.length)
+  // Even when BASE_URL is used, never exchange real credentials or publish a score.
+  await page.route('**/api/telegram/session', route => route.fulfill({ json: { name } }))
+  await page.route('**/api/telegram/scores', route => route.fulfill({ json: { scores: [] } }))
+})
+
+test('nome, guia em quatro passos, ranking, áudio e sorteio da ponte uma vez por carga', async ({ page }) => {
+  const body = []
+  await page.route('**/api/telegram/session', route => {
+    if (route.request().method() === 'POST') body.push(route.request().postDataJSON())
+    return route.fulfill({ json: { name } })
+  })
+  await open(page)
+  const bridge = page.locator('#background')
+  const first = await bridge.getAttribute('data-bridge')
+  expect(first).toBeTruthy()
+  await expect(page).toHaveURL(/\/games\/frisbee\/$/)
+  await expect(page.locator('input')).toHaveCount(0)
+  await expect(page.locator('#name')).toHaveText(name)
+  const audio = await page.evaluate(() => window.music.map(a => [a.getAttribute('src'), a.volume]))
+  expect(audio).toEqual([['assets/audio/louie-louie.mp3', .1], ['assets/audio/flying-disk.mp3', .1]])
+  await page.click('[data-player=rotario]')
+  await page.click('#guide')
+  await expect(page.locator('#how li')).toHaveCount(4)
+  await expect(page.locator('#rules tr')).toHaveCount(6)
+  await page.click('#how .back')
+  await expect(page.locator('#game')).toBeHidden()
+  await page.click('#ranking')
+  await expect(page.locator('#board-message')).toContainText('Ainda não há')
+  await page.click('#board .back')
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await expect(bridge).toHaveAttribute('data-bridge', first)
+    await expect(page.locator('[data-player=rotario]')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#name')).toHaveText(name)
+  }
+  await page.reload()
+  await expect(page.locator('#start')).toBeEnabled()
+  await expect(bridge).not.toHaveAttribute('data-bridge', first)
+  expect(body).toEqual([{ code }])
+})
+
+test('pés alinhados, meia altura e centros das mãos sobre a arte nas duas orientações', async ({ page }) => {
+  await open(page)
+  const { feet, misses } = await page.evaluate(async () => {
+    const { pose, BOBETO_HEIGHT } = await import('./js/poses.js')
+    const { drawPlayer } = await import('./js/renderer.js')
+    const { loadArt } = await import('./js/scenery.js')
+    const art = await loadArt(document.querySelector('#background').dataset.bridge)
+    const canvas = document.createElement('canvas')
+    canvas.width = 672
+    canvas.height = 576
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    ctx.imageSmoothingEnabled = false
+    const feet = [], misses = []
+    for (const id of ['bobeto', 'rotario']) {
+      const scale = 412 / BOBETO_HEIGHT
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      drawPlayer(ctx, art, { scale, x: x => 336 + x * scale, y: y => 538 - y * scale }, pose(id, 0, 1))
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      let first = canvas.height, last = -1
+      for (let i = 3; i < data.length; i += 4) {
+        if (!data[i]) continue
+        last = Math.floor(i / 4 / canvas.width)
+        first = Math.min(first, last)
+      }
+      feet.push({ bottom: last, height: last - first + 1 })
+
+      for (const action of ['release', 'high', 'run', 'dive', 'land']) {
+        for (const direction of [-1, 1]) {
+          for (let frame = 0; frame < (action === 'run' ? 8 : 1); frame++) {
+            const player = pose(id, 0, direction, action, frame)
+            const x = n => (n - player.left) / player.scale
+            const y = n => (player.top - n) / player.scale
+            ctx.clearRect(0, 0, canvas.width, canvas.height)
+            drawPlayer(ctx, art, { scale: 1 / player.scale, x, y }, player)
+            for (const hand of player.hands) {
+              const { data } = ctx.getImageData(Math.round(x(hand.x)), Math.round(y(hand.y)), 1, 1)
+              if (!data[3]) misses.push({ id, direction, action, frame })
+            }
+          }
+        }
+      }
+    }
+    return { feet, misses }
+  })
+  expect(feet).toEqual([{ bottom: 537, height: 412 }, { bottom: 537, height: 206 }])
+  expect(misses).toEqual([])
+})
+
+test('os dois eixos, o lançamento por botão e o mapa sobrevivem à rotação com o avião fora da câmera', async ({ page }) => {
+  // Observe the actual draw commands, without a debug interface in the game.
+  await page.addInitScript(() => {
+    const draw = CanvasRenderingContext2D.prototype.drawImage
+    window.planes = {}
+    CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
+      if (img.src?.endsWith('/aviao-telegram.png')) {
+        const { e, f } = this.getTransform()
+        window.planes[this.canvas.id] = { x: e / this.canvas.width, y: f / this.canvas.height }
+      }
+      return draw.call(this, img, ...args)
+    }
+  })
+  await open(page)
+  await page.click('[data-player=rotario]')
+  await page.click('#start')
+  await tick(page, 550)
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await layout(page)
+    await phase(page, 'speed')
+    await expect(page.locator('#speed-meter')).toHaveAttribute('aria-valuenow', '50')
+  }
+  await page.click('#speed')
+  await expect(page.locator('#speed')).toHaveClass(/locked/)
+  await tick(page, 550)
+  await page.click('#angle')
+  await tick(page, 400)
+  await phase(page, 'flight')
+  await expect(page.locator('#speech')).toHaveText('botou na chapa?')
+  await expect(page.locator('#receiver')).toHaveText('Bobeto')
+  await tick(page, 800)
+  for (const size of sizes) {
+    await page.setViewportSize(size)
+    await layout(page)
+    await phase(page, 'flight')
+    await expect(page.locator('#attempt')).toHaveText('1/3')
+    const { field, map } = await page.evaluate(() => window.planes)
+    if (size.width < size.height) expect(field.x).toBeGreaterThan(1)
+    expect(map.x).toBeGreaterThan(.1)
+    expect(map.x).toBeLessThan(.4)
+    expect(map.y).toBeGreaterThan(0)
+    expect(map.y).toBeLessThan(.55)
+  }
+  await tick(page, 4100)
+  await phase(page, 'outcome')
+  await expect(page.locator('#score')).toHaveText('0000')
+  await expect(page.locator('#speech')).toBeHidden()
+  await expect(page.locator('#speech')).toBeEmpty()
+  await expect(page.locator('#catch-type')).toHaveText('Sem recepção')
+})
+
+test('pausa congela o voo e o mouse move Bobeto para pegar o emoji', async ({ page }) => {
+  await open(page)
+  await page.evaluate(seed => { Math.random = () => seed }, 1.5 / pairs.length)
+  await page.click('[data-player=rotario]')
+  await page.click('#start')
+  await throwPlane(page)
+  await expect(page.locator('#speech')).toHaveText('e a foto do almoço?')
+  await tick(page, 2000)
+  await page.click('#pause-game')
+  await expect(page.locator('#paused')).toBeVisible()
+  const map = () => page.locator('#map').evaluate(canvas => canvas.toDataURL())
+  const frozen = await map()
+  await page.clock.fastForward(10000)
+  expect(await map()).toBe(frozen)
+  await page.click('#resume')
+  await phase(page, 'flight')
+  for (const [action, ms] of [['left', 500], ['high', 1400]]) {
+    const button = page.locator('[data-action=' + action + ']')
+    const box = await button.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await expect(button).toHaveClass(/held/)
+    await tick(page, ms)
+    await page.mouse.up()
+  }
+  await phase(page, 'outcome')
+  await expect(page.locator('#gain')).toHaveText('+350')
+  const emoji = await page.locator('#speech').textContent()
+  expect(emoji).toMatch(/^\p{Extended_Pictographic}$/u)
+  await tick(page, 500)
+  await expect(page.locator('#speech')).toHaveText(emoji)
+})
+
+test('três recepções pelo teclado, resposta do par, placar reproduzido e posição final', async ({ page }) => {
+  const runs = []
+  const player = { position: 1, name, best: 1050 }
+  await page.route('**/api/telegram/scores', route => {
+    if (route.request().method() === 'POST') runs.push(route.request().postDataJSON())
+    return route.fulfill({ json: { scores: [player], player } })
+  })
+  await open(page)
+  await page.click('#start')
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('#attempt')).toHaveText(i + '/3')
+    await throwPlane(page)
+    await expect(page.locator('#speech')).toHaveText('botou na chapa?')
+    await tick(page, 3600)
+    await page.keyboard.down('ArrowRight')
+    await page.keyboard.down('ArrowUp')
+    await tick(page, 800)
+    await page.keyboard.up('ArrowUp')
+    await page.keyboard.up('ArrowRight')
+    await phase(page, 'outcome')
+    await expect(page.locator('#speech')).toBeVisible()
+    await expect(page.locator('#speech')).toHaveText('nada mein, so paguei o uber')
+    await expect(page.locator('#gain')).toHaveText('+350')
+    await expect(page.locator('#score')).toHaveText(String(i * 350).padStart(4, '0'))
+    await page.click('#next')
+  }
+  await expect(page.locator('#total')).toHaveText('1050 pontos')
+  await expect(page.locator('#position')).toContainText('1º no ranking')
+  expect(runs).toHaveLength(1)
+  expect(Object.keys(runs[0]).sort()).toEqual(['attempts', 'launcher'])
+  expect(replay(runs[0])).toBe(1050)
+  await page.click('#result-board')
+  await expect(page.locator('#rows .me')).toContainText(name)
+  await page.click('#board .back')
+  await page.click('#result .home-button')
+  await expect(page.locator('#home')).toBeVisible()
+})
+
+test('dois dedos mantêm a corrida e o braço, inclusive ao soltar em ordem inversa', async ({ page, browserName, hasTouch }) => {
+  test.skip(browserName !== 'chromium' || !hasTouch, 'Injeção de dois dedos via tela de toque Chromium')
+  await open(page)
+  await page.tap('#start')
+  await throwPlane(page)
+  await tick(page, 3600)
+  const session = await page.context().newCDPSession(page)
+  const finger = async (action, id) => {
+    const box = await page.locator('[data-action=' + action + ']').boundingBox()
+    return { id, x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+  const right = await finger('right', 1)
+  const up = await finger('high', 2)
+  const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
+  await touch('touchStart', [right])
+  await touch('touchStart', [right, up])
+  await expect(page.locator('#controls .held')).toHaveCount(2)
+  await touch('touchEnd', [up])
+  await expect(page.locator('[data-action=right]')).toHaveClass(/held/)
+  await expect(page.locator('#controls .held')).toHaveCount(1)
+  await touch('touchStart', [right, up])
+  await tick(page, 700)
+  await touch('touchEnd', [])
+  await expect(page.locator('#gain')).toHaveText('+350')
+  await expect(page.locator('#controls .held')).toHaveCount(0)
+})
+
+test('sem armazenamento ou sessão, a web não inventa identidade nem envia pontos', async ({ page }) => {
+  let submissions = 0
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Storage disabled') } })
+  })
+  await page.route('**/api/telegram/session', route => route.fulfill({ status: 401, json: {} }))
+  await page.route('**/api/telegram/scores', route => {
+    submissions++
+    return route.fulfill({ status: 401, json: {} })
+  })
+  await open(page)
+  await expect(page.locator('#open-bot')).toHaveAttribute('href', 'https://t.me/fliperamagamesbot?game=tabelinha')
+  await expect(page.locator('#name')).toBeHidden()
+  await page.click('#start')
+  for (let i = 0; i < 3; i++) {
+    await throwPlane(page)
+    await tick(page, 5000)
+    await page.click('#next')
+  }
+  await expect(page.locator('#position')).toContainText('Jogue pelo Telegram')
+  expect(submissions).toBe(0)
+})
