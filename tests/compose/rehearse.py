@@ -50,7 +50,12 @@ def rehearse(bundle, root):
         if key.startswith(("COMPOSE", "TELEGRAM", "FLIPERAMA", *prefixes)):
             del os.environ[key]
     (root / ".env").write_text("".join(k + "=" + v + "\n" for k, v in bundle["fake"].items()))
-    shutil.copyfile("tests/compose/mock.mjs", root / "mock.mjs")
+    # The runner can own these files as UID 1001, while the app runs as 1000.
+    # Only the public mock module needs to be readable across that boundary.
+    mock = root / "mock.mjs"
+    shutil.copyfile("tests/compose/mock.mjs", mock)
+    mock.chmod(0o644)
+    require((root / ".env").stat().st_mode & 0o777 == 0o600, "Ambiente do ensaio exposto")
     overrides = "services:\n  caddy:\n    ports: !override ['127.0.0.1:0:80']\n"
     for name in bundle["pin"]["images"]:
         if name != "piruckle":
@@ -62,6 +67,8 @@ def rehearse(bundle, root):
     (root / "test.yaml").write_text(overrides)
     stack = Rehearsal(bundle, root, project)
     stack.stage()
+    docker("run", "--rm", "--network", "none", "--pull", "never", "--user", "65534:65534",
+           "-v", str(mock) + ":/mock.mjs:ro", "--entrypoint", "test", stack.images["bot"], "-r", "/mock.mjs")
     stack.install()
     stack.publish()
     before = stack.compose("ps", "-q")
