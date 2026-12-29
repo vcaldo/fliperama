@@ -38,6 +38,10 @@ Abra [Hugatto](http://127.0.0.1:8181/games/hugatto/) ou [Tabelinha](http://127.0
 
 O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus dois dicionários. A porta local `8182` serve para diagnóstico. A partida exige o botão do Telegram e uma sessão HTTPS. Veja a [configuração e a carga inicial do Piruckle](games/piruckle/README.md).
 
+## Releases e deploy
+
+O CI publica no GHCR as imagens dos cinco serviços após os testes da `main`. Para criar uma versão, execute **Publicar release** no GitHub Actions com a versão e o SHA completo. No servidor já migrado, use `node tools/deploy.mjs` para a última versão estável ou `node tools/deploy.mjs v1.2.3` para uma versão específica. Veja [preparação, acesso privado e reversão](docs/publicacao.md#releases-e-deploy-manual).
+
 ## Estrutura
 
 | Caminho | Responsabilidade |

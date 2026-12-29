@@ -1,0 +1,39 @@
+name: Publicar release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versão estável (v1.2.3)
+        required: true
+        type: string
+      sha:
+        description: SHA completo de um commit integrado à main
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency: release-${{ inputs.version }}
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Entrar no GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Conferir commit e imagens e publicar com manifesto
+        env:
+          VERSION: ${{ inputs.version }}
+          SHA: ${{ inputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/ci.mjs release "$VERSION" "$SHA"

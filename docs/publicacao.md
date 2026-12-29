@@ -4,6 +4,58 @@ Use o projeto `fliperama` com [compose.yaml](../compose.yaml) e [compose.prod.ya
 
 **Exija autorização explícita antes de intervir em produção, DNS, Caddy ativo, webhook ou BotFather.** A adoção do [DNS no Terraform](../infra/terraform/dns/README.md) dispensa alterações de registros para esta migração. Preserve `@fliperamagamesbot` e `https://hugatto.dibre.fun/api/telegram/webhook`. Não rode `set`.
 
+## Releases e deploy manual
+
+Este fluxo pressupõe a instalação com os volumes externos já preparados. Para sair da instalação antiga com bancos compartilhados, siga primeiro a [migração](#inventário-e-destino). Os workflows só publicam no GitHub e no GHCR. A atualização do servidor é manual.
+
+### Publicar uma versão
+
+1. Aguarde o job `images` do [CI](../.github/workflows/ci.yml) na `main`. PRs executam os testes. Cada push na `main` que passa nos testes publica `ghcr.io/vcaldo/fliperama/<serviço>:<sha>` para todos os serviços com `build` no Compose. O SHA tem 40 caracteres. Não há tag Docker `latest`.
+2. Em **Actions → Publicar release → Run workflow**, escolha a branch `main`, uma versão inédita como `v1.2.3` e o SHA completo da execução do CI. Use o commit integrado, inclusive em merges por squash. Também é possível executar na raiz de uma cópia local com GitHub CLI autenticado.
+
+   ```sh
+   git fetch origin main
+   gh workflow run release.yml --ref main -f version=v1.2.3 -f sha="$(git rev-parse origin/main)"
+   ```
+
+3. O [workflow manual](../.github/workflows/release.yml) confere o histórico da `main`, a tag e as imagens do Compose daquele commit. Se listar serviços pendentes, confira a execução do CI e as permissões dos pacotes antes de repetir. Essa falha ocorre antes da criação da tag e da release.
+4. Confira a tag no commit escolhido, as notas geradas e o anexo `manifest.json` na [página de releases](https://github.com/vcaldo/fliperama/releases). O manifesto contém `version`, `sha` e o mapa `images`, com uma referência `ghcr.io/vcaldo/fliperama/<serviço>@sha256:<64 hexadecimais>` por serviço. A release reutiliza as imagens do CI. Retenha os digests das versões que pretende reinstalar.
+
+O CI usa o token temporário do GitHub com leitura do repositório. Só o job de imagens recebe escrita de pacotes. A release usa leitura de pacotes e escrita de conteúdo para a tag e a publicação. Para pacotes preexistentes, confira se o repositório tem acesso em **Manage Actions access**.
+
+### Preparar o servidor
+
+Use Node.js 20.10+ e Docker com Compose v2 ou superior e suporte a `up --wait`. Mantenha na raiz operacional [compose.yaml](../compose.yaml), [compose.prod.yaml](../compose.prod.yaml), [.env.example](../.env.example), o `.env` privado existente (0600) e os arquivos [tools/deploy.mjs](../tools/deploy.mjs) e [tools/images.mjs](../tools/images.mjs) da revisão aprovada. Não é preciso instalar pacotes npm. Confira a rede externa, os volumes e a compatibilidade das configurações e dos bancos com a versão desejada. Mudanças na lista de serviços exigem atualizar os arquivos de infraestrutura separadamente.
+
+- Para um repositório privado, injete `GH_TOKEN` no ambiente do operador por um gerenciador de segredos. Use um token de acesso restrito a este repositório com [Contents em leitura](https://docs.github.com/en/rest/releases/releases#get-the-latest-release). A API pública dispensa o token.
+- Para pacotes privados, use uma conta com acesso de leitura aos cinco pacotes e um [token clássico com `read:packages`](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). Autorize o SSO se necessário. Configure um gerenciador de credenciais do Docker para o usuário que fará o deploy e autentique uma vez. Exemplo em Bash com valores injetados pelo gerenciador de segredos.
+
+  ```bash
+  printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+  unset GHCR_TOKEN
+  ```
+
+Mantenha os tokens fora do repositório, do `.env` dos serviços, dos logs, das gravações e dos testes. Evite rastreamento de comandos com `set -x`.
+
+### Atualizar ou voltar a uma versão
+
+Com autorização, na raiz operacional, registre a versão anterior e faça um backup consistente antes de mudanças de dados. Execute **um** dos comandos por vez.
+
+```sh
+node tools/deploy.mjs          # Última release estável indicada pelo GitHub
+node tools/deploy.mjs v1.2.3   # Instalar ou voltar a esta versão publicada
+```
+
+O script exibe a versão, recusa rascunhos e pré-releases, compara o SHA com a tag Git e valida os serviços, caminhos e digests do manifesto. Só após todos os downloads executa `up` com as imagens fixadas por digest e aguarda a saúde dos serviços no projeto `fliperama`. A sobreposição de imagens é enviada ao Compose pela entrada padrão. O script preserva o `.env`, os volumes, as redes, o bot e o webhook. Para reaplicar uma versão, use o script novamente. Um `up` avulso sem a sobreposição pode substituir as imagens.
+
+Em caso de erro, o comando termina com código diferente de zero. Falhas de validação ou download deixam os containers em execução intactos. Uma falha durante o `up` pode deixar versões misturadas. Confira o estado e os digests, corrija a causa ou rode o comando com a versão anterior. A reversão de imagens mantém os dados atuais. Se o esquema mudou, siga o plano de restauração da migração antes de voltar.
+
+```sh
+docker compose -p fliperama -f compose.yaml -f compose.prod.yaml ps
+docker compose -p fliperama -f compose.yaml -f compose.prod.yaml ps -q |
+  xargs -r docker inspect --format '{{.Name}} {{.Config.Image}} {{.State.Health.Status}}'
+```
+
 ## Ensaio local isolado
 
 Use Docker local com socket Unix ou named pipe do Docker Desktop. Na raiz, sem apontar para um servidor remoto, execute:
@@ -12,11 +64,14 @@ Use Docker local com socket Unix ou named pipe do Docker Desktop. Na raiz, sem a
 docker context show
 docker compose --env-file .env.example -f compose.yaml -f compose.override.yaml config --quiet
 docker compose --env-file .env.example -f compose.yaml -f compose.prod.yaml config --quiet
+npm test
 node tests/compose/run.js
 python -B -m unittest discover -s tests -p migrate.py
 ```
 
 O [ensaio](../tests/compose/run.js) substitui credenciais, usa `.env.example`, portas aleatórias em loopback, projeto e cinco volumes com UUID. Mudar somente `-p` não isola volumes com `name`. O ensaio sobe a combinação local com a [Bot API simulada](../tests/compose/mock.mjs) e um Caddy HTTP descartável com os blocos versionados. Verifica os quatro hosts, aliases, bloqueios, comandos, callbacks, códigos, cookies, recibos e dados após recriação. Testa também a reunião e a separação dos bancos em área temporária. Remove apenas os recursos do ensaio. Não testa o TLS nem o aplicativo real do Telegram. Use Python 3.11+ para o teste unitário de reversão.
+
+Com Buildx disponível, o mesmo ensaio publica as imagens em um registro Docker temporário em loopback, resolve os digests, simula a API de releases e executa o deploy no projeto isolado. Confere a imagem de cada container e a persistência após a troca. Os [testes do fluxo](../tests/release.test.js) cobrem também a escolha de versão, imagens pendentes, manifesto inválido e falhas de download e atualização. Não são necessárias credenciais do GitHub nem do GHCR.
 
 ## Inventário e destino
 

@@ -5,6 +5,8 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { deploy } from '../../tools/deploy.mjs'
+import { buildServices, pushImages, resolveImages } from '../../tools/images.mjs'
 
 const project = 'ensaio-' + randomUUID()
 const games = ['hugatto', 'tabelinha', 'piruckle', 'vestiario']
@@ -12,21 +14,26 @@ const services = ['bot', ...games]
 const tmp = mkdtempSync(join(tmpdir(), project))
 const env = { ...process.env }
 for (const key of Object.keys(env)) {
-  if (/^(COMPOSE|TELEGRAM|BOT|FLIPERAMA|HUGATTO|TABELINHA|VESTIARIO|PIRUCKLE|PROXY_NETWORK)_?/i.test(key)) delete env[key]
+  if (/^(COMPOSE|TELEGRAM|BOT|FLIPERAMA|HUGATTO|TABELINHA|VESTIARIO|PIRUCKLE|PROXY_NETWORK|GH_TOKEN|GITHUB_TOKEN)/i.test(key)) delete env[key]
 }
 Object.assign(env, {
+  COMPOSE_PROJECT_NAME: project,
   TELEGRAM_BOT_TOKEN: '999:fake', TELEGRAM_WEBHOOK_SECRET: 'fake-secret',
   PIRUCKLE_INTERNAL_SECRET: 'only-for-docker-tests'.repeat(2),
   PIRUCKLE_SOURCE_USER_ID: '100', PIRUCKLE_SOURCE_CHAT_ID: '-555555',
 })
 const overrides = {}
+const testImages = []
 for (const service of services) {
   env[service.toUpperCase() + '_PORT'] = '0'
   env[service.toUpperCase() + '_DATA_VOLUME'] = project + '_' + service
-  if (service !== 'piruckle') overrides[service] = {
+  const image = project + '-' + service + ':local'
+  testImages.push(image)
+  overrides[service] = { image }
+  if (service !== 'piruckle') Object.assign(overrides[service], {
     environment: { NODE_OPTIONS: '--import=/mock.mjs' },
     volumes: ['./tests/compose/mock.mjs:/mock.mjs:ro'],
-  }
+  })
 }
 const caddy = join(tmp, 'Caddyfile')
 writeFileSync(caddy, readFileSync('Caddyfile.fliperama', 'utf8').replace(/^(\w+\.dibre\.fun) /gm, 'http://$1 '))
@@ -34,13 +41,44 @@ overrides.proxy = {
   image: 'caddy:2-alpine', ports: ['127.0.0.1:0:80'],
   volumes: [caddy + ':/etc/caddy/Caddyfile:ro'],
 }
+overrides.registry = {
+  image: 'registry:2', ports: ['127.0.0.1:0:5000'],
+  tmpfs: ['/var/lib/registry'],
+}
 const extra = join(tmp, 'test.json')
 writeFileSync(extra, JSON.stringify({ services: overrides }))
-const docker = (...args) => execFileSync('docker', args, { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim()
+const run = (args, input) => execFileSync('docker', args, {
+  env, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'],
+}).trim()
+const docker = (...args) => run(args)
 const compose = (files, ...args) => docker('compose', '--env-file', '.env.example', '-p', project,
   '-f', 'compose.yaml', ...files.flatMap(file => ['-f', file]), ...args)
 const local = (...args) => compose(['compose.override.yaml', extra], ...args)
 const port = (service, internal = 8080) => Number(local('port', service, String(internal)).split(':').pop())
+async function deployLocal() {
+  const prefix = '127.0.0.1:' + port('registry', 5000) + '/' + project
+  const sha = 'a'.repeat(40)
+  const version = 'v1.0.0'
+  const names = buildServices(readFileSync('compose.yaml'), run)
+  assert.deepEqual(names, [...services].sort())
+  testImages.push(...names.map(name => prefix + '/' + name + ':' + sha))
+  pushImages(names, prefix, sha, run)
+  const manifest = resolveImages(names, prefix, version, sha, run)
+  const responses = {
+    'releases/latest': { tag_name: version, draft: false, prerelease: false, published_at: '2026-01-01',
+      assets: [{ name: 'manifest.json', id: 1 }] },
+    ['git/ref/tags/' + version]: { object: { type: 'commit', sha } },
+    'releases/assets/1': manifest,
+  }
+  await deploy(undefined, {
+    prefix, run, api: path => responses[path],
+    compose: ['compose', '--env-file', '.env.example', '-p', project, '-f', 'compose.yaml',
+      '-f', 'compose.override.yaml', '-f', extra],
+  })
+  for (const name of names) {
+    assert.equal(docker('inspect', '--format', '{{.Config.Image}}', local('ps', '-q', name)), manifest.images[name])
+  }
+}
 let proxy
 function http(game, path, body, headers = {}, target = proxy) {
   return new Promise((resolve, reject) => {
@@ -135,7 +173,7 @@ try {
   const before = await daily()
   assert.equal(before.status, 200)
   assert.match(before.text, /"length":7/)
-  local('up', '-d', '--force-recreate', '--wait')
+  await deployLocal()
   await verifyRouting()
   for (const game of games) {
     await update(commands[game])
@@ -160,6 +198,11 @@ try {
       'python -c "from migrate import *; migrate(Path(\'/tmp\'), \'split\')"')
   console.log('Compose local e produção, Caddy, webhook, sessões, recibos e dados dos quatro jogos OK')
 } finally {
-  if (started) local('down', '--volumes', '--rmi', 'local')
+  if (started) {
+    local('down', '--volumes')
+    for (const tag of testImages) {
+      if (docker('image', 'ls', '-q', tag)) docker('image', 'rm', tag)
+    }
+  }
   rmSync(tmp, { recursive: true })
 }
