@@ -23,10 +23,17 @@ jobs:
       - run: python3 -B -m unittest discover -s tests -p migrate.py
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
+
+  compose:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: node tests/compose/run.js
 
   images:
-    needs: tests
+    needs: [tests, compose]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
