@@ -6,6 +6,14 @@ const addresses = /(?:\b(?:[a-z]+:\/\/|www\.)|[\w.+-]+@|(?:[\p{L}\d-]+\.)+[\p{L}
 const tags = /[@#][\p{L}\p{M}\d_]+|(?<![\p{L}\d])\/\w+(?:@\w+)?/gu
 const runs = /([a-z])\1{2,}/g
 
+export function messageTokens(text) {
+  return text.replace(addresses, ' ').replace(tags, ' ').matchAll(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)
+}
+
+export function reduceRuns(raw) {
+  return raw.replace(runs, '$1')
+}
+
 // Reduce each long run independently: "pesssoooa" also needs the mixed
 // variant "pessoa". At most eight runs survive the length check.
 function knownReduction(raw, known) {
@@ -19,13 +27,13 @@ function knownReduction(raw, known) {
 
 export function extract(text, known) {
   const words = []
-  const tokens = text.replace(addresses, ' ').replace(tags, ' ').match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu)
+  const tokens = Array.from(messageTokens(text), match => match[0])
   for (const original of new Set(tokens)) {
     const raw = fold(original)
     if (!/^[a-z]+$/.test(raw) || new Set(raw).size < 3) continue
     if (/^[aehikrsu]+$/.test(raw) && /h.*h|k.*k/.test(raw)) continue
 
-    const word = raw.replace(runs, '$1')
+    const word = reduceRuns(raw)
     if (word.length < 4 || word.length > 8 || knownReduction(raw, known)) continue
     words.push({ word, original })
   }

@@ -122,8 +122,27 @@ function drawBoard(animate) {
     key.setAttribute('aria-label', key.textContent + (mark ? ', ' + labels[mark] : ''))
   }
   keyboard.hidden = !!result
+  $('hint').hidden = !state.hint
   $('finished').hidden = !result
   status()
+}
+
+function showHint() {
+  const quote = $('hint-text')
+  quote.replaceChildren()
+  for (const part of state.hint.split(/(████)/)) {
+    if (part !== '████') {
+      quote.append(part)
+      continue
+    }
+    const block = document.createElement('span')
+    block.setAttribute('role', 'img')
+    block.setAttribute('aria-label', 'palavra oculta')
+    block.textContent = part
+    quote.append(block)
+  }
+  $('no-context').hidden = /\p{L}/u.test(state.hint)
+  $('hint-panel').showModal()
 }
 
 function showResult() {
@@ -261,6 +280,7 @@ document.addEventListener('keydown', event => {
 })
 
 $('help').onclick = () => $('help-panel').showModal()
+$('hint').onclick = showHint
 $('retry').onclick = () => start()
 $('summary').onclick = showResult
 $('ranking').onclick = $('show-ranking').onclick = $('standings').onclick = $('refresh').onclick = ranking

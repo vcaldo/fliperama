@@ -9,7 +9,9 @@ O desafio é descobrir uma palavra que apareceu no grupo e não consta nos dicio
 | 4 a 6 | 6 | 6 |
 | 7 ou 8 | 7 | 7 |
 
-Ao acertar, você ganha um ponto pelo acerto e um por tentativa que sobrou. A derrota vale zero. O ranking diário mostra os dez melhores resultados pelo nome do Telegram. Em empate, vem primeiro quem concluiu antes. A grafia original, a mensagem e a data aparecem apenas ao terminar.
+Durante a partida, toque em **💡 Dica** para ver até 15 palavras da mensagem de origem. O servidor mostra cerca de 40% das palavras, dando preferência a palavras próximas que formem uma expressão. As demais aparecem como `████`. A resposta e suas repetições ficam sempre escondidas, mesmo quando não sobra nenhuma palavra para mostrar. A dica é a mesma para todos no desafio do dia e não consome tentativas nem pontos.
+
+Ao acertar, você ganha um ponto pelo acerto e um por tentativa que sobrou. A derrota vale zero. O ranking diário mostra os dez melhores resultados pelo nome do Telegram. Em empate, vem primeiro quem concluiu antes. A grafia original, a mensagem completa e a data aparecem apenas ao terminar.
 
 ## BotFather e sessão
 

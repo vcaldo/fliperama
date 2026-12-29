@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import sqlite from 'node-sqlite3-wasm'
 import { eligible } from './source.js'
 import { extract } from './extract.js'
+import { hint } from './hint.js'
 import { feedback, maxAttempts, normalizeGuess } from './rules.js'
 
 export const DEFAULT_ZONE = 'America/Sao_Paulo'
@@ -131,11 +132,10 @@ function play(db, day, player, entry) {
     day, length: word.length, limit,
     guesses: guesses.map(guess => ({ guess, feedback: feedback(word, guess) })),
   }
-  if (result) {
-    const origin = db.get(`SELECT x.original_form AS original, m.date, m.text
-      FROM game_word_messages x JOIN messages m ON m.id = x.message_id WHERE x.id = ?`, source_id)
-    state.result = { score: result.score, word, ...origin }
-  }
+  const origin = db.get(`SELECT x.original_form AS original, m.date, m.text
+    FROM game_word_messages x JOIN messages m ON m.id = x.message_id WHERE x.id = ?`, source_id)
+  if (result) state.result = { score: result.score, word, ...origin }
+  else state.hint = hint(origin.text, origin.original, word)
   return state
 }
 

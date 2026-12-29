@@ -7,6 +7,7 @@ import test from 'node:test'
 import sqlite from 'node-sqlite3-wasm'
 import { openGame } from '../database.js'
 import { extract } from '../extract.js'
+import { hint } from '../hint.js'
 import { feedback, normalizeGuess } from '../rules.js'
 import { importMessages } from '../tools/import.js'
 
@@ -48,6 +49,47 @@ test('extrai só letras, preserva a grafia e ignora endereços, números, risada
     { word: 'zumpa', original: 'zumpa' },
     { word: 'fritux', original: 'fri\u0301tux' },
   ])
+})
+
+test('dica preserva contexto, pontuação e cerca de 40% das palavras em torno da grafia sorteada', () => {
+  const text = 'Eu levei o Fritux pra jogar bola no campo hoje!'
+  const clue = hint(text, 'Fritux', 'fritux')
+  assert.equal(clue.match(/████/g).length, 6)
+  assert.match(clue, /jogar bola/)
+  assert.ok(clue.endsWith('!'))
+  const long = 'Fritux ' + 'antes '.repeat(12) + 'Frííítux ' + 'depois '.repeat(12)
+  const words = hint(long, 'Frííítux', 'fritux').split(' ')
+  assert.equal(words.length, 17)
+  assert.equal(words[0], '…')
+  assert.equal(words[8], '████')
+  assert.equal(words.at(-1), '…')
+  assert.equal(words.filter(w => w === '████').length, 9)
+})
+
+test('dica oculta todas as ocorrências, mesmo sem contexto ou com grafias diferentes', () => {
+  assert.equal(hint('Fritux!', 'Fritux', 'fritux'), '████!')
+  const text = 'Fritux FRÍTUX fri\u0301tux Frííítux frituxes @alguem https://exemplo.org/Fritux 12:45'
+  assert.equal(hint(text, 'Frííítux', 'fritux'), '████ ████ ████ ████ ████ ████: ████')
+  assert.equal(hint('texto sem a origem', 'Fritux', 'fritux'), '████')
+})
+
+test('dica não muda com palpites, novas mensagens, outro jogador ou reinício e só acompanha a partida aberta', async t => {
+  const f = await fixture(t)
+  const text = 'Você viu Frííítux em casa?'
+  f.game.collect([row(1, text)])
+  const first = f.game.game(player)
+  assert.match(first.hint, /████/)
+  assert.doesNotMatch(JSON.stringify(first), /fr[ií]|original|date|user_id|text|1765399999/i)
+  f.game.collect([row(2, 'Fritux')])
+  const entry = { day: first.day, guess: 'xxxxxx', attempt: 1 }
+  assert.equal(f.game.game(player, entry).hint, first.hint)
+  f.restart()
+  assert.equal(f.game.game(player).hint, first.hint)
+  assert.equal(f.game.game({ user_id: 9, name: 'Ana' }).hint, first.hint)
+  const end = f.game.game(player, { ...entry, guess: 'fritux', attempt: 2 })
+  assert.equal(end.hint, undefined)
+  assert.equal(end.result.text, text)
+  assert.equal(end.result.score, 5)
 })
 
 test('apenas os acentos são ignorados no palpite, e as letras exatas têm prioridade nas repetições', () => {

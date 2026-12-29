@@ -38,7 +38,7 @@ const test = base.extend({
 
 async function inside(page) {
   await expect.poll(() => page.evaluate(() => {
-    const visible = ['#board', '#status', '#keyboard', '#game h1', '#help', '#ranking', '.details']
+    const visible = ['#board', '#status', '#hint', '#keyboard', '#game h1', '#help', '#ranking', '.details']
     return visible.filter(selector => {
       const r = document.querySelector(selector).getBoundingClientRect()
       return r.width < 1 || r.height < 1 || r.x < -1 || r.y < -1 ||
@@ -63,6 +63,38 @@ test('link sem código, base esgotada e tentativa de reutilizar o código', asyn
   await expect(page.locator('#game')).toBeHidden()
   await page.reload()
   await expect(page.locator('#notice')).toContainText('Volte ao Telegram')
+})
+
+test('dica preserva o rascunho e as tentativas, persiste ao recarregar e some no fim', async ({ app, page }) => {
+  await app.update({ message: message('Frííítux no coração, muito teste!') })
+  await page.goto(await app.launch())
+  const button = page.getByRole('button', { name: '💡 Dica' })
+  const dialog = page.locator('#hint-panel')
+  await expect(button).toBeVisible()
+  await expect(dialog).toBeHidden()
+  await page.keyboard.type('xx')
+  await button.click()
+  await expect(dialog).toBeVisible()
+  const clue = await page.locator('#hint-text').innerText()
+  expect(clue).toContain('coração')
+  expect(clue.match(/████/g)).toHaveLength(3)
+  await expect(dialog).not.toContainText(/frí|2025|JoãO/i)
+  await page.keyboard.type('ab')
+  await dialog.locator('.close').click()
+  await expect(page.locator('.active')).toHaveText('XX')
+  await expect(page.locator('#status')).toContainText('1 de 6')
+  await page.keyboard.type('xxxx')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#status')).toContainText('2 de 6')
+  await page.reload()
+  await button.click()
+  await expect(page.locator('#hint-text')).toHaveText(clue)
+  await dialog.locator('.close').click()
+  await page.keyboard.type('fritux')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#score')).toContainText('5 pontos')
+  await page.locator('#result-panel .close').click()
+  await expect(page.locator('#hint')).toBeHidden()
 })
 
 test('teclado de toque e físico, rotação, retomada, revelação e ranking', async ({ app, page, hasTouch }) => {
@@ -122,6 +154,10 @@ test('desafio muda com a tela aberta, derrota e sessão expirada', async ({ app,
   await app.update({ message: message('Zumpa') })
   await page.goto(await app.launch())
   await expect(page.locator('.active b')).toHaveCount(5)
+  await page.locator('#hint').click()
+  await expect(page.locator('#hint-text')).toHaveText('████')
+  await expect(page.locator('#no-context')).toBeVisible()
+  await page.locator('#hint-panel .close').click()
   await app.update({ message: message('Puxa', 22) })
   app.advance(31_000)
   await page.keyboard.type('zumpa')

@@ -57,7 +57,10 @@
     <section id="play" aria-label="Tabuleiro">
       <div id="board" role="list"></div>
     </section>
-    <p id="status" role="status"></p>
+    <div class="turn">
+      <p id="status" role="status"></p>
+      <button id="hint" aria-haspopup="dialog">💡 Dica</button>
+    </div>
     <section id="keyboard" aria-label="Teclado"></section>
     <section id="finished" hidden>
       <button id="summary">Ver resultado</button>
@@ -75,8 +78,15 @@
       <div><b data-mark="absent">R</b> Letra ausente ou sem outra cópia</div>
     </div>
     <p>Toque em <strong>✓</strong> ou aperte Enter para enviar. Você tem <b id="limit"></b> tentativas.</p>
+    <p>Toque em <strong>💡 Dica</strong> para ver parte da mensagem sem gastar uma tentativa.</p>
     <p>Ganhe um ponto pelo acerto e mais um por tentativa que sobrar. Se errar todas, fica com zero.</p>
     <p>Todo dia à meia-noite há uma nova palavra para todos. Seu nome do Telegram aparece no ranking.</p>
+  </dialog>
+  <dialog id="hint-panel" aria-labelledby="hint-title" aria-describedby="hint-text">
+    <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+    <h2 id="hint-title">💡 Dica</h2>
+    <blockquote dir="auto" id="hint-text"></blockquote>
+    <p id="no-context" hidden>A mensagem não tem outras palavras que possam ser mostradas.</p>
   </dialog>
   <dialog id="ranking-panel" aria-labelledby="ranking-title">
     <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>

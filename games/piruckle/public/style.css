@@ -215,8 +215,22 @@ h1 img { height: 100%; object-fit: contain; }
   background: #90551d;
   border-radius: 50%;
 }
-#status {
+.turn {
   grid-area: status;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vmin, 18px);
+}
+#hint {
+  flex: none;
+  padding: .43em .85em;
+  margin-bottom: 5px;
+  border-radius: 30px;
+  font-size: clamp(15px, 2.3dvh, 19px);
+  --face: var(--sun);
+}
+#status {
   font-size: clamp(15px, 2.4dvh, 21px);
   line-height: 1.25;
   font-weight: 550;
@@ -306,7 +320,7 @@ dialog > button { margin-top: 18px; }
 #answer { display: block; font-size: 2.25rem; color: #1c766a; margin: 12px 0; }
 #spelling { overflow-wrap: anywhere; }
 #original { font-weight: 650; }
-#source {
+#source, #hint-text {
   max-height: 34dvh;
   overflow: auto;
   text-align: start;
@@ -317,6 +331,15 @@ dialog > button { margin-top: 18px; }
   white-space: pre-wrap;
   user-select: text;
   -webkit-user-select: text;
+}
+#hint-text { font-size: 1.15rem; line-height: 1.75; word-spacing: .12em; }
+#hint-text span {
+  display: inline-block;
+  vertical-align: middle;
+  color: transparent;
+  background: var(--teal);
+  border-radius: .2em;
+  font: .85em/.8 monospace;
 }
 #source-date { display: block; text-align: left; font-size: .9rem; color: #845539; }
 
@@ -332,7 +355,7 @@ dialog > button { margin-top: 18px; }
     width: min(100%, 1100px);
     grid-template-areas: "board head" "board details" "board controls" "status controls";
     grid-template-columns: 43% minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto min(43dvh, 190px) clamp(20px, 6dvh, 27px);
+    grid-template-rows: minmax(0, 1fr) auto min(43dvh, 190px) 40px;
     column-gap: 2.5%;
     row-gap: 2dvh;
   }
