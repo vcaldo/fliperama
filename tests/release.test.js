@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { prepareRelease } from '../tools/ci.mjs'
 import { deploy } from '../tools/deploy.mjs'
-import { pushImages } from '../tools/images.mjs'
+import { pushImages, tagReleaseImages } from '../tools/images.mjs'
 
 const prefix = 'ghcr.io/vcaldo/fliperama'
 const sha = 'a'.repeat(40)
@@ -26,6 +26,7 @@ function git(...args) {
     case 'cat-file -t ' + sha: return 'commit'
     case 'merge-base --is-ancestor ' + sha + ' origin/main': return ''
     case 'tag --list ' + version: return ''
+    case 'rev-parse refs/tags/' + version: return sha
     case 'show ' + sha + ':compose.yaml': return 'compose do commit'
     default: assert.fail(args.join(' '))
   }
@@ -33,7 +34,7 @@ function git(...args) {
 
 test('release lê os serviços do commit e resolve digests sem build', () => {
   const inspected = []
-  const manifest = prepareRelease(prefix, version, sha, git, (args, input) => {
+  const manifest = prepareRelease(prefix, version, sha, { repository: git, run(args, input) {
     if (args.includes('config')) {
       assert.equal(input, 'compose do commit')
       return config
@@ -41,25 +42,82 @@ test('release lê os serviços do commit e resolve digests sem build', () => {
     assert.deepEqual(args.slice(0, 3), ['buildx', 'imagetools', 'inspect'])
     inspected.push(args[3])
     return digest
-  })
+  } })
   assert.deepEqual(inspected, names.map(name => prefix + '/' + name + ':' + sha))
   assert.deepEqual(manifest, { version, sha, images })
 })
 
 test('release recusa versão, SHA, histórico ou tag inválidos e lista todas as imagens pendentes', () => {
-  assert.throws(() => prepareRelease(prefix, 'v1;id', sha, git), /versão/)
-  assert.throws(() => prepareRelease(prefix, version, 'abc', git), /SHA/)
-  assert.throws(() => prepareRelease(prefix, version, sha, (...args) => {
+  assert.throws(() => prepareRelease(prefix, 'v1;id', sha, { repository: git }), /versão/)
+  assert.throws(() => prepareRelease(prefix, version, 'abc', { repository: git }), /SHA/)
+  assert.throws(() => prepareRelease(prefix, version, sha, { repository(...args) {
     if (args[0] === 'merge-base') throw Error()
     return git(...args)
-  }), /fora da main/)
-  assert.throws(() => prepareRelease(prefix, version, sha, (...args) =>
-    args[0] === 'tag' ? version : git(...args)), /já existe/)
-  assert.throws(() => prepareRelease(prefix, version, sha, git, args => {
+  } }), /fora da main/)
+  assert.throws(() => prepareRelease(prefix, version, sha, { repository: (...args) =>
+    args[0] === 'tag' ? version : git(...args) }), /já existe/)
+  assert.throws(() => prepareRelease(prefix, version, sha, { repository: git, run(args) {
     if (args.includes('config')) return config
     if (args[3].includes('/piruckle:')) throw Error('404')
     return 'sha256:abc'
-  }), /pendentes.*bot, piruckle/)
+  } }), /pendentes.*bot, piruckle/)
+})
+
+test('tags de release existente exigem o SHA da tag Git e o manifesto publicado', () => {
+  const options = {
+    repository: git,
+    run: args => args.includes('config') ? config : digest,
+    readPublished: () => ({ version, sha, images }),
+  }
+  assert.deepEqual(prepareRelease(prefix, version, sha, options), { version, sha, images })
+  assert.throws(() => prepareRelease(prefix, version, sha, {
+    ...options, repository: (...args) => args[0] === 'rev-parse' ? 'f'.repeat(40) : git(...args),
+  }), /SHA diferente/)
+  assert.throws(() => prepareRelease(prefix, version, sha, {
+    ...options, readPublished: () => ({ version, sha, images: { ...images, bot: 'divergente' } }),
+  }), /manifesto publicado/)
+})
+
+function missingTag(tag) {
+  throw Object.assign(Error('ausente'), { stderr: 'ERROR: ' + tag + ': not found\n' })
+}
+
+test('a versão copia cada digest sem rebuild, confere o resultado e permite repetir sem escrever', () => {
+  const tags = new Map()
+  const writes = []
+  function run(args) {
+    assert.deepEqual(args.slice(0, 2), ['buildx', 'imagetools'])
+    if (args[2] === 'inspect') return tags.get(args[3]) ?? missingTag(args[3])
+    assert.deepEqual(args.slice(2, 5), ['create', '--prefer-index=false', '--tag'])
+    const [, , , , , tag, source] = args
+    writes.push([tag, source])
+    tags.set(tag, source.split('@')[1])
+  }
+  const manifest = { version, sha, images }
+  tagReleaseImages(manifest, run)
+  tagReleaseImages(manifest, run)
+  assert.deepEqual(writes, names.map(name => [prefix + '/' + name + ':' + version, images[name]]))
+  assert.throws(() => tagReleaseImages({ ...manifest, version: 'latest' }, run), /inválida/)
+})
+
+test('conflito no último serviço ou erro do registro impede qualquer escrita', () => {
+  for (const conflict of [true, false]) {
+    assert.throws(() => tagReleaseImages({ version, images }, args => {
+      assert.equal(args[2], 'inspect')
+      if (args[3].includes('/bot:')) missingTag(args[3])
+      if (conflict) return 'sha256:' + 'd'.repeat(64)
+      throw Object.assign(Error('acesso negado'), { stderr: 'unauthorized' })
+    }), conflict ? /outra imagem.*piruckle/ : /acesso negado/)
+  }
+})
+
+test('recusa digest divergente após a criação da tag', () => {
+  let created = false
+  assert.throws(() => tagReleaseImages({ version, images }, args => {
+    if (args[2] === 'create') created = true
+    if (!created) missingTag(args[3])
+    return 'sha256:' + 'd'.repeat(64)
+  }), /Digest divergente/)
 })
 
 function fixture() {

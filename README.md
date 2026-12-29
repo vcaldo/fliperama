@@ -40,7 +40,7 @@ O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus do
 
 ## Releases e deploy
 
-O CI publica no GHCR as imagens dos cinco serviços após os testes da `main`. Para criar uma versão, execute **Publicar release** no GitHub Actions com a versão e o SHA completo. No servidor já migrado, use `node tools/deploy.mjs` para a última versão estável ou `node tools/deploy.mjs v1.2.3` para uma versão específica. Veja [preparação, acesso privado e reversão](docs/publicacao.md#releases-e-deploy-manual).
+O CI publica no GHCR as imagens dos cinco serviços após os testes da `main`. Execute **Publicar release** no GitHub Actions com a versão e o SHA completo. O workflow adiciona a tag da versão às mesmas imagens, por exemplo `ghcr.io/vcaldo/fliperama/hugatto:v1.2.3`. O deploy continua usando os digests do manifesto. No servidor já migrado, use `node tools/deploy.mjs` para a última versão estável ou `node tools/deploy.mjs v1.2.3` para uma versão específica. Veja [preparação, acesso privado e reversão](docs/publicacao.md#releases-e-deploy-manual).
 
 ## Estrutura
 

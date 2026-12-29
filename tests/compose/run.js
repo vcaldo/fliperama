@@ -6,7 +6,7 @@ import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deploy } from '../../tools/deploy.mjs'
-import { buildServices, pushImages, resolveImages } from '../../tools/images.mjs'
+import { buildServices, pushImages, resolveImages, tagReleaseImages } from '../../tools/images.mjs'
 import { destinations, verifyLaunch } from './launch.js'
 
 const project = 'ensaio-' + randomUUID()
@@ -48,8 +48,8 @@ overrides.registry = {
 }
 const extra = join(tmp, 'test.json')
 writeFileSync(extra, JSON.stringify({ services: overrides }))
-const run = (args, input) => execFileSync('docker', args, {
-  env, input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'],
+const run = (args, input, stderr = 'inherit') => execFileSync('docker', args, {
+  env, input, encoding: 'utf8', stdio: ['pipe', 'pipe', stderr],
 }).trim()
 const docker = (...args) => run(args)
 const compose = (files, ...args) => docker('compose', '--env-file', '.env.example', '-p', project,
@@ -65,6 +65,14 @@ async function deployLocal() {
   testImages.push(...names.map(name => prefix + '/' + name + ':' + sha))
   pushImages(names, prefix, sha, run)
   const manifest = resolveImages(names, prefix, version, sha, run)
+  tagReleaseImages(manifest, run)
+  for (const name of names) {
+    for (const tag of [sha, version]) {
+      const image = prefix + '/' + name
+      const digest = docker('buildx', 'imagetools', 'inspect', image + ':' + tag, '--format', '{{.Manifest.Digest}}')
+      assert.equal(image + '@' + digest, manifest.images[name])
+    }
+  }
   const responses = {
     'releases/latest': { tag_name: version, draft: false, prerelease: false, published_at: '2026-01-01',
       assets: [{ name: 'manifest.json', id: 1 }] },

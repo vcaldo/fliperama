@@ -18,10 +18,22 @@ Este fluxo pressupõe a instalação com os volumes externos já preparados. Par
    gh workflow run release.yml --ref main -f version=v1.2.3 -f sha="$(git rev-parse origin/main)"
    ```
 
-3. O [workflow manual](../.github/workflows/release.yml) confere o histórico da `main`, a tag e as imagens do Compose daquele commit. Se listar serviços pendentes, confira a execução do CI e as permissões dos pacotes antes de repetir. Essa falha ocorre antes da criação da tag e da release.
-4. Confira a tag no commit escolhido, as notas geradas e o anexo `manifest.json` na [página de releases](https://github.com/vcaldo/fliperama/releases). O manifesto contém `version`, `sha` e o mapa `images`, com uma referência `ghcr.io/vcaldo/fliperama/<serviço>@sha256:<64 hexadecimais>` por serviço. A release reutiliza as imagens do CI. Retenha os digests das versões que pretende reinstalar.
+3. Para uma versão nova, deixe `tags_only` desmarcado. O [workflow manual](../.github/workflows/release.yml) confere o histórico da `main`, a tag Git e as imagens do Compose daquele commit. Se listar serviços pendentes, confira a execução do CI e as permissões dos pacotes antes de repetir. Essa falha ocorre antes da criação de qualquer tag.
+4. O job `tags` verifica os destinos e adiciona a versão a cada imagem pelo digest. Assim, `ghcr.io/vcaldo/fliperama/hugatto:v1.2.3` e a tag do SHA completo identificam a mesma imagem. O workflow preserva tags que já têm o digest correto e interrompe se detectar uma versão apontando para outra imagem. Se houver falha parcial no GHCR, corrija a causa e repita com os mesmos dados. O job `release` só começa após a conferência de todos os digests.
+5. Confira a tag no commit escolhido, as notas geradas e o anexo `manifest.json` na [página de releases](https://github.com/vcaldo/fliperama/releases). O manifesto contém `version`, `sha` e o mapa `images`, com uma referência `ghcr.io/vcaldo/fliperama/<serviço>@sha256:<64 hexadecimais>` por serviço. A release reutiliza as imagens do CI. Retenha os digests das versões que pretende reinstalar.
 
-O CI usa o token temporário do GitHub com leitura do repositório. Só o job de imagens recebe escrita de pacotes. A release usa leitura de pacotes e escrita de conteúdo para a tag e a publicação. Para pacotes preexistentes, confira se o repositório tem acesso em **Manage Actions access**.
+Apenas os jobs `images` do CI e `tags` da release têm escrita de pacotes, com leitura do repositório. Só o job `release` recebe escrita de conteúdo para a tag Git e a publicação. Para pacotes preexistentes, confira se o repositório tem acesso em **Manage Actions access**.
+
+### Adicionar tags Docker a uma release existente
+
+Em **Publicar release**, escolha `main`, informe a versão e o SHA do manifesto original e marque **Adicionar apenas as tags Docker de uma release já publicada**. O workflow exige uma release estável, confere o commit da tag Git e compara os digests do CI com o manifesto publicado. Só então adiciona as tags Docker ausentes. A tag Git, a release e o anexo original permanecem intactos.
+
+Para a primeira release do Fliperama, o comando equivalente é
+
+```sh
+gh workflow run release.yml --ref main -f version=v1.0.0 \
+  -f sha=babcb34a241f720bf472e19f75663adc4e2ee6d2 -F tags_only=true
+```
 
 ### Preparar o servidor
 
@@ -71,7 +83,7 @@ python -B -m unittest discover -s tests -p migrate.py
 
 O [ensaio](../tests/compose/run.js) substitui credenciais, usa `.env.example`, portas aleatórias em loopback, projeto e cinco volumes com UUID. Mudar somente `-p` não isola volumes com `name`. O ensaio sobe a combinação local com a [Bot API simulada](../tests/compose/mock.mjs) e um Caddy HTTP descartável com os blocos versionados. Verifica os quatro hosts, aliases, bloqueios, comandos, callbacks, códigos, cookies, recibos e dados após recriação. Testa também a reunião e a separação dos bancos em área temporária. Remove apenas os recursos do ensaio. Não testa o TLS nem o aplicativo real do Telegram. Use Python 3.11+ para o teste unitário de reversão.
 
-Com Buildx disponível, o mesmo ensaio publica as imagens em um registro Docker temporário em loopback, resolve os digests, simula a API de releases e executa o deploy no projeto isolado. Confere a imagem de cada container e a persistência após a troca. Os [testes do fluxo](../tests/release.test.js) cobrem também a escolha de versão, imagens pendentes, manifesto inválido e falhas de download e atualização. Não são necessárias credenciais do GitHub nem do GHCR.
+Com Buildx disponível, o mesmo ensaio publica as imagens em um registro Docker temporário em loopback, confere se as tags de SHA e versão têm o digest do manifesto, simula a API de releases e executa o deploy no projeto isolado. Confere a imagem de cada container e a persistência após a troca. Os [testes do fluxo](../tests/release.test.js) cobrem também a escolha de versão, conflitos de tags, imagens pendentes, manifesto inválido e falhas de download e atualização. Não são necessárias credenciais do GitHub nem do GHCR.
 
 Antes de publicar imagens no GHCR, o CI exige que os [links do catálogo](../tests/launch.test.js) e as [URLs de abertura enviadas à Bot API simulada](../tests/compose/launch.js) passem nos testes. O ensaio verifica host e caminho HTTPS, exige o HTML do jogo correto, carrega JavaScript e CSS e usa o código uma única vez. Repete a abertura após o deploy por digest. As requisições vão ao Caddy local. A validação não confirma DNS público, certificado, configuração privada do servidor nem cadastro no BotFather.
 

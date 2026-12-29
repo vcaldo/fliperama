@@ -11,17 +11,24 @@ on:
         description: SHA completo de um commit integrado à main
         required: true
         type: string
+      tags_only:
+        description: Adicionar apenas as tags Docker de uma release já publicada
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  packages: read
+permissions: {}
 
 concurrency: release-${{ inputs.version }}
 
 jobs:
-  release:
+  tags:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      manifest: ${{ steps.images.outputs.manifest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,9 +38,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-      - name: Conferir commit e imagens e publicar com manifesto
+      - name: Conferir digests e adicionar tags Docker
+        id: images
         env:
           VERSION: ${{ inputs.version }}
           SHA: ${{ inputs.sha }}
+          TAGS_ONLY: ${{ inputs.tags_only }}
           GH_TOKEN: ${{ github.token }}
-        run: node tools/ci.mjs release "$VERSION" "$SHA"
+        run: |
+          node tools/ci.mjs release "$VERSION" "$SHA"
+          manifest=$(jq -c . manifest.json)
+          printf 'manifest=%s\n' "$manifest" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: tags
+    if: ${{ !inputs.tags_only }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Criar tag Git e publicar a release com o manifesto conferido
+        env:
+          VERSION: ${{ inputs.version }}
+          SHA: ${{ inputs.sha }}
+          MANIFEST: ${{ needs.tags.outputs.manifest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$MANIFEST"
+          jq -e --arg version "$VERSION" --arg sha "$SHA" \
+            'select(.version == $version and .sha == $sha)' <<< "$MANIFEST" > manifest.json
+          gh release create "$VERSION" manifest.json --repo "$GITHUB_REPOSITORY" --target "$SHA" --generate-notes
