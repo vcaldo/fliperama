@@ -1,9 +1,10 @@
 import { FIELD, CEILING, HZ, GRAVITY } from './flight.js'
 import { speech } from './match.js'
-import { drawHome, drawLayer, layers } from './scenery.js'
+import { drawHome, drawCourse, bridges } from './scenery.js'
 
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
 const round = Math.round
+const smooth = t => t * t * (3 - 2 * t)
 
 function resize(canvas) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -19,15 +20,24 @@ function resize(canvas) {
 }
 
 export function framing(field, width, height) {
-  const scale = Math.min(height / 305, width / 235, Math.max(height / 385, width / 1080))
-  const view = width / scale
-  const start = field.launcher.x - .27 * view
-  const end = field.receiver.x - .63 * view
-  const t = clamp(((field.tick || 0) / HZ - 1.35) / 1.05, 0, 1)
-  const left = start + (end - start) * t * t * (3 - 2 * t)
+  const { plane, receiver, launcher } = field
+  const base = Math.min(height / 305, width / 235, Math.max(height / 385, width / 1080))
+  // Open the view on narrow screens in time to see the receiver's full dive.
+  // Use the unzoomed scale for parallax so the scenery never scrolls backwards.
+  const distance = Math.abs(receiver.x - (plane?.x ?? launcher.x))
+  const approach = smooth(clamp((1100 - distance) / 850, 0, 1))
+  const wide = Math.min(base, width / (receiver.id === 'bobeto' ? 460 : 350))
+  const scale = plane ? Math.min(base + (wide - base) * approach, height * .82 / plane.y) : base
+  // Follow the plane, leaving room ahead for the incoming receiver.
+  const anchor = .43 * width
+  const start = launcher.x + (anchor - .27 * width) / base
+  const t = clamp((field.tick || 0) / (.6 * HZ), 0, 1)
+  const focus = start + Math.max(0, (plane?.x ?? start) - start) * smooth(t)
+  const left = focus - anchor / scale
   const ground = round(height * .927)
   return {
     scale, left, ground,
+    trackScale: base, scroll: focus * base - anchor,
     x: value => (value - left) * scale,
     y: altitude => ground - altitude * scale,
   }
@@ -53,18 +63,31 @@ function shadow(ctx, camera, x, width) {
   ctx.fillRect(round(camera.x(x)) - round(r * .7), camera.ground - 2 * h, round(r * 1.4), h * 4)
 }
 
-function paper(ctx, art, x, y, width, angle) {
+function paper(ctx, art, x, y, width, angle, trail = false) {
   ctx.save()
   ctx.translate(round(x), round(y))
+  if (trail) {
+    ctx.save()
+    ctx.rotate(angle - .4)
+    const unit = Math.max(1, round(width / 24))
+    for (const [offset, length] of [[-2, 12], [2, 7]]) {
+      const start = -width / 2 - (length + 2) * unit
+      ctx.fillStyle = '#08255b'
+      ctx.fillRect(start, offset * unit, length * unit, unit * 2)
+      ctx.fillStyle = '#fff'
+      ctx.fillRect(start, offset * unit, length * unit, unit)
+    }
+    ctx.restore()
+  }
   ctx.rotate(angle)
   ctx.drawImage(art['aviao-telegram'], -width / 2, -width * 32 / 104, width, width * 64 / 104)
   ctx.restore()
 }
 
-function drawField(ctx, art, field) {
+function drawField(ctx, art, field, firstBridge) {
   const { width, height } = ctx.canvas
   const camera = framing(field, width, height)
-  for (const layer of layers) drawLayer(ctx, art, layer, camera.left * camera.scale)
+  drawCourse(ctx, art, camera, firstBridge)
   for (const player of [field.launcher, field.receiver]) {
     shadow(ctx, camera, player.x, 106 * player.scale)
     drawPlayer(ctx, art, camera, player)
@@ -72,7 +95,8 @@ function drawField(ctx, art, field) {
   const plane = field.plane || field.launcher.hands[0]
   if (field.plane) shadow(ctx, camera, plane.x, 12)
   const rotation = field.plane ? .4 - Math.atan2(plane.vy, plane.vx) : 0
-  paper(ctx, art, camera.x(plane.x), camera.y(plane.y), 38 * camera.scale, rotation)
+  const trail = field.tick > HZ * .35 && field.points === undefined
+  paper(ctx, art, camera.x(plane.x), camera.y(plane.y), 38 * camera.scale, rotation, trail)
   return camera
 }
 
@@ -87,8 +111,10 @@ function caption(el, message, camera, canvas, field) {
   const { speaker, text } = message
   const ratio = canvas.clientWidth / canvas.width
   const w = canvas.clientWidth, h = canvas.clientHeight
-  const x = camera.x(speaker.x + speaker.direction * (speaker.action === 'dive' ||
+  const anchor = camera.x(speaker.x + speaker.direction * (speaker.action === 'dive' ||
     speaker.action === 'land' ? 120 : 37) * speaker.scale) * ratio
+  // In portrait the launcher leaves the frame before the caption expires.
+  const x = Math.max(anchor, Math.min(42, w * .14))
   const hand = speaker.hands[0]
   let y = camera.y(Math.max(speaker.head + 6, hand.y + hand.radius + 10)) * ratio
   // Place the speech behind the throw when there is room. In portrait, lift
@@ -200,7 +226,8 @@ export function renderer(art, bridge) {
       }
     },
     draw(game) {
-      const camera = drawField(ctx, art, game.field)
+      const firstBridge = bridges.indexOf(bridge) + (game.number - 1) * 3
+      const camera = drawField(ctx, art, game.field, firstBridge)
       minimap(overview, art, game.field)
       caption(bubble, speech(game), camera, field, game.field)
     },

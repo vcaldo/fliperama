@@ -73,7 +73,6 @@ export function tick(game, input = 0) {
 }
 
 // A caption exists from the first released frame, including a failed throw.
-// Keep the camera with the sender long enough to read it.
 export function speech(game) {
   if (game.phase === 'flight' && game.time < HZ * 1.35) {
     return { speaker: game.field.launcher, text: game.pair.mensagem }

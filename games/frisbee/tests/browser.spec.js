@@ -26,10 +26,10 @@ async function open(page) {
 }
 
 async function throwPlane(page) {
-  await tick(page, 550)
+  await tick(page, 275)
   await page.keyboard.press('Space')
   await phase(page, 'angle')
-  await tick(page, 550)
+  await tick(page, 275)
   await page.keyboard.press('Space')
   await phase(page, 'windup')
   await tick(page, 400)
@@ -101,7 +101,10 @@ test('nome, guia em quatro passos, ranking, áudio e sorteio da ponte uma vez po
   await page.click('[data-player=rotario]')
   await page.click('#guide')
   await expect(page.locator('#how li')).toHaveCount(4)
-  await expect(page.locator('#rules tr')).toHaveCount(6)
+  await expect(page.locator('#rules tr')).toHaveText([
+    'Com a mão acima da cabeça150', 'Correndo para a direita200', 'Correndo para a esquerda250',
+    'Mergulhando para a direita300', 'Mergulhando para a esquerda350', 'Sem recepção0',
+  ])
   await page.click('#how .back')
   await expect(page.locator('#game')).toBeHidden()
   await page.click('#ranking')
@@ -125,7 +128,7 @@ test('pés alinhados, meia altura e centros das mãos sobre a arte nas duas orie
     const { pose, BOBETO_HEIGHT } = await import('./js/poses.js')
     const { drawPlayer } = await import('./js/renderer.js')
     const { loadArt } = await import('./js/scenery.js')
-    const art = await loadArt(document.querySelector('#background').dataset.bridge)
+    const art = await loadArt()
     const canvas = document.createElement('canvas')
     canvas.width = 672
     canvas.height = 576
@@ -167,12 +170,16 @@ test('pés alinhados, meia altura e centros das mãos sobre a arte nas duas orie
   expect(misses).toEqual([])
 })
 
-test('os dois eixos, o lançamento por botão e o mapa sobrevivem à rotação com o avião fora da câmera', async ({ page }) => {
+test('as barras, o mapa e o voo por várias pontes sobrevivem à rotação', async ({ page }) => {
   // Observe the actual draw commands, without a debug interface in the game.
   await page.addInitScript(() => {
     const draw = CanvasRenderingContext2D.prototype.drawImage
     window.planes = {}
+    window.bridges = new Set()
     CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
+      if (this.canvas.id === 'field' && img.src?.includes('/pontes/') && args.length === 4) {
+        window.bridges.add(img.src)
+      }
       if (img.src?.endsWith('/aviao-telegram.png')) {
         const { e, f } = this.getTransform()
         window.planes[this.canvas.id] = { x: e / this.canvas.width, y: f / this.canvas.height }
@@ -183,7 +190,7 @@ test('os dois eixos, o lançamento por botão e o mapa sobrevivem à rotação c
   await open(page)
   await page.click('[data-player=rotario]')
   await page.click('#start')
-  await tick(page, 550)
+  await tick(page, 275)
   for (const size of sizes) {
     await page.setViewportSize(size)
     await layout(page)
@@ -192,26 +199,30 @@ test('os dois eixos, o lançamento por botão e o mapa sobrevivem à rotação c
   }
   await page.click('#speed')
   await expect(page.locator('#speed')).toHaveClass(/locked/)
-  await tick(page, 550)
+  await tick(page, 275)
+  await expect(page.locator('#angle-meter')).toHaveAttribute('aria-valuenow', '50')
   await page.click('#angle')
   await tick(page, 400)
   await phase(page, 'flight')
   await expect(page.locator('#speech')).toHaveText('botou na chapa?')
   await expect(page.locator('#receiver')).toHaveText('Bobeto')
-  await tick(page, 800)
+  await tick(page, 6000)
   for (const size of sizes) {
     await page.setViewportSize(size)
     await layout(page)
     await phase(page, 'flight')
     await expect(page.locator('#attempt')).toHaveText('1/3')
     const { field, map } = await page.evaluate(() => window.planes)
-    if (size.width < size.height) expect(field.x).toBeGreaterThan(1)
-    expect(map.x).toBeGreaterThan(.1)
+    expect(field.x).toBeCloseTo(.43, 2)
+    expect(field.y).toBeGreaterThan(0)
+    expect(field.y).toBeLessThan(1)
+    expect(map.x).toBeGreaterThan(.25)
     expect(map.x).toBeLessThan(.4)
     expect(map.y).toBeGreaterThan(0)
     expect(map.y).toBeLessThan(.55)
   }
-  await tick(page, 4100)
+  await tick(page, 7000)
+  expect(await page.evaluate(() => window.bridges.size)).toBeGreaterThanOrEqual(3)
   await phase(page, 'outcome')
   await expect(page.locator('#score')).toHaveText('0000')
   await expect(page.locator('#speech')).toBeHidden()
@@ -226,7 +237,7 @@ test('pausa congela o voo e o mouse move Bobeto para pegar o emoji', async ({ pa
   await page.click('#start')
   await throwPlane(page)
   await expect(page.locator('#speech')).toHaveText('e a foto do almoço?')
-  await tick(page, 2000)
+  await tick(page, 8000)
   await page.click('#pause-game')
   await expect(page.locator('#paused')).toBeVisible()
   const map = () => page.locator('#map').evaluate(canvas => canvas.toDataURL())
@@ -235,7 +246,7 @@ test('pausa congela o voo e o mouse move Bobeto para pegar o emoji', async ({ pa
   expect(await map()).toBe(frozen)
   await page.click('#resume')
   await phase(page, 'flight')
-  for (const [action, ms] of [['left', 500], ['high', 1400]]) {
+  for (const [action, ms] of [['left', 1250], ['high', 1600]]) {
     const button = page.locator('[data-action=' + action + ']')
     const box = await button.boundingBox()
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
@@ -245,7 +256,7 @@ test('pausa congela o voo e o mouse move Bobeto para pegar o emoji', async ({ pa
     await page.mouse.up()
   }
   await phase(page, 'outcome')
-  await expect(page.locator('#gain')).toHaveText('+350')
+  await expect(page.locator('#gain')).toHaveText('+150')
   const emoji = await page.locator('#speech').textContent()
   expect(emoji).toMatch(/^\p{Extended_Pictographic}$/u)
   await tick(page, 500)
@@ -265,15 +276,20 @@ test('três recepções pelo teclado, resposta do par, placar reproduzido e posi
     await expect(page.locator('#attempt')).toHaveText(i + '/3')
     await throwPlane(page)
     await expect(page.locator('#speech')).toHaveText('botou na chapa?')
-    await tick(page, 3600)
+    await tick(page, 5000)
     await page.keyboard.down('ArrowRight')
-    await page.keyboard.down('ArrowUp')
-    await tick(page, 800)
-    await page.keyboard.up('ArrowUp')
+    await tick(page, 2583)
     await page.keyboard.up('ArrowRight')
+    await tick(page, 5200)
+    await page.keyboard.down('ArrowLeft')
+    await page.keyboard.down('ArrowDown')
+    await tick(page, 600)
+    await page.keyboard.up('ArrowDown')
+    await page.keyboard.up('ArrowLeft')
     await phase(page, 'outcome')
     await expect(page.locator('#speech')).toBeVisible()
     await expect(page.locator('#speech')).toHaveText('nada mein, so paguei o uber')
+    await expect(page.locator('#catch-type')).toHaveText('Mergulhando para a esquerda')
     await expect(page.locator('#gain')).toHaveText('+350')
     await expect(page.locator('#score')).toHaveText(String(i * 350).padStart(4, '0'))
     await page.click('#next')
@@ -295,7 +311,7 @@ test('dois dedos mantêm a corrida e o braço, inclusive ao soltar em ordem inve
   await open(page)
   await page.tap('#start')
   await throwPlane(page)
-  await tick(page, 3600)
+  await tick(page, 11000)
   const session = await page.context().newCDPSession(page)
   const finger = async (action, id) => {
     const box = await page.locator('[data-action=' + action + ']').boundingBox()
@@ -311,9 +327,9 @@ test('dois dedos mantêm a corrida e o braço, inclusive ao soltar em ordem inve
   await expect(page.locator('[data-action=right]')).toHaveClass(/held/)
   await expect(page.locator('#controls .held')).toHaveCount(1)
   await touch('touchStart', [right, up])
-  await tick(page, 700)
+  await tick(page, 1700)
   await touch('touchEnd', [])
-  await expect(page.locator('#gain')).toHaveText('+350')
+  await expect(page.locator('#gain')).toHaveText('+150')
   await expect(page.locator('#controls .held')).toHaveCount(0)
 })
 
@@ -333,7 +349,7 @@ test('sem armazenamento ou sessão, a web não inventa identidade nem envia pont
   await page.click('#start')
   for (let i = 0; i < 3; i++) {
     await throwPlane(page)
-    await tick(page, 5000)
+    await tick(page, 13500)
     await page.click('#next')
   }
   await expect(page.locator('#position')).toContainText('Jogue pelo Telegram')

@@ -4,7 +4,9 @@ Envie `/tabelinha` ao [@fliperamagamesbot](https://t.me/fliperamagamesbot?game=t
 
 ## Jogar
 
-Escolha o lançador para as três tentativas. Confirme a velocidade e depois o ângulo no centro do alvo verde. Na soltura, acompanhe o avião no mapa e controle o outro jogador. Bobeto veste a 7 e Rotário a 11. As setas no mapa destacam o receptor.
+Escolha o lançador para as três tentativas. Confirme a velocidade e depois o ângulo no centro do alvo verde. Cada marcador cruza a barra em 0,55 s. Com os dois no centro, o avião leva cerca de 13 segundos para chegar ao chão.
+
+A câmera segue o avião desde a soltura. Use o minimapa para posicionar o outro jogador antes que ele entre em cena. Bobeto veste a 7 e Rotário a 11. As setas no mapa destacam o receptor.
 
 | Ação | Teclado | Mouse ou toque |
 | --- | --- | --- |
@@ -14,7 +16,7 @@ Escolha o lançador para as três tentativas. Confirme a velocidade e depois o �
 | Mergulhar | S ou ↓ | Pressione Mergulhar |
 | Pausar | P ou Esc | Pressione o botão de pausa |
 
-No celular, segure uma direção e use o outro dedo para erguer o braço ou mergulhar. A tabela de pontos fica em **Como jogar**. A mão acima da cabeça vale 350 pontos, o máximo por tentativa.
+No celular, segure uma direção e use o outro dedo para erguer o braço ou mergulhar. A tabela completa fica em **Como jogar**. Erguer a mão vale 150 pontos. Correndo, você ganha 200 para a direita ou 250 para a esquerda. Mergulhando, ganha 300 para a direita ou 350 para a esquerda.
 
 ## Desenvolvimento
 
@@ -30,7 +32,7 @@ Inclua um objeto em [mensagens.json](mensagens.json) e recarregue a página. Use
 
 ### Arte e som
 
-Os PNGs em [public/assets](public/assets/) vieram dos pacotes fornecidos. As dez pontes ficam na abertura. A partida usa céu, serras, árvores e pista. O pacote `tabelinha-arremesso-e-arvores.zip` inclui a vegetação e os cinco quadros de cada arremesso. Confira as [instruções para gerar variações](docs/arte.md) e a [licença da fonte Jersey 10](public/assets/fonts/OFL.txt).
+Os PNGs em [public/assets](public/assets/) vieram dos pacotes fornecidos. A ponte sorteada na abertura inicia o primeiro percurso. Cada tentativa distribui cinco das dez pontes ao longo do rio. O alcance do arremesso determina quantas delas aparecem. A partir da segunda tentativa, a sequência avança três pontes por vez. O pacote `tabelinha-arremesso-e-arvores.zip` inclui a vegetação e os cinco quadros de cada arremesso. Confira as [instruções para gerar variações](docs/arte.md) e a [licença da fonte Jersey 10](public/assets/fonts/OFL.txt).
 
 As oito referências individuais usam a mesma arte da partida. Os personagens medem 412 e 206 px em pé. As quatro camadas têm 1774 × 596 px e a mesma origem.
 
@@ -50,4 +52,4 @@ npx playwright install chromium firefox webkit
 npm run test:browser -- games/frisbee
 ```
 
-Os testes usam um banco temporário, simulam a Bot API e verificam as duas escolhas de lançador, os cinco tipos de recepção, o limite das mãos e os recordes após reinício. O Playwright cobre desktop, retrato e paisagem, rotação com o avião fora da câmera e comandos simultâneos no Chromium com toque.
+Os testes usam um banco temporário, simulam a Bot API e verificam o tempo das barras e do voo, as duas escolhas de lançador, os cinco tipos de recepção, o limite das mãos e os recordes após reinício. O Playwright cobre desktop, retrato e paisagem, rotação durante o voo, passagem pelas pontes e comandos simultâneos no Chromium com toque.

@@ -236,7 +236,7 @@ async function init() {
     return null
   })
   const pairs = fetch('mensagens.json', { cache: 'no-store' }).then(response => response.json())
-  const [art, list] = await Promise.all([loadArt(bridge), pairs])
+  const [art, list] = await Promise.all([loadArt(), pairs])
   display = renderer(art, bridge)
   resize()
   user = await account

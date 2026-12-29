@@ -2,22 +2,25 @@ import { pose } from './poses.js'
 
 // World units, independent of the canvas. Positive y is up, y = 0 at the feet.
 export const HZ = 120
-export const FIELD = 2900
+export const FIELD = 7000
 export const CEILING = 480
 export const THROWER = 180
-export const RECEIVER = 1820
+export const RECEIVER = 4000
 export const ATTEMPTS = 3
 export const PLANE_RADIUS = 9
 export const LEFT = 1, RIGHT = 2, HIGH = 4, DIVE = 8
-export const points = [
-  ['Correndo para a direita', 150],
-  ['Mergulhando para a direita', 200],
-  ['Correndo para a esquerda', 250],
-  ['Mergulhando para a esquerda', 300],
-  ['Com a mão acima da cabeça', 350],
-  ['Sem recepção', 0],
-]
-export const GRAVITY = 86
+const scores = {
+  high: ['Com a mão acima da cabeça', 150],
+  runRight: ['Correndo para a direita', 200],
+  runLeft: ['Correndo para a esquerda', 250],
+  diveRight: ['Mergulhando para a direita', 300],
+  diveLeft: ['Mergulhando para a esquerda', 350],
+  miss: ['Sem recepção', 0],
+}
+export const points = Object.values(scores)
+// A shallow glide crosses the longer field in about 13 s at the green targets.
+// The receiver still runs and dives in real time.
+export const GRAVITY = 10
 const DIVE_TICKS = 70
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n))
 
@@ -29,7 +32,7 @@ export function players(launcher) {
 }
 
 export function marker(ticks) {
-  const sweep = HZ * 1.1
+  const sweep = HZ * .55
   return 1 - Math.abs(1 - (ticks % (2 * sweep)) / sweep)
 }
 
@@ -37,8 +40,8 @@ export function release(launcher, speed, angle) {
   const { receiver } = players(launcher)
   const sender = pose(launcher, THROWER, 1, 'release')
   const { x, y } = sender.hands[0]
-  const velocity = 394 + speed * 100
-  const radians = (17 + angle * 14) * Math.PI / 180
+  const velocity = 300 + speed * 70
+  const radians = (7.5 + angle * 6) * Math.PI / 180
   return {
     launcher: sender, receiver, origin: { x, y }, tick: 0, stride: 0, dive: 0, input: 0,
     plane: { x, y, vx: velocity * Math.cos(radians), vy: velocity * Math.sin(radians) },
@@ -83,9 +86,10 @@ export function touches(plane, receiver, before = plane, last = receiver) {
 }
 
 export function catchPoints(receiver) {
-  if (receiver.action === 'high') return 350
-  if (receiver.action === 'dive' || receiver.action === 'land') return receiver.direction > 0 ? 200 : 300
-  if (receiver.action === 'run') return receiver.direction > 0 ? 150 : 250
+  const right = receiver.direction > 0
+  if (receiver.action === 'high') return scores.high[1]
+  if (receiver.action === 'dive' || receiver.action === 'land') return right ? scores.diveRight[1] : scores.diveLeft[1]
+  if (receiver.action === 'run') return right ? scores.runRight[1] : scores.runLeft[1]
   return 0
 }
 

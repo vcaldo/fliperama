@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { createFliperamaServer } from '../../../server/server.js'
-import { HIGH, RIGHT } from '../public/js/flight.js'
+import { DIVE, LEFT, RIGHT } from '../public/js/flight.js'
 
 const origin = 'https://tabelinha.dibre.fun'
 const webhook = '/api/telegram/webhook'
@@ -15,7 +15,7 @@ const scores = '/api/telegram/scores'
 const secret = 'secret_for_local_tests'
 const user = { id: 7000000000001, first_name: 'Joa\u0303o', last_name: "D'Ávila" }
 const missed = { speed: .5, angle: .5, controls: [] }
-const caught = { ...missed, controls: [[436, RIGHT | HIGH]] }
+const caught = { ...missed, controls: [[600, RIGHT], [910, 0], [1536, LEFT | DIVE]] }
 const game = (...attempts) => ({ launcher: 'bobeto', attempts })
 
 async function fixture(t) {
