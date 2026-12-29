@@ -32,9 +32,11 @@ Inclua um objeto em [mensagens.json](mensagens.json) e recarregue a página. Use
 
 ### Arte e som
 
-Os PNGs em [public/assets](public/assets/) vieram dos pacotes fornecidos. A ponte sorteada na abertura inicia o primeiro percurso. Cada tentativa distribui cinco das dez pontes ao longo do rio. O alcance do arremesso determina quantas delas aparecem. A partir da segunda tentativa, a sequência avança três pontes por vez. O pacote `tabelinha-arremesso-e-arvores.zip` inclui a vegetação e os cinco quadros de cada arremesso. Confira as [instruções para gerar variações](docs/arte.md) e a [licença da fonte Jersey 10](public/assets/fonts/OFL.txt).
+A ponte sorteada na abertura inicia o primeiro percurso. Cada tentativa distribui cinco das dez pontes ao longo do rio. O alcance do arremesso determina quantas delas aparecem. A partir da segunda tentativa, a sequência avança três pontes por vez.
 
-As oito referências individuais usam a mesma arte da partida. Os personagens medem 412 e 206 px em pé. As quatro camadas têm 1774 × 596 px e a mesma origem.
+As dez [pontes](public/assets/pontes/) mantêm os sprites originais. Cada par de vizinhas ganhou uma [margem própria](public/assets/margens/), com desenhos separados para a abertura e as pontas do percurso. As [camadas de paralaxe](public/assets/camadas/) agora incluem novos trechos de serra, cidade e mata. O pacote `tabelinha-arremesso-e-arvores.zip` forneceu a vegetação inicial e os cinco quadros de cada arremesso. Confira o [guia de arte e encaixe das margens](docs/arte.md) e a [licença da fonte Jersey 10](public/assets/fonts/OFL.txt).
+
+As oito referências abaixo documentam a arte original. Os personagens medem 412 e 206 px em pé. As quatro camadas de referência têm 1774 × 596 px e a mesma origem.
 
 | Referência | PNG |
 | --- | --- |
@@ -52,4 +54,4 @@ npx playwright install chromium firefox webkit
 npm run test:browser -- games/frisbee
 ```
 
-Os testes usam um banco temporário, simulam a Bot API e verificam o tempo das barras e do voo, as duas escolhas de lançador, os cinco tipos de recepção, o limite das mãos e os recordes após reinício. O Playwright cobre desktop, retrato e paisagem, rotação durante o voo, passagem pelas pontes e comandos simultâneos no Chromium com toque.
+Os testes usam um banco temporário, simulam a Bot API e verificam o tempo das barras e do voo, as duas escolhas de lançador, os cinco tipos de recepção, o limite das mãos e os recordes após reinício. O Playwright cobre desktop, retrato e paisagem, rotação durante o voo, transparência e encaixe das dez margens, passagem pelas pontes e comandos simultâneos no Chromium com toque.

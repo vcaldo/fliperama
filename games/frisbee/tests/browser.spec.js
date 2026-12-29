@@ -185,16 +185,107 @@ test('pés alinhados, meia altura e centros das mãos sobre a arte nas duas orie
   expect(misses).toEqual([])
 })
 
+test('cada par de pontes encaixa no percurso e termina em duas margens na abertura', async ({ page }) => {
+  await open(page)
+  const errors = await page.evaluate(async () => {
+    const { bridges, drawCourse, drawHome, loadArt } = await import('./js/scenery.js')
+    const art = await loadArt()
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    const errors = []
+    const bank = i => bridges[i] + '--' + bridges[(i + 1) % bridges.length]
+    function hasPartialAlpha(data) {
+      for (let j = 3; j < data.length; j += 4) {
+        if (data[j] !== 0 && data[j] !== 255) return true
+      }
+      return false
+    }
+
+    for (const i of bridges.keys()) {
+      const image = art[bank(i)]
+      const w = canvas.width = image.width
+      const h = canvas.height = image.height
+      ctx.drawImage(image, 0, 0)
+      const { data } = ctx.getImageData(0, 0, w, h)
+      // Both versions of a bank must meet the same pixels on each bridge.
+      const pixels = new Uint32Array(data.buffer)
+      const column = (x, y) => Array.from({ length: h / 2 }, (_, j) => pixels[(y + j) * w + x])
+      for (const x of [0, w - 1]) {
+        const joined = column(x, 0), end = column(x, h / 2)
+        if (!joined.some(Boolean) || joined.some((p, j) => p !== end[j])) errors.push(bank(i) + ' borda ' + x)
+      }
+      if (h % 2 || column(Math.floor(w / 2), h / 2).some(Boolean)) errors.push(bank(i) + ' pontas')
+      if (hasPartialAlpha(data)) errors.push(bank(i) + ' alfa')
+    }
+
+    // Mark the waterline on copies of the real sprites. The red channel on the
+    // last row identifies which bridge, connection or headland was rendered.
+    function mark(image, ...codes) {
+      const copy = document.createElement('canvas')
+      copy.width = image.width
+      copy.height = image.height
+      const pen = copy.getContext('2d')
+      pen.drawImage(image, 0, 0)
+      for (const [j, code] of codes.entries()) {
+        pen.fillStyle = `rgb(${code},0,0)`
+        pen.fillRect(0, (j + 1) * copy.height / codes.length - 8, copy.width, 8)
+      }
+      return copy
+    }
+    const span = i => i + 1
+    const link = i => span(i) + bridges.length
+    const tip = i => link(i) + bridges.length
+    for (const [i, id] of bridges.entries()) {
+      art[id] = mark(art[id], span(i))
+      art[bank(i)] = mark(art[bank(i)], link(i), tip(i))
+    }
+    for (const id of ['ceu', 'serras', 'metropole', 'arvores', 'agua', 'pista']) {
+      art[id] = document.createElement('canvas')
+    }
+    canvas.width = 1365
+    canvas.height = 507
+    ctx.imageSmoothingEnabled = false
+    function waterline(fraction) {
+      const y = Math.round(canvas.height * fraction) - 1
+      const { data } = ctx.getImageData(0, y, canvas.width, 1)
+      const codes = []
+      for (let x = 0; x < data.length; x += 4) {
+        if (codes.at(-1) !== data[x]) codes.push(data[x])
+      }
+      return codes.join()
+    }
+    for (const [i, id] of bridges.entries()) {
+      const trackScale = canvas.height / 385
+      for (const dx of [0, .5, 1.25]) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        drawCourse(ctx, art, { trackScale, scroll: 1665 * trackScale - canvas.width / 2 + dx }, i)
+        const next = (i + 1) % bridges.length
+        if (waterline(.737) !== [span(i), link(i), span(next)].join()) errors.push(bank(i) + ' percurso')
+        const { data } = ctx.getImageData(500, 140, 365, 225)
+        if (hasPartialAlpha(data)) errors.push(bank(i) + ' suavização')
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      drawHome(ctx, art, id, false)
+      const prev = (i + bridges.length - 1) % bridges.length
+      if (waterline(.825) !== [0, tip(prev), span(i), tip(i), 0].join()) errors.push(id + ' abertura')
+    }
+    return errors
+  })
+  expect(errors).toEqual([])
+})
+
 test('as barras, o mapa e o voo por várias pontes sobrevivem à rotação', async ({ page }) => {
   // Observe the actual draw commands, without a debug interface in the game.
   await page.addInitScript(() => {
     const draw = CanvasRenderingContext2D.prototype.drawImage
+    const pattern = CanvasRenderingContext2D.prototype.createPattern
     window.planes = {}
     window.bridges = new Set()
+    CanvasRenderingContext2D.prototype.createPattern = function (img, repeat) {
+      if (this.canvas.id === 'field' && img.src?.includes('/pontes/')) window.bridges.add(img.src)
+      return pattern.call(this, img, repeat)
+    }
     CanvasRenderingContext2D.prototype.drawImage = function (img, ...args) {
-      if (this.canvas.id === 'field' && img.src?.includes('/pontes/') && args.length === 4) {
-        window.bridges.add(img.src)
-      }
       if (img.src?.endsWith('/aviao-telegram.png')) {
         const { e, f } = this.getTransform()
         window.planes[this.canvas.id] = { x: e / this.canvas.width, y: f / this.canvas.height }
