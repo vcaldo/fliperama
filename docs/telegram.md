@@ -1,6 +1,6 @@
 # Bot do Fliperama no Telegram
 
-O [@fliperamagamesbot](https://t.me/fliperamagamesbot) recebe mensagens e callbacks em `POST /api/telegram/webhook`. O bot reúne as entradas do [registro de jogos locais](../server/games.js) e do [serviço do Piruckle](../server/piruckle.js).
+O [@fliperamagamesbot](https://t.me/fliperamagamesbot) recebe mensagens e callbacks em `POST /api/telegram/webhook`. O serviço `bot` recebe o webhook público em `https://hugatto.dibre.fun/api/telegram/webhook`. Os demais serviços só recebem interações pela rede Docker.
 
 ## Configuração compartilhada
 
@@ -17,9 +17,9 @@ O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/s
 
 ## Jogos em containers próprios
 
-`TELEGRAM_REMOTE_GAMES` lista os jogos que recebem o update e respondem ao Telegram pelo próprio container, como `vestiario=http://vestiario:8080`, separados por vírgula. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam.
+O [Compose](../compose.yaml) inclui Hugatto e Tabelinha automaticamente. Mantenha `TELEGRAM_REMOTE_GAMES=vestiario=http://vestiario:8080` no `.env`. Adicione outros destinos separados por vírgulas. Esses jogos recebem o update e respondem ao Telegram pelo próprio container. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam.
 
-Mantenha o Piruckle fora de `TELEGRAM_REMOTE_GAMES`. O servidor compartilhado responde ao Telegram e chama a API interna do Piruckle com `PIRUCKLE_INTERNAL_SECRET`. O serviço do jogo recebe apenas os campos necessários para a sessão ou a coleta.
+Mantenha o Piruckle fora de `TELEGRAM_REMOTE_GAMES`. O serviço `bot` responde ao Telegram e chama a API interna do Piruckle com `PIRUCKLE_INTERNAL_SECRET`. O serviço do jogo recebe apenas os campos necessários para a sessão ou a coleta.
 
 ## Comandos
 
@@ -34,16 +34,16 @@ tabelinha - Jogar Tabelinha no Telegram com Bobeto e Rotário
 
 Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
 
-O comando `/tabelinha` ou `/tabelinha@fliperamagamesbot` envia o [cartão já cadastrado](https://t.me/fliperamagamesbot?game=tabelinha). **Jogar** abre `https://tabelinha.dibre.fun/` com um código de uso único da pessoa que tocou no botão. O [módulo local](../games/frisbee/README.md) compartilha o webhook do Hugatto. Mantenha `TELEGRAM_ORIGIN` e `TELEGRAM_REMOTE_GAMES` como estão.
+O comando `/tabelinha` ou `/tabelinha@fliperamagamesbot` envia o [cartão já cadastrado](https://t.me/fliperamagamesbot?game=tabelinha). **Jogar** abre `https://tabelinha.dibre.fun/` com um código de uso único da pessoa que tocou no botão. O [serviço da Tabelinha](../games/frisbee/README.md) compartilha o webhook do Hugatto. Mantenha `TELEGRAM_ORIGIN` e `TELEGRAM_REMOTE_GAMES` como estão.
 
 ## Registrar e conferir o webhook
 
 Com o [deploy](publicacao.md) saudável, rode do diretório do Fliperama no servidor.
 
 ```sh
-docker compose -f compose.yaml -f compose.prod.yaml exec -T fliperama node tools/telegram-webhook.js info
+docker compose -f compose.yaml -f compose.prod.yaml exec -T bot node tools/telegram-webhook.js info
 ```
 
 O utilitário confere a identidade do bot via `getMe` e verifica a URL, a fila e os tipos `message` e `callback_query`. Use `piruckle` no lugar de `info` para consultar também a permissão de leitura no grupo. Ambos são somente de consulta. O Piruckle mantém o webhook do Hugatto. Para um cadastro inicial ou uma troca de URL ou segredo, obtenha confirmação antes de executar `set`, que atualiza a configuração sem descartar a fila. [Bot API](https://core.telegram.org/bots/api#setwebhook)
 
-O webhook valida o segredo antes de ler o JSON. O servidor guarda recibos de updates em `/data/telegram.sqlite` por 48 horas para evitar duplicação, inclusive após reinícios. O mesmo arquivo pode conter sessões temporárias, que devem ficar fora dos backups de placar.
+O webhook valida o segredo antes de ler o JSON. Cada receptor guarda recibos de updates em `/data/telegram.sqlite` por 48 horas para evitar duplicação, inclusive após reinícios. O mesmo arquivo pode conter sessões temporárias, que devem ficar fora dos backups de placar.

@@ -20,7 +20,7 @@ No celular, segure uma direção e use o outro dedo para erguer o braço ou merg
 
 ## Desenvolvimento
 
-Na raiz do Fliperama, execute `npm ci` e `npm start`. Abra [a partida local](http://127.0.0.1:4173/games/frisbee/). Em produção o [Caddy](../../Caddyfile.fliperama) encaminha `tabelinha.dibre.fun` ao mesmo servidor. O identificador interno continua sendo `frisbee`. Veja os guias do [bot](../../docs/telegram.md) e de [publicação](../../docs/publicacao.md).
+Na raiz do Fliperama, execute `npm ci` e `npm start`. Abra [a partida local](http://127.0.0.1:4173/games/frisbee/). Em produção o [Caddy](../../Caddyfile.fliperama) encaminha `tabelinha.dibre.fun` ao serviço `tabelinha:8080` preservando `Host`. O identificador interno continua sendo `frisbee`. Veja os guias do [bot](../../docs/telegram.md) e de [publicação](../../docs/publicacao.md).
 
 - O [módulo do jogo](index.js) usa o armazenamento de sessões do Fliperama. O cliente troca o código de uso único do fragmento por um cookie de sessão e limpa a URL. O código vence em 90 segundos e a sessão dura 12 horas.
 - [flight.js](public/js/flight.js) simula passos de 1/120 s em coordenadas do campo. O desenho e as áreas de contato usam os mesmos quadros e âncoras de [poses.js](public/js/poses.js). A mudança de tamanho afeta apenas a projeção da câmera e do mapa.

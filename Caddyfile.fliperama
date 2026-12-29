@@ -1,17 +1,36 @@
 hugatto.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
-	reverse_proxy fliperama:8080
+	handle /api/telegram/webhook {
+		reverse_proxy bot:8080
+	}
+	@frisbee path /games/frisbee /games/frisbee/*
+	handle @frisbee {
+		reverse_proxy tabelinha:8080
+	}
+	@public path / /index.html /telegram /style.css /assets/* /js/* /api/scores /api/telegram/session /api/telegram/scores /games/hugatto /games/hugatto/* /healthz
+	handle @public {
+		reverse_proxy hugatto:8080
+	}
+	handle {
+		respond 404
+	}
 }
 
 tabelinha.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
-	respond /api/telegram/webhook 404
-	reverse_proxy fliperama:8080
+	@public path / /index.html /style.css /assets/* /js/* /mensagens.json /api/telegram/session /api/telegram/scores /games/frisbee /games/frisbee/* /healthz
+	handle @public {
+		reverse_proxy tabelinha:8080 {
+			header_up Host {host}
+		}
+	}
+	handle {
+		respond 404
+	}
 }
 
-# Somente o cliente e a API do jogo. A coleta e a emissão de códigos são internas.
 piruckle.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
@@ -19,5 +38,19 @@ piruckle.dibre.fun {
 	handle @public {
 		reverse_proxy piruckle:8080
 	}
-	respond 404
+	handle {
+		respond 404
+	}
+}
+
+vestiario.dibre.fun {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	@public path / /games/vestiario /games/vestiario/* /healthz
+	handle @public {
+		reverse_proxy vestiario:8080
+	}
+	handle {
+		respond 404
+	}
 }

@@ -28,13 +28,13 @@ npm start
 
 Abra [Hugatto no servidor local](http://127.0.0.1:4173/games/hugatto/). O servidor escuta em `127.0.0.1:4173` por padrão. Use `HOST` e `PORT` para configurar a escuta e `FLIPERAMA_DATA_DIR` para mudar o diretório de dados, cujo padrão é `data/`. O jogo web pode rodar sem credenciais do Telegram. Para configurar o bot, siga o [guia do Telegram](docs/telegram.md).
 
-Com Docker, o serviço local usa a porta 8181. Defina `FLIPERAMA_PORT` para mudar a porta e `FLIPERAMA_DATA_VOLUME` para escolher outro volume. O padrão reutiliza `hugatto_scores`, o volume do deploy anterior. Para testar sem tocar nos dados existentes, siga o [ensaio local isolado](docs/publicacao.md#ensaio-local-isolado).
+O Compose da raiz reúne `bot` (8180), `hugatto` (8181), `piruckle` (8182), `vestiario` (8183) e `tabelinha` (8184). As portas locais escutam apenas em loopback. Cada serviço tem seu próprio volume. Antes de atualizar uma instalação existente, siga a [migração](docs/publicacao.md#inventário-e-destino). Para testar sem tocar nos dados existentes, siga o [ensaio local isolado](docs/publicacao.md#ensaio-local-isolado).
 
 ```sh
 docker compose up -d --build --wait
 ```
 
-Abra [Hugatto](http://127.0.0.1:8181/games/hugatto/) ou [Tabelinha](http://127.0.0.1:8181/games/frisbee/) no Docker local. A Tabelinha também funciona [com npm start](http://127.0.0.1:4173/games/frisbee/). Para registrar um recorde, entre pelo cartão do Telegram.
+Abra [Hugatto](http://127.0.0.1:8181/games/hugatto/) ou [Tabelinha](http://127.0.0.1:8184/games/frisbee/) no Docker local. A Tabelinha também funciona [com npm start](http://127.0.0.1:4173/games/frisbee/). Para registrar um recorde, entre pelo cartão do Telegram.
 
 O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus dois dicionários. A porta local `8182` serve para diagnóstico. A partida exige o botão do Telegram e uma sessão HTTPS. Veja a [configuração e a carga inicial do Piruckle](games/piruckle/README.md).
 
@@ -47,7 +47,7 @@ O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus do
 | [tools/telegram-webhook.js](tools/telegram-webhook.js) | Registrar e consultar o webhook compartilhado |
 | [docs/](docs/) | Guias para adicionar jogos, configurar o bot e publicar o Fliperama |
 
-Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa os comandos do [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md), cada um em seu container. Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
+Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa comandos e callbacks ao Hugatto, à Tabelinha e ao [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md). Cada novo jogo exige um container no projeto `fliperama`, uma entrada no [Terraform de DNS](infra/terraform/dns/README.md) e um bloco no [Caddy](Caddyfile.fliperama). Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
 
 ## Testes
 

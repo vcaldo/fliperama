@@ -11,3 +11,9 @@ games/piruckle/Gemini*.png
 .DS_Store
 Thumbs.db
 games/frisbee/*.flac
+
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars*
+crash*.log

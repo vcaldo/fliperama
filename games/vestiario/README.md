@@ -32,7 +32,7 @@ npm ci
 npm run start:vestiario
 ```
 
-A [página local](http://127.0.0.1:4175/games/vestiario/) mostra só o convite para o Telegram, porque a partida exige uma sessão aberta pelo bot. Os testes de navegador simulam essa sessão e percorrem o jogo inteiro. Com Docker, rode `docker compose up -d --build --wait` nesta pasta e use a [porta 8182](http://127.0.0.1:8182/games/vestiario/).
+A [página local](http://127.0.0.1:4175/games/vestiario/) mostra só o convite para o Telegram, porque a partida exige uma sessão aberta pelo bot. Os testes de navegador simulam essa sessão e percorrem o jogo inteiro. Com Docker, rode `docker compose up -d --build --wait` na raiz do projeto e use a [porta 8183](http://127.0.0.1:8183/games/vestiario/).
 
 | Arquivo | Responsabilidade |
 | --- | --- |

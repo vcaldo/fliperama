@@ -1,8 +1,17 @@
 # Local only. Compose automatically includes this file without explicit -f.
 services:
+  bot:
+    ports:
+      - "127.0.0.1:${BOT_PORT:-8180}:8080"
+  hugatto:
+    ports:
+      - "127.0.0.1:${HUGATTO_PORT:-${FLIPERAMA_PORT:-8181}}:8080"
   piruckle:
     ports:
       - "127.0.0.1:${PIRUCKLE_PORT:-8182}:8080"
-  fliperama:
+  vestiario:
     ports:
-      - "127.0.0.1:${FLIPERAMA_PORT:-${HUGATTO_PORT:-8181}}:8080"
+      - "127.0.0.1:${VESTIARIO_PORT:-8183}:8080"
+  tabelinha:
+    ports:
+      - "127.0.0.1:${TABELINHA_PORT:-8184}:8080"

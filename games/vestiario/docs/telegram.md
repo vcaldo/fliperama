@@ -15,7 +15,7 @@ O jogo já está cadastrado com o nome curto `vestiario`, e o link dele é [t.me
 
 ## Do comando ao ranking
 
-- O Telegram entrega tudo em um único endereço, no container do Fliperama. Com `TELEGRAM_REMOTE_GAMES`, ele repassa os comandos e botões do Vestiário para `http://vestiario:8080`, pela rede interna. O container do Vestiário responde ao Telegram com o mesmo bot.
+- O Telegram entrega tudo em um único endereço, no serviço `bot` do projeto `fliperama`. Com `TELEGRAM_REMOTE_GAMES`, ele repassa os comandos e botões do Vestiário para `http://vestiario:8080`, pela rede interna. O container do Vestiário responde ao Telegram com o mesmo bot.
 - Se o Vestiário estiver fora do ar, o botão **Jogar** avisa e os outros jogos continuam respondendo.
 - A URL abre `https://vestiario.dibre.fun/games/vestiario/telegram#code=…`. O código dura 90 segundos e só vale uma vez. A sessão dura 12 horas e fica em um cookie próprio deste jogo.
 - O ID da conta do Telegram identifica o jogador no servidor. Duas pessoas com o mesmo nome têm linhas separadas, e quem troca de nome mantém o recorde. O ID não aparece na API nem na tela.

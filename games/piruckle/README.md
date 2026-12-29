@@ -85,7 +85,7 @@ O validador abre o banco para leitura. O diretório `/data` precisa aceitar o ar
 
 ## Ativação em produção
 
-1. Obtenha confirmação para publicar. O domínio confirmado é `piruckle.dibre.fun`. O responsável pelo domínio cria o DNS. Verifique a resolução para o proxy, adicione o bloco dedicado ao Caddy e valide a configuração antes de recarregar. O Caddy faz o TLS automático. Mantenha o domínio e o webhook do Hugatto.
+1. Obtenha confirmação para publicar. O domínio confirmado é `piruckle.dibre.fun`. O [Terraform](../../infra/terraform/dns/README.md) já gerencia o registro. Verifique a resolução para o proxy, adicione o bloco dedicado ao Caddy e valide a configuração antes de recarregar. O Caddy faz o TLS automático. Mantenha o domínio e o webhook do Hugatto.
 2. Siga o [guia de publicação](../../docs/publicacao.md), configure os IDs e o segredo nos serviços, prepare o volume externo e suba o Piruckle antes de atualizar o bot. Use uma única instância por volume.
 3. No servidor, confira as permissões e os totais abaixo. O primeiro comando consulta `getMe`, `getChatMember` e `getWebhookInfo`. O bot [recebe mensagens comuns](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get) se for administrador ou estiver no grupo com a privacidade desativada. Se necessário, use `/setprivacy` → **Disable** no BotFather e remova e adicione o bot de novo ao grupo. Não é preciso registrar outro webhook. Peça confirmação antes de qualquer alteração no webhook.
 
@@ -93,7 +93,7 @@ O validador abre o banco para leitura. O diretório `/data` precisa aceitar o ar
 fliperama_compose() {
   docker compose -f compose.yaml -f compose.prod.yaml "$@"
 }
-fliperama_compose exec -T fliperama node tools/telegram-webhook.js piruckle
+fliperama_compose exec -T bot node tools/telegram-webhook.js piruckle
 fliperama_compose run --rm --no-deps -T piruckle node games/piruckle/tools/import.js --stats
 ```
 

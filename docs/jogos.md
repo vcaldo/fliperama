@@ -4,25 +4,29 @@ Para descrever uma partida e pedir a implementação completa, use o [prompt de 
 
 ## Escolher a integração
 
-Comece com um módulo no serviço `fliperama`. Um domínio exclusivo ou a exigência de sessão do Telegram, por si só, não requer outro container. O [servidor](../server/server.js) centraliza o webhook e o [bot](../server/telegram.js) escolhe o destino pelo comando ou pelo nome curto do callback.
+Todo jogo novo deve rodar em seu próprio container no projeto Compose `fliperama`, integrado ao bot e ao webhook compartilhados. Adicione obrigatoriamente o nome de domínio do jogo ao mapa de DNS do stack Terraform e inclua o bloco correspondente na configuração versionada do Caddy. Confira que o domínio, a rota e o nome do serviço no Compose correspondem.
+
+O serviço [bot](../server/server.js) recebe o webhook e [encaminha](../server/telegram.js) pelo comando ou nome curto.
 
 | Exemplo | Quando seguir | Onde conferir |
 | --- | --- | --- |
 | [Hugatto](../games/hugatto/README.md) | Web e Telegram no mesmo caminho, com placar compartilhado | [Módulo](../games/hugatto/index.js) e [sessão](../games/hugatto/telegram.js). Preserve os caminhos legados apenas para o Hugatto. |
-| [Tabelinha](../games/frisbee/README.md) | Domínio próprio no servidor compartilhado, com partidas web e recordes autenticados | [Módulo](../games/frisbee/index.js) com `hostname` e [Caddyfile.fliperama](../Caddyfile.fliperama). O proxy preserva `Host` e bloqueia o webhook no domínio do jogo. |
-| [Piruckle](../games/piruckle/README.md) | Dependências nativas e dados isolados, com a Bot API no servidor compartilhado | [Compose da raiz](../compose.yaml), [Dockerfile próprio](../games/piruckle/Dockerfile) com contexto na raiz e [adaptador](../server/piruckle.js). A API interna usa um segredo próprio. O jogo fica fora de `TELEGRAM_REMOTE_GAMES`. |
-| [Vestiário](../games/vestiario/README.md) | O serviço do jogo recebe o update e responde ao Telegram | [Compose separado](../games/vestiario/compose.yaml) com o [Dockerfile da raiz](../Dockerfile) e [servidor próprio](../games/vestiario/server.js). O webhook encaminha via `TELEGRAM_REMOTE_GAMES`. Comando e nome curto coincidem. |
+| [Tabelinha](../games/frisbee/README.md) | Raiz do domínio próprio, com partidas web e recordes autenticados | [Módulo](../games/frisbee/index.js) com `hostname` e [Caddyfile.fliperama](../Caddyfile.fliperama). O proxy preserva `Host` e bloqueia o webhook no domínio do jogo. |
+| [Piruckle](../games/piruckle/README.md) | Dependências nativas e dados isolados, com a Bot API no serviço `bot` | [Compose da raiz](../compose.yaml), [Dockerfile próprio](../games/piruckle/Dockerfile) com contexto na raiz e [adaptador](../server/piruckle.js). A API interna usa um segredo próprio. O jogo fica fora de `TELEGRAM_REMOTE_GAMES`. |
+| [Vestiário](../games/vestiario/README.md) | O serviço do jogo recebe o update e responde ao Telegram | [Compose da raiz](../compose.yaml) com o [Dockerfile da raiz](../Dockerfile) e [servidor próprio](../games/vestiario/server.js). O webhook encaminha via `TELEGRAM_REMOTE_GAMES`. Comando e nome curto coincidem. |
 
-Para a imagem compartilhada, confira se o [filtro do build](../.dockerignore) inclui os arquivos necessários e exclui originais, gravações, testes e dados privados. O Piruckle tem [filtro próprio](../games/piruckle/Dockerfile.dockerignore). Se criar um serviço, preserve o usuário `node`, a raiz somente leitura, `/data` gravável e a verificação de `/healthz` na porta interna `8080`. Use o [ensaio local isolado](publicacao.md#ensaio-local-isolado).
+Para a imagem compartilhada, confira se o [filtro do build](../.dockerignore) inclui os arquivos necessários e exclui originais, gravações, testes e dados privados. O Piruckle tem [filtro próprio](../games/piruckle/Dockerfile.dockerignore). Preserve o usuário `node`, a raiz somente leitura, `/data` gravável e a verificação de `/healthz` na porta interna `8080`. Use o [ensaio local isolado](publicacao.md#ensaio-local-isolado).
 
-## Adicionar um módulo compartilhado
+## Adicionar o serviço
 
 1. Escolha um identificador único, como `meu-jogo`, e crie `games/meu-jogo/`. Guarde a interface e os assets em `public/` e mantenha handlers HTTP, testes e documentação do jogo na mesma pasta.
 2. Exporte o jogo em `index.js` com `id` e `create({ mount, env, dataDir, config, store })`. Importe o módulo e inclua-o no [registro](../server/games.js). O servidor monta a interface em `/games/meu-jogo/` e entrega o restante do caminho para o handler do jogo. Use URLs relativas para os assets e as chamadas à API do jogo.
-3. Configure a entrada `telegram` no retorno de `create` conforme o tipo abaixo. Use um comando único em minúsculas, com até 32 letras ASCII, números ou sublinhados. Inclua-o na [lista de comandos](telegram.md#comandos). Antes de aplicar `/setcommands` com autorização, confira a lista ativa no BotFather para preservar todas as entradas.
-4. Adicione o jogo à tabela do [README do Fliperama](../README.md), rode os testes e prepare a [publicação](publicacao.md). Sinalize cadastros e endereços pendentes.
+3. No [Compose](../compose.yaml), use `FLIPERAMA_SERVICE=meu-jogo` para carregar só esse módulo. Declare o build, ambiente, rede, saúde e volume exclusivo. Adicione uma porta de loopback livre no [override local](../compose.override.yaml) e rede externa do proxy e volume externo na [produção](../compose.prod.yaml). Para o encaminhamento autenticado, adicione `meu_jogo=http://meu-jogo:8080` aos destinos do bot, com comando e nome curto iguais. Preserve os destinos anteriores. Para um adaptador como o Piruckle, use um segredo exclusivo.
+4. Adicione `meu-jogo` ao [mapa DNS](../infra/terraform/dns/main.tf) e o host `meu-jogo.dibre.fun` ao [Caddy](../Caddyfile.fliperama), com upstream `meu-jogo:8080`. Libere apenas as rotas públicas e `/healthz`. Bloqueie webhooks e APIs internas. Confira `Host` e teste domínio, serviço e rota no [ensaio](../tests/compose/run.js). Valide o [plano Terraform](../infra/terraform/dns/README.md) antes de qualquer publicação. Só altere produção, DNS, Caddy ativo, webhook e BotFather com autorização explícita.
+5. Configure a entrada `telegram` no retorno de `create` conforme o tipo abaixo. Use um comando único em minúsculas, com até 32 letras ASCII, números ou sublinhados. Inclua-o na [lista de comandos](telegram.md#comandos). Antes de aplicar `/setcommands` com autorização, confira a lista ativa no BotFather para preservar todas as entradas.
+6. Adicione o jogo à tabela do [README do Fliperama](../README.md), rode os testes e prepare a [publicação](publicacao.md). Sinalize cadastros e endereços pendentes.
 
-O objeto retornado por `create` implementa `handle(req, res, path, prefix)` e, se necessário, `close()` para liberar recursos. Dentro de `handle`, a raiz do jogo é `/` e uma API como `/api/scores` pertence ao jogo. O [servidor de arquivos](../server/static.js) serve arquivos de uma raiz pública indicada pelo módulo. Guarde dados persistentes em um subdiretório próprio de `dataDir`, fora da raiz pública. O Hugatto tem [aliases e caminhos de dados legados](publicacao.md#migrar-o-deploy-do-hugatto).
+O objeto retornado por `create` implementa `handle(req, res, path, prefix)` e, se necessário, `close()` para liberar recursos. Dentro de `handle`, a raiz do jogo é `/` e uma API como `/api/scores` pertence ao jogo. O [servidor de arquivos](../server/static.js) serve arquivos de uma raiz pública indicada pelo módulo. Guarde dados persistentes em um subdiretório próprio de `dataDir`, fora da raiz pública. O Hugatto tem [aliases e caminhos de dados legados](publicacao.md#inventário-e-destino).
 
 ## Gaming Platform
 
@@ -31,8 +35,8 @@ Registre o jogo com `/newgame` no BotFather. Associe o nome curto exato ao coman
 ```js
 telegram: config && {
   command: 'meu_jogo',
-  gameShortName: 'nome_curto_do_botfather',
-  launch: () => `${config.origin}${mount}/`,
+  gameShortName: 'meu_jogo',
+  launch: () => `https://meu-jogo.dibre.fun${mount}/`,
 }
 ```
 

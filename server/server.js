@@ -7,6 +7,13 @@ import { telegramStore } from './telegram-store.js'
 import { piruckleBot } from './piruckle.js'
 
 export function createFliperamaServer(env = process.env, { send, now, registry = games } = {}) {
+  const service = env.FLIPERAMA_SERVICE
+  const hub = service === 'bot' || (!service && registry === games)
+  if (service === 'bot') registry = []
+  else if (service) {
+    registry = registry.filter(game => game.id === service)
+    if (!registry.length) throw new Error('FLIPERAMA_SERVICE inválido.')
+  }
   const dataDir = env.FLIPERAMA_DATA_DIR || env.HUGATTO_DATA_DIR ||
     fileURLToPath(new URL('../data/', import.meta.url))
   let config
@@ -27,13 +34,21 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
   })
   let remotes
   try {
-    remotes = remoteGames(env.TELEGRAM_REMOTE_GAMES)
+    remotes = remoteGames(hub ? env.TELEGRAM_REMOTE_GAMES : '')
+    if (service === 'bot') {
+      const shortName = env.HUGATTO_TELEGRAM_GAME_SHORT_NAME || 'hugatto'
+      if (shortName !== 'hugatto' && remotes.has('hugatto')) {
+        if (!/^\w+$/.test(shortName) || remotes.has(shortName)) throw new Error('Nome curto inválido.')
+        remotes.set(shortName, remotes.get('hugatto'))
+      }
+    }
   } catch {
+    if (service === 'bot') throw new Error('Verifique os destinos e nomes curtos do bot.')
     console.error('Jogos remotos desativados. Verifique TELEGRAM_REMOTE_GAMES.')
   }
   const entries = apps.flatMap(app => app.telegram ?? [])
   // Only the shared webhook handles Piruckle, never a remote game's server.
-  const piruckle = config && registry === games && piruckleBot(env, entries, remotes)
+  const piruckle = config && hub && piruckleBot(env, entries, remotes)
   if (piruckle?.entry) entries.push(piruckle.entry)
   const bot = config && createTelegramBot(config, store, entries, send, remotes, piruckle?.collect)
 

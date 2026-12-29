@@ -1,153 +1,127 @@
 # Publicar o Fliperama
 
-O serviço `fliperama` serve o Hugatto, a Tabelinha e o webhook compartilhado. O [serviço do Piruckle](../games/piruckle/Dockerfile) tem outra imagem e outra base. Ambos rodam como usuário `node`, com raiz somente leitura e um volume gravável em `/data` por serviço.
+Use o projeto `fliperama` com [compose.yaml](../compose.yaml) e [compose.prod.yaml](../compose.prod.yaml) da raiz. O Caddy continua no projeto `beammp-manager`. Os cinco serviços escutam em `8080` na rede do projeto e na rede externa `beammp-manager_default`. Produção não publica portas no host. Cada processo roda como `node`, com raiz somente leitura, `/data` gravável e `GET /healthz`.
 
-| Componente | Configuração |
-| --- | --- |
-| Diretório recomendado no servidor | `/opt/stacks/fliperama` |
-| Compose | [compose.yaml](../compose.yaml) e [compose.prod.yaml](../compose.prod.yaml) |
-| Rede externa do proxy | `beammp-manager_default`, configurável por `PROXY_NETWORK` |
-| Destinos internos do Caddy | `fliperama:8080`, com alias `hugatto:8080`, e `piruckle:8080` |
-| Saúde do servidor | `GET /healthz` |
-| Volumes externos | `hugatto_scores` e `piruckle_data`, configuráveis por `FLIPERAMA_DATA_VOLUME` e `PIRUCKLE_DATA_VOLUME` |
-| Domínios | `hugatto.dibre.fun` para o Hugatto e o webhook, `tabelinha.dibre.fun` para a Tabelinha e `piruckle.dibre.fun` para a sessão do Piruckle |
-
-Use uma instância por volume. O Rubinho e os outros serviços atrás do Caddy têm seus próprios volumes e continuam sob seus respectivos projetos.
-
-Antes de publicar, obtenha confirmação. Siga a [ordem de ativação do Piruckle](../games/piruckle/README.md#ativação-em-produção) para conferir o DNS, preparar o segundo volume e importar um backup novo depois de validar a coleta.
+**Exija autorização explícita antes de intervir em produção, DNS, Caddy ativo, webhook ou BotFather.** A adoção do [DNS no Terraform](../infra/terraform/dns/README.md) dispensa alterações de registros para esta migração. Preserve `@fliperamagamesbot` e `https://hugatto.dibre.fun/api/telegram/webhook`. Não rode `set`.
 
 ## Ensaio local isolado
 
-Use um contexto Docker **local**. Confira com `docker context show`. O Compose da raiz define [nomes explícitos para os volumes](https://docs.docker.com/reference/compose-file/volumes/#name). Mudar só o projeto com `-p` ainda permite abrir `hugatto_scores` e `piruckle_data`. Use nomes exclusivos e portas livres por ensaio. A [configuração do shell tem precedência](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) sobre `--env-file`.
+Use Docker local com socket Unix ou named pipe do Docker Desktop. Na raiz, sem apontar para um servidor remoto, execute:
 
-Este exemplo em Bash, na raiz, valida as duas combinações de arquivos e sobe apenas o servidor compartilhado. O Docker escolhe uma porta livre em `127.0.0.1`. O teste da Tabelinha cobre o caminho local e a raiz do domínio via `Host`, sem consultar DNS. Adapte os testes ao jogo novo.
-
-```bash
-(
-  set -euo pipefail
-  projeto="ensaio-$(node -p "require('node:crypto').randomUUID()")"
-  export FLIPERAMA_DATA_VOLUME="${projeto}_scores" PIRUCKLE_DATA_VOLUME="${projeto}_piruckle"
-  export FLIPERAMA_PORT=0 PIRUCKLE_PORT=0
-  export TELEGRAM_BOT_TOKEN= TELEGRAM_WEBHOOK_SECRET= TELEGRAM_REMOTE_GAMES=
-  export PIRUCKLE_INTERNAL_SECRET= PIRUCKLE_SOURCE_USER_ID= PIRUCKLE_SOURCE_CHAT_ID=
-  compose_ensaio() {
-    docker compose --env-file .env.example -p "$projeto" -f compose.yaml -f compose.override.yaml "$@"
-  }
-  compose_ensaio config --quiet
-  docker compose --env-file .env.example -f compose.yaml -f compose.prod.yaml config --quiet
-  limpar_ensaio() {
-    compose_ensaio down --rmi local
-    docker volume rm "$FLIPERAMA_DATA_VOLUME"
-  }
-  trap limpar_ensaio EXIT
-  compose_ensaio up -d --build --wait fliperama
-  base="http://$(compose_ensaio port fliperama 8080)"
-  curl -fsS "$base/healthz"
-  curl -fsS "$base/games/frisbee/" | grep -F '<title>Tabelinha'
-  curl -fsS -H 'Host: tabelinha.dibre.fun' "$base/" | grep -F '<title>Tabelinha'
-  curl -fsS -H 'Host: tabelinha.dibre.fun' "$base/js/main.js" > /dev/null
-  curl -fsS -H 'Host: tabelinha.dibre.fun' "$base/mensagens.json" > /dev/null
-)
+```sh
+docker context show
+docker compose --env-file .env.example -f compose.yaml -f compose.override.yaml config --quiet
+docker compose --env-file .env.example -f compose.yaml -f compose.prod.yaml config --quiet
+node tests/compose/run.js
+python -B -m unittest discover -s tests -p migrate.py
 ```
 
-O bloco de limpeza vale **só para esse projeto descartável**. Antes de adaptar o exemplo a outro serviço, isole também os novos volumes, portas, imagens com nome fixo e segredos. Para o [Vestiário](../games/vestiario/docs/publicacao.md), os arquivos Compose ficam em `games/vestiario/`, a imagem se chama `vestiario` e o volume usa `VESTIARIO_DATA_VOLUME`. A porta local padrão `8182` coincide com a do Piruckle. Use `VESTIARIO_PORT` ou `PIRUCKLE_PORT` para separá-las.
+O [ensaio](../tests/compose/run.js) substitui credenciais, usa `.env.example`, portas aleatórias em loopback, projeto e cinco volumes com UUID. Mudar somente `-p` não isola volumes com `name`. O ensaio sobe a combinação local com a [Bot API simulada](../tests/compose/mock.mjs) e um Caddy HTTP descartável com os blocos versionados. Verifica os quatro hosts, aliases, bloqueios, comandos, callbacks, códigos, cookies, recibos e dados após recriação. Testa também a reunião e a separação dos bancos em área temporária. Remove apenas os recursos do ensaio. Não testa o TLS nem o aplicativo real do Telegram. Use Python 3.11+ para o teste unitário de reversão.
 
-O [config --quiet](https://docs.docker.com/reference/cli/docker/compose/config/) valida o modelo sem imprimir credenciais. A variante de produção requer rede e volumes externos. Reserve o `up` com `compose.prod.yaml` para uma publicação autorizada.
+## Inventário e destino
+
+Os nomes abaixo são os padrões dos arquivos anteriores. Confirme no host os mounts reais com `docker inspect --format '{{range .Mounts}}{{println .Name .Destination}}{{end}}' CONTAINER` e ajuste cada variável `<SERVIÇO>_DATA_VOLUME` no novo `.env`. Não use o antigo `FLIPERAMA_DATA_VOLUME` nos serviços novos. Todos os caminhos são relativos a `/data`.
+
+| Origem | Arquivos e tratamento | Serviço escritor e volume de destino |
+| --- | --- | --- |
+| `fliperama/fliperama` em `hugatto_scores` | `telegram.sqlite`, recibos do webhook | `bot` em `fliperama_bot` |
+| mesmo volume | `scores.sqlite` e sessões/códigos sem sufixo de jogo de `telegram.sqlite` | `hugatto` em `fliperama_hugatto` |
+| mesmo volume | `frisbee/scores.sqlite` e sessões/códigos com sufixo `:frisbee` de `telegram.sqlite` | `tabelinha` em `fliperama_tabelinha` |
+| `fliperama/piruckle` | `piruckle.sqlite` com mensagens, desafios, tentativas e ranking, além de `telegram.sqlite` | `piruckle` reutiliza `piruckle_data` inteiro |
+| `vestiario/vestiario` | `vestiario/scores.sqlite` e `telegram.sqlite` com sessões e recibos | `vestiario` reutiliza `vestiario_scores` inteiro |
+
+O [migrador offline](../tools/migrate.py) conserva os caminhos e hashes. Como os recibos anteriores não identificam o jogo, copia a janela de deduplicação para cada um dos três novos bancos. Cada serviço registra os updates que processa em seu próprio arquivo. O script confere a integridade SQLite e recusa origens ausentes, escopos desconhecidos ou destinos não vazios. Se falhar, investigue e repita com destinos vazios novos. Nunca monte um banco em duas réplicas escritoras.
 
 ## Preparar a versão
 
-Na sua máquina, a partir de uma versão registrada no Git, envie os arquivos de implantação por SSH. Use Linux ou WSL e substitua o destino pelo servidor.
+Em uma janela autorizada, preserve a árvore antiga de `/opt/stacks/fliperama`, seu `.env`, os arquivos do projeto separado em `/opt/stacks/vestiario/games/vestiario`, as imagens em execução (registre IDs e retenha tags para rollback) e o arquivo completo `/opt/stacks/beammp-manager/caddy/Caddyfile`. Use uma pasta nova. Exemplo em Bash para enviar a revisão aprovada:
 
-```sh
+```bash
+set -euo pipefail
 DESTINO=admin@IP_DO_SERVIDOR
 git archive HEAD Dockerfile .dockerignore .env.example package.json package-lock.json \
-    compose.yaml compose.prod.yaml Caddyfile.fliperama server games tools/telegram-webhook.js |
-    ssh "$DESTINO" 'mkdir -p /opt/stacks/fliperama && tar -x -C /opt/stacks/fliperama'
+  compose.yaml compose.prod.yaml Caddyfile.fliperama server games tools/telegram-webhook.js tools/migrate.py |
+  ssh "$DESTINO" 'mkdir /opt/stacks/fliperama-next && tar -x -C /opt/stacks/fliperama-next'
 ```
 
-No servidor, prepare o [`.env` do Telegram](telegram.md) se for habilitar o bot. A configuração de produção usa somente os dois arquivos Compose indicados e entra na rede do Caddy sem publicar portas no host.
+No servidor, prepare `/opt/stacks/fliperama-next/.env` com permissão 0600. Use o [exemplo](../.env.example) e preserve token, usuário, segredos, origens, nomes curtos, fuso e IDs de coleta atuais. Traga também `VESTIARIO_ORIGIN` e confirme `TELEGRAM_REMOTE_GAMES=vestiario=http://vestiario:8080`. Não imprima o ambiente. Mantenha o token da Linode fora do deploy.
 
-```sh
-cd /opt/stacks/fliperama
+```bash
+set -euo pipefail
+cd /opt/stacks/fliperama-next
+novo() { docker compose -p fliperama -f compose.yaml -f compose.prod.yaml "$@"; }
+antigo() { (cd /opt/stacks/fliperama && docker compose -p fliperama -f compose.yaml -f compose.prod.yaml "$@"); }
+vest_antigo() { (cd /opt/stacks/vestiario/games/vestiario && docker compose -p vestiario -f compose.yaml -f compose.prod.yaml "$@"); }
 docker network inspect beammp-manager_default --format '{{.Name}}'
-docker compose -f compose.yaml -f compose.prod.yaml config -q
-docker compose -f compose.yaml -f compose.prod.yaml build fliperama piruckle
+novo config --quiet
+novo build
+docker pull python:3-alpine
 ```
 
-Em uma instalação nova, crie os volumes com `docker volume create hugatto_scores` e `docker volume create piruckle_data` ou configure nomes próprios. Em uma migração, confira o volume existente e siga a seção abaixo antes de subir o serviço.
+Prepare uma cópia candidata do arquivo completo do Caddy substituindo somente os quatro blocos dos jogos pelos de [Caddyfile.fliperama](../Caddyfile.fliperama). Preserve os demais sites, opções globais e imports. Evite duplicar hosts. Valide o candidato com a mesma versão e os mesmos arquivos auxiliares do proxy. Não substitua o arquivo inteiro pelo fragmento. O Caddy continua ligado no stack atual.
 
-## Migrar o deploy do Hugatto
+## Migrar com um único escritor
 
-O projeto anterior fica em `/opt/stacks/hugatto` e deve estar disponível para rollback. O Fliperama usa o mesmo volume `hugatto_scores`. O Hugatto abre o placar em `/data/scores.sqlite`, e o bot lê sessões e recibos em `/data/telegram.sqlite`. A configuração existente em `/opt/stacks/hugatto/.env` pode ser copiada para o novo diretório com `install -m 0600`. Preserve o token, o usuário, o segredo e a origem para reaproveitar o webhook e as sessões.
+1. Suspenda o tráfego dos quatro sites durante o corte, com resposta temporária 503 inclusive no webhook para permitir retentativas. Aguarde as requisições em andamento. Mantenha o Caddy ativo. Pare primeiro o receptor antigo, depois os jogos. Confira os volumes existentes **antes** de montá-los. A saída de `docker ps` abaixo deve estar vazia para cada volume.
+2. Faça snapshots ou cópias privadas consistentes dos três volumes parados, incluindo sessões para a transição. Verifique a restauração e compare contagens e integridade. Restrinja acesso, criptografe e descarte cópias temporárias conforme a retenção. Não inclua sessões em backups de placar de longo prazo.
+3. Crie três volumes vazios exclusivos. O exemplo assume os nomes padrão, UID/GID 1000 e uma instalação com os dois placares existentes. Ajuste aos mounts conferidos.
 
-Depois de construir a imagem nova, confira o volume, pare a instância anterior e faça a cópia do placar. Execute no servidor antes de iniciar o Fliperama.
+```bash
+antigo stop fliperama
+antigo stop piruckle
+vest_antigo stop vestiario
+for vol in hugatto_scores piruckle_data vestiario_scores; do
+  docker volume inspect "$vol" --format '{{.Name}}'
+  test -z "$(docker ps -q --filter volume="$vol")"
+done
+# Pare aqui até concluir e conferir os backups.
+volume_novo() {
+  if docker volume inspect "$1" >/dev/null 2>&1; then return 1; fi
+  docker volume create "$1"
+  docker run --rm --network none -v "$1:/dest" python:3-alpine chown 1000:1000 /dest
+}
+volume_novo fliperama_bot
+volume_novo fliperama_hugatto
+volume_novo fliperama_tabelinha
+docker run --rm --network none --user 1000:1000 -v "$PWD/tools/migrate.py:/migrate.py:ro" \
+  -v hugatto_scores:/volumes/shared:ro -v fliperama_bot:/volumes/bot \
+  -v fliperama_hugatto:/volumes/hugatto -v fliperama_tabelinha:/volumes/tabelinha \
+  python:3-alpine python /migrate.py split
+```
+
+4. Confira as contagens dos dois placares, tickets por escopo e recibos antes de iniciar. Preserve `hugatto_scores` intacto. Mantenha o serviço órfão `fliperama` e o antigo projeto `vestiario` parados, inclusive em atualizações automáticas. Não use `--remove-orphans` durante a transição. Suba os jogos e depois o bot.
+
+```bash
+novo up -d --wait hugatto tabelinha piruckle vestiario
+novo up -d --wait bot
+novo ps
+for service in bot hugatto tabelinha piruckle vestiario; do
+  docker exec beammp-caddy wget -qO- "http://$service:8080/healthz"
+done
+novo exec -T bot node tools/telegram-webhook.js info
+```
+
+5. Com autorização para o Caddy, instale o candidato no arquivo montado preservando o bind mount. Valide antes de recarregar. Em caso de erro restaure a cópia e siga a reversão. Ajuste o caminho interno ao mount inspecionado.
 
 ```sh
-cd /opt/stacks/hugatto
-docker volume inspect hugatto_scores --format '{{.Name}}'
-docker compose -f compose.yaml -f compose.prod.yaml stop hugatto
-umask 077
-mkdir -p /opt/stacks/fliperama/backups
-docker compose -f compose.yaml -f compose.prod.yaml cp \
-    hugatto:/data/scores.sqlite "/opt/stacks/fliperama/backups/scores-$(date -u +%Y%m%dT%H%M%SZ).sqlite"
+docker exec beammp-caddy caddy validate --config /etc/caddy/Caddyfile
+docker exec beammp-caddy caddy reload --config /etc/caddy/Caddyfile
 ```
 
-Se a cópia falhar, investigue antes de iniciar o serviço novo. Os endereços `/`, `/telegram`, `/api/scores` e os paths anteriores de sessão e assets continuam atendidos pelo Hugatto. Novos lançamentos usam `/games/hugatto/`. O alias de rede permite reaproveitar a configuração ativa do Caddy e o endereço do webhook.
+6. Confira TLS, `/healthz` nos quatro hosts, `/`, `/telegram`, `/api/scores` e `/games/hugatto/` no Hugatto, `/games/frisbee/` no Hugatto, raiz e `/mensagens.json` na Tabelinha, `/games/piruckle/telegram` e `/games/vestiario/` em seus hosts. Exija 404 nas APIs internas e no webhook dos outros domínios. Um POST sem segredo no webhook do Hugatto deve retornar 403. Confira [o webhook](telegram.md#registrar-e-conferir-o-webhook), os rankings, a coleta e as sessões anteriores. Libere tráfego e, quando autorizado, teste comandos, cartões e reabertura pelo Telegram real. Registre a nova pasta como diretório operacional. Desative os lançadores antigos.
 
-## Iniciar ou atualizar
+## Reversão
 
-```sh
-cd /opt/stacks/fliperama
-docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait piruckle
-docker compose -f compose.yaml -f compose.prod.yaml up -d --build --wait fliperama
-docker compose -f compose.yaml -f compose.prod.yaml ps
-docker exec beammp-caddy wget -qO- http://fliperama:8080/healthz
-docker exec beammp-caddy wget -qO- http://fliperama:8080/games/hugatto/api/scores
-docker exec beammp-caddy wget -qO- http://piruckle:8080/healthz
+Volte à manutenção com 503. Pare `novo stop bot`, depois `novo stop hugatto tabelinha piruckle vestiario`. Confira que os cinco volumes ficaram sem escritores. Faça snapshots privados antes de reverter. Piruckle e Vestiário podem retomar os próprios volumes com as versões antigas compatíveis. Não reverta dados novos silenciosamente.
+
+Se nenhum dado mudou, pode reutilizar `hugatto_scores`. Se os serviços já processaram tráfego, recomponha o banco compartilhado em um **sexto volume novo**. O modo `merge` lê os placares e sessões atuais e reúne os recibos por bot e ID. Assim não reativa códigos já usados. Use as funções e o diretório da etapa anterior.
+
+```bash
+volume_novo fliperama_retorno
+docker run --rm --network none --user 1000:1000 -v "$PWD/tools/migrate.py:/migrate.py:ro" \
+  -v fliperama_retorno:/volumes/shared -v fliperama_bot:/volumes/bot:ro \
+  -v fliperama_hugatto:/volumes/hugatto:ro -v fliperama_tabelinha:/volumes/tabelinha:ro \
+  python:3-alpine python /migrate.py merge
 ```
 
-O [Caddyfile.fliperama](../Caddyfile.fliperama) é o bloco de referência para uma instalação nova. Em produção, o container `beammp-caddy` já recebe as portas 80 e 443 e lê `/opt/stacks/beammp-manager/caddy/Caddyfile` no host. Se adicionar um domínio, aponte o DNS para esse proxy e valide o arquivo do Caddy antes de recarregá-lo. A migração no domínio atual funciona com a configuração em uso.
-
-Para a Tabelinha, inclua o bloco de `tabelinha.dibre.fun` no Caddy ativo e preserve o cabeçalho `Host` ao fazer proxy para `fliperama:8080`. Verifique o título da página na raiz e a lista de falas. Depois, use [o cartão da Tabelinha](https://t.me/fliperamagamesbot?game=tabelinha) para conferir o nome de exibição no Telegram.
-
-```sh
-curl -fsS https://tabelinha.dibre.fun/ | grep -F 'Tabelinha no Telegram'
-curl -fsS https://tabelinha.dibre.fun/mensagens.json
-```
-
-Confira o [webhook](telegram.md#registrar-e-conferir-o-webhook) com `info`. A inclusão do Piruckle dispensa mudanças no webhook. Da máquina local, rode os seguintes testes. O verificador consulta o ranking sem gravar partidas.
-
-```sh
-curl -fsS https://hugatto.dibre.fun/healthz
-curl -fsSI https://hugatto.dibre.fun/games/hugatto/telegram
-npm run verify:hugatto -- https://hugatto.dibre.fun
-BASE_URL=https://hugatto.dibre.fun npm run test:browser -- games/hugatto
-```
-
-## Persistência e rollback
-
-O volume externo sobrevive à recriação dos containers. Para fazer uma cópia consistente dos placares, pare `fliperama`, copie `fliperama:/data/scores.sqlite` (Hugatto) e `fliperama:/data/frisbee/scores.sqlite` (Tabelinha, após a primeira consulta) com `docker compose cp` e religue o serviço. Separe os arquivos por jogo. Preserve o volume e guarde apenas os placares no backup. O banco do bot contém dados temporários de sessão.
-
-Se precisar voltar ao deploy anterior durante a migração, pare o Fliperama e volte a subir o serviço `hugatto` no diretório anterior, com os arquivos Compose originais. Se o Caddy passou a usar `fliperama:8080`, restaure o destino `hugatto:8080`. O volume permanece disponível para o serviço anterior.
-
-### Restaurar o placar do Hugatto
-
-Guarde uma cópia do placar atual antes de restaurar, porque o arquivo da cópia vai substituir as partidas do volume. O comando prepara o banco no mesmo volume, confere o SQLite e a tabela do jogo e só então substitui o arquivo. Execute em `/opt/stacks/fliperama`.
-
-```sh
-origem=backups/scores-AAAAMMDDTHHMMSSZ.sqlite
-test -s "$origem" &&
-docker compose -f compose.yaml -f compose.prod.yaml stop fliperama &&
-docker compose -f compose.yaml -f compose.prod.yaml run --rm --no-deps -T fliperama node --input-type=module -e '
-  import { readFileSync, renameSync, writeFileSync } from "node:fs"
-  import sqlite from "node-sqlite3-wasm"
-  const path = "/data/restore.sqlite"
-  writeFileSync(path, readFileSync(0))
-  const db = new sqlite.Database(path, { readOnly: true })
-  if (db.get("PRAGMA integrity_check").integrity_check !== "ok") throw Error("Banco inválido")
-  db.get("SELECT id, name, score, run FROM scores LIMIT 1")
-  db.close()
-  renameSync(path, "/data/scores.sqlite")
-' < "$origem" &&
-docker compose -f compose.yaml -f compose.prod.yaml up -d --wait fliperama
-```
+Confira integridade e contagens. No `.env` **antigo**, defina `FLIPERAMA_DATA_VOLUME=fliperama_retorno` se usou o merge. Restaure as tags antigas, inclusive a do Piruckle. Execute `vest_antigo up -d --no-build --wait vestiario`, `antigo up -d --no-build --wait piruckle` e `antigo up -d --no-build --wait fliperama`. Restaure o Caddyfile completo anterior, valide e recarregue como acima. Confirme hosts, webhook, sessões e rankings antes de liberar tráfego. Preserve todos os volumes até a conferência final. Não use `down -v` em produção. DNS, webhook e BotFather continuam iguais.

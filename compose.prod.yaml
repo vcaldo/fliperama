@@ -1,16 +1,26 @@
 services:
+  bot:
+    networks: [proxy]
+  hugatto:
+    networks: [proxy]
+  tabelinha:
+    networks: [proxy]
   piruckle:
     networks: [proxy]
-  fliperama:
-    networks:
-      proxy:
-        aliases: [hugatto]
+  vestiario:
+    networks: [proxy]
 networks:
   proxy:
     external: true
     name: ${PROXY_NETWORK:-beammp-manager_default}
 volumes:
+  bot:
+    external: true
+  hugatto:
+    external: true
+  tabelinha:
+    external: true
   piruckle:
     external: true
-  scores:
+  vestiario:
     external: true
