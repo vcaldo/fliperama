@@ -39,6 +39,12 @@ export function gapForLevel(level) {
   return Math.max(RULES.minGap, RULES.initialGap - (level - 1) * RULES.gapStep)
 }
 
+// Also used by the background camera to locate the next level before
+// all of its approach gates are visible on narrow screens.
+export function gateSpacing(index) {
+  return mix(RULES.spacing, RULES.minSpacing, difficulty(index))
+}
+
 // Draw a shuffled deck. Don't repeat an opponent across a deck boundary.
 function nextRival(game, previous) {
   const { deck, random } = game
@@ -67,7 +73,7 @@ function nextGate(game, previous) {
   const low = Math.max(margin, center - delta)
   const high = Math.min(RULES.floor - margin, center + delta)
   return {
-    x: previous ? previous.x + mix(RULES.spacing, RULES.minSpacing, t) : RULES.firstGate,
+    x: previous ? previous.x + gateSpacing(index) : RULES.firstGate,
     center: mix(low, high, game.random()),
     gap,
     rival: nextRival(game, previous?.rival),

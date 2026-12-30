@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { RULES, RIVALS, advance, fillTrack, flap, gapForLevel, levelForScore, startGame, tilt, touchesTower } from '../public/js/game.js'
-import { SCENES, panoramaFrame, sceneForLevel } from '../public/js/scenes.js'
+import { BODY, INSET, LAYERS, SCENES, layerFrame, sceneForLevel, sceneFrame } from '../public/js/scenes.js'
 
 function seeded(seed) {
   return () => {
@@ -167,18 +167,117 @@ test('cada quinto par completo troca o cenário e estreita o próximo vão, incl
   assert.equal(sceneForLevel(fresh.level).id, 'rio')
 })
 
-test('os sete panoramas mantêm a proporção e o ponto de interesse ao girar ou repetir a pista', () => {
+test('o recorte mantém os marcos e o primeiro plano anda mais que os demais', () => {
+  // Left and right pixels of the landmarks, measured in the 864 px drawings.
+  const landmarks = [[412, 497], [299, 440], [413, 451], [385, 479], [361, 502], [424, 510], [500, 628]]
   assert.equal(new Set(SCENES.map(scene => scene.id)).size, 7)
   for (const [i, scene] of SCENES.entries()) {
     assert.equal(sceneForLevel(i + 1 + 20 * SCENES.length), scene)
     for (const width of [275, 333, 480, 720, 1280, 1558, 1930, 2900]) {
-      for (const travel of [0, 500, 1400]) {
-        const { x, w, h } = panoramaFrame(scene, width, travel)
-        assert.equal(w / h, 3)
-        assert.ok(h <= RULES.floor)
-        assert.ok(x + w * scene.focus > 0 && x + w * scene.focus < width)
-        if (width <= w) assert.ok(x <= 0 && x + w >= width)
+      let shift = 0
+      for (const layer of LAYERS) {
+        const first = layerFrame(layer, { scene, pan: 0 }, width)
+        const last = layerFrame(layer, { scene, pan: 1 }, width)
+        assert.ok(first.x - last.x > shift)
+        shift = first.x - last.x
+        for (const { x, w, h } of [first, last]) {
+          assert.ok(x <= 0 && x + w >= width)
+          if (layer.key === 'sky') assert.equal(h, RULES.floor)
+          if (layer.key === 'near') assert.ok(h < RULES.floor / 2)
+          if (layer.key === 'landmark') {
+            assert.ok(RULES.floor - h * (1 - 48 / layer.height) >= -1e-6)
+            if (width <= 1558) assert.equal(h, w * layer.height / BODY)
+            for (const pixel of landmarks[i]) {
+              const landmark = x + w * (pixel - INSET) / BODY
+              assert.ok(landmark > 0 && landmark < width, scene.id + ' ' + width)
+            }
+          }
+        }
       }
     }
+  }
+})
+
+test('as sete emendas ligam os enquadramentos sem saltos, inclusive de volta ao Rio', () => {
+  const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-6, x + ' ≠ ' + y)
+  for (const [i, scene] of SCENES.entries()) {
+    const next = SCENES[(i + 1) % SCENES.length]
+    for (const width of [275, 333, 590, 720, 1040, 1558.15, 2900]) {
+      const speed = []
+      for (const layer of LAYERS) {
+        const start = layerFrame(layer, { scene, pan: 1 }, width)
+        const end = layerFrame(layer, { scene: next, pan: 0 }, width)
+        let previous = Infinity
+        for (let t = 0; t <= 100; t++) {
+          const { x, w, join, h } = layerFrame(layer, { scene, next, progress: t / 100 }, width)
+          if (t > 0) {
+            const step = previous - x
+            assert.ok(step > (speed[t] ?? 0), [scene.id, layer.key, width, t].join(' '))
+            speed[t] = step
+          }
+          assert.equal(h, start.h)
+          assert.ok(x <= 0 && x + 2 * w + join >= width)
+          if (t === 0) close(x, start.x)
+          if (t === 50) close(x + w + join / 2, width / 2)
+          if (t === 100) close(x + w + join, end.x)
+          previous = x
+        }
+      }
+    }
+  }
+})
+
+test('a última coluna da emenda encontra a primeira da chegada na mesma posição física ao girar a tela', () => {
+  for (const [pixels, height] of [[780, 1688], [1688, 780], [1366, 768], [915, 412], [2400, 675]]) {
+    const scale = height / RULES.height
+    for (const [i, scene] of SCENES.entries()) {
+      const next = sceneForLevel(i + 2)
+      for (const layer of LAYERS) {
+        const last = layerFrame(layer, { scene, next, progress: 1 }, pixels, scale)
+        const first = layerFrame(layer, { scene: next, pan: 0 }, pixels, scale)
+        assert.equal(last.x + last.w + last.join, first.x)
+      }
+    }
+  }
+})
+
+test('a câmera atravessa cada emenda no quinto ponto, inclusive na velocidade máxima', () => {
+  const game = startGame(seeded(5))
+  const crossings = []
+  let previous = sceneFrame(game)
+  while (game.score < 71 && !game.hit) {
+    const next = game.gates.find(g => !g.passed)
+    if (game.y >= next.center + 25 && game.vy >= 0) flap(game)
+    const level = game.level
+    advance(game, RULES.step, 80, 240)
+    const frame = sceneFrame(game)
+    if (frame.next) {
+      assert.equal(frame.progress >= .5 ? frame.next : frame.scene, sceneForLevel(game.level))
+      const step = frame.progress - (previous.progress ?? 0)
+      assert.ok(step > 0 && step < .005)
+      if (level !== game.level) {
+        assert.equal(frame.progress, .5)
+        crossings.push([frame.scene.id, frame.next.id])
+      }
+    } else if (previous.next) {
+      assert.ok(previous.progress > .995)
+      assert.equal(frame.scene, previous.next)
+      assert.ok(frame.pan < .005)
+    } else {
+      assert.ok(frame.pan > previous.pan && frame.pan - previous.pan < .005)
+    }
+    previous = frame
+  }
+  assert.equal(game.score, 71)
+  const cycle = SCENES.map((scene, i) => [scene.id, SCENES[(i + 1) % 7].id])
+  assert.deepEqual(crossings, [...cycle, ...cycle])
+})
+
+test('o menu e a preferência por movimento reduzido deixam o fundo parado', () => {
+  const menu = SCENES[3]
+  assert.deepEqual(sceneFrame(null, menu), { scene: menu, pan: .5 })
+  for (const distance of [0, 150, 1000]) {
+    const game = { level: 8, levelStart: 0, distance }
+    assert.deepEqual(sceneFrame(game, menu, true), { scene: SCENES[0], pan: .5 })
   }
 })
