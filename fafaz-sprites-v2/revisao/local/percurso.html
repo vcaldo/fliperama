@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191828">
+  <title>Fafaz · Percurso</title>
+  <link rel="stylesheet" href="/fafaz-sprites-v2/preview/identidade.css">
+  <link rel="stylesheet" href="/percurso/percurso.css">
+  <script defer src="/fafaz-sprites-v2/preview/dados.js"></script>
+  <script defer src="/fafaz-sprites-v2/preview/marca.js"></script>
+  <script defer src="/fafaz-sprites-v2/preview/vila.js"></script>
+  <script defer src="/percurso/percurso.js"></script>
+</head>
+<body>
+  <header><div class="largura">
+    <div class="marca"></div><h1>Percurso</h1>
+    <a href="/fafaz-sprites-v2/preview/index.html">Inspecionar sprites ↗</a>
+  </div></header>
+  <main class="largura">
+    <p id="aviso" role="alert" hidden></p>
+    <section aria-label="Fafaz em movimento">
+      <div class="faixa">
+        <div id="modos" role="group" aria-label="Movimento">
+          <button data-valor="sequencia" aria-pressed="true">Sequência</button>
+          <button data-valor="andar">Andar</button>
+          <button data-valor="correr">Correr</button>
+        </div>
+        <div id="zoom" role="group" aria-label="Tamanho">
+          <button data-valor="1" title="Tamanho de jogo">1×</button><button data-valor="2">2×</button>
+          <button data-valor="3">3×</button><button data-valor="4">4×</button>
+        </div>
+        <div class="opcoes">
+          <button id="noite" aria-pressed="false">Noite</button>
+          <label><input id="colisao" type="checkbox"> Colisão <small>40 × 92</small></label>
+        </div>
+      </div>
+      <div id="pista">
+        <canvas id="vila" aria-hidden="true"></canvas>
+        <div id="personagem"><canvas width="64" height="96" id="corpo" role="img" aria-label="Fafaz"></canvas></div>
+        <div class="info"><strong id="roupa"></strong><span id="pose"></span></div>
+      </div>
+      <div class="barra">
+        <button id="play" aria-label="Pausar">II</button>
+        <div id="lados" role="group" aria-label="Sentido">
+          <button aria-label="Esquerda" data-valor="-1">←</button><button aria-label="Direita" data-valor="1">→</button>
+        </div>
+        <input type="range" min="0" max="1000" value="0" id="tempo" aria-label="Posição no percurso">
+        <output id="ritmo"></output>
+      </div>
+      <div id="gestos" role="group" aria-label="Ir para uma ação"></div>
+    </section>
+    <div class="titulo"><h2>Figurino</h2><button id="auto" aria-pressed="true">Trocas automáticas</button></div>
+    <div id="visuais" role="group" aria-label="Fixar figurino"></div>
+    <footer><span id="dica">A sequência percorre os oito estados e inverte o sentido na volta.</span>
+      <span>← → Direção &nbsp; · &nbsp; Espaço Pausa &nbsp; · &nbsp; C Colisão</span></footer>
+  </main>
+</body>
+</html>

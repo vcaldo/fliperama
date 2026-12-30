@@ -1,0 +1,46 @@
+{
+  "estilo": "B · V2 · pixel art nativa 16 × 24",
+  "manifesto": "4a0036ba1c5d88fb677500f0cd147f3bb0d1dea5f845698f87d1f902f4cb8c7c",
+  "prova": "f12c34e55cb2ea00b33eb97ae34b47d743d31009541288f7da934ae853df497f",
+  "referencias": "a5be325a93af4f474132a26cd42ad40e400f946529e21d115d223ae547ff6ff2",
+  "direita": "bea88615b27ad2076d5d06ad59ec4caa2d0a6e1bf5569fe2ad58f52bbbbc0306",
+  "esquerda": "d320a5a400916f0db50050e409f89cc36b072bfd22d01e07dcbfe40546758bc0",
+  "animacao": "05852220ad171db968a04cf923fa8b1e5e66899d4deb39f05c0f6c74f64d0e71",
+  "metodo": "Leitura de cinco poses a 64 × 96 e 128 × 192 com as oito referências. Inspeção dos desenhos ampliados, dos ciclos, dos painéis nos dois sentidos e das trocas do visual 03 ao 06.",
+  "figurinos": {
+    "00": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+    "01": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+    "02": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+    "03": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+    "04": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+    "05": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+    "06": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto."
+  },
+  "poses": {
+    "idle-01": "Pernas separadas, solas no apoio e expressão confiante.",
+    "idle-02": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+    "idle-03": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+    "idle-04": "Retorno exato à primeira posição, sem deslocamento.",
+    "run-01": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+    "run-02": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+    "run-03": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+    "run-04": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+    "run-05": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+    "run-06": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+    "jump": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+    "fall": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+    "hurt": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+    "celebrate-01": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+    "celebrate-02": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+    "skid": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+    "land": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+    "celebrate-03": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+    "celebrate-04": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos."
+  },
+  "ajustes": [
+    "Simplificação da diagonal, das asas do morcego e da gola após a prova na escala de jogo.",
+    "Ocultação de tecido e estampa sob o antebraço que atravessa o peito.",
+    "Contorno do cotovelo e posição do lenço corrigidos no ciclo de comemoração.",
+    "Paleta do Fafaz reservada na codificação do GIF para conservar o azul dos cadarços e a sombra dourada da Bíblia."
+  ]
+}

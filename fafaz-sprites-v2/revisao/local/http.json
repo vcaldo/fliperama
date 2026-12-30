@@ -1,0 +1,151 @@
+{
+  "url": "http://127.0.0.1:4176/fafaz-sprites-v2/preview/index.html",
+  "arquivos": 398,
+  "navegadores": {
+    "Edge": {
+      "versao": "160.0.4443.35",
+      "telas": 532,
+      "escalas": [
+        [
+          64,
+          96
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          288
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "fundos": [
+        "dia",
+        "noite",
+        "claro",
+        "escuro",
+        "grade"
+      ]
+    },
+    "Chrome": {
+      "versao": "159.0.8154.113",
+      "telas": 532,
+      "escalas": [
+        [
+          64,
+          96
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          288
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "fundos": [
+        "dia",
+        "noite",
+        "claro",
+        "escuro",
+        "grade"
+      ]
+    },
+    "Chromium": {
+      "versao": "161.0.8219.4",
+      "telas": 532,
+      "escalas": [
+        [
+          64,
+          96
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          288
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "fundos": [
+        "dia",
+        "noite",
+        "claro",
+        "escuro",
+        "grade"
+      ]
+    },
+    "Firefox": {
+      "versao": "162.0.1",
+      "telas": 532,
+      "escalas": [
+        [
+          64,
+          96
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          288
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "fundos": [
+        "dia",
+        "noite",
+        "claro",
+        "escuro",
+        "grade"
+      ]
+    },
+    "WebKit": {
+      "versao": "27.2",
+      "telas": 532,
+      "escalas": [
+        [
+          64,
+          96
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          192,
+          288
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "fundos": [
+        "dia",
+        "noite",
+        "claro",
+        "escuro",
+        "grade"
+      ]
+    }
+  }
+}

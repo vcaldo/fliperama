@@ -1,0 +1,131 @@
+{
+  "data": "2026-12-30T23:21:37.453Z",
+  "manifesto": "4a0036ba1c5d88fb677500f0cd147f3bb0d1dea5f845698f87d1f902f4cb8c7c",
+  "motores": {
+    "chromium": {
+      "versao": "161.0.8219.4",
+      "afericoes": 532,
+      "trocas": 48,
+      "fundos": 5,
+      "escalas": 4,
+      "telas": 8,
+      "arquivoLocal": true,
+      "downloads": 4
+    },
+    "firefox": {
+      "versao": "162.0.1",
+      "afericoes": 532,
+      "trocas": 48,
+      "fundos": 5,
+      "escalas": 4,
+      "telas": 8,
+      "arquivoLocal": true,
+      "downloads": 4
+    },
+    "webkit": {
+      "versao": "27.2",
+      "afericoes": 532,
+      "trocas": 48,
+      "fundos": 5,
+      "escalas": 4,
+      "telas": 8,
+      "arquivoLocal": true,
+      "downloads": 4
+    }
+  },
+  "ciclos": [
+    {
+      "animacao": "idle",
+      "direcao": "direita",
+      "vistos": [
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "fps": 3.93
+    },
+    {
+      "animacao": "run",
+      "direcao": "direita",
+      "vistos": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5
+      ],
+      "fps": 14.41
+    },
+    {
+      "animacao": "celebrate",
+      "direcao": "direita",
+      "vistos": [
+        14,
+        17,
+        18,
+        13,
+        14
+      ],
+      "fps": 5
+    },
+    {
+      "animacao": "idle",
+      "direcao": "esquerda",
+      "vistos": [
+        1,
+        2,
+        3,
+        0,
+        1
+      ],
+      "fps": 4
+    },
+    {
+      "animacao": "run",
+      "direcao": "esquerda",
+      "vistos": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        4,
+        5
+      ],
+      "fps": 13.83
+    },
+    {
+      "animacao": "celebrate",
+      "direcao": "esquerda",
+      "vistos": [
+        14,
+        17,
+        18,
+        13,
+        14
+      ],
+      "fps": 4.9
+    }
+  ],
+  "previa": {
+    "preview/index.html": "98573c46f479472d955708186582d12c29de311dbde0cdba17281884907ca80c",
+    "preview/estudio.js": "5934469c5660d94925d0a7b469ffa637ea59b85338f8371792e64fe8182ac545",
+    "preview/estudio.css": "327dda761e6c1fb30d75128b7e72bdfc666f99eb66f58095211af7dad7c0878c",
+    "preview/identidade.css": "1e8fee845f5ee5b81bb03287a177983169ee8a262b9ffe38f7d5aa79a623e7b0",
+    "preview/vila.js": "5753cd118698e4022d2b48a04d7f97704c5e94e98f74984091ba8f50de232939",
+    "preview/marca.js": "650022e4cd90612398150444ef0173ee268116b5e5bde3e3ab5d369a539f1d3f",
+    "preview/dados.js": "4f5a6c0fc26cb6c2547e292de9143e10dfcbdaf744826d017ee02445a6a60b7c",
+    "preview/downloads.js": "0ff68d3e3ec44179f4ef78f9c07891d88cf83161b87661874073c088508dc7ff",
+    "preview/prova.html": "b3de9639addf1d6e3949c2a20e3404de37fa5813fa1e4873971d7c437e319496",
+    "preview/prova-inicial.png": "f12c34e55cb2ea00b33eb97ae34b47d743d31009541288f7da934ae853df497f",
+    "preview/referencias.html": "41aa0c98950b982b2019568ecc6df09c297200b25011c833b5702ec9b148b7c3",
+    "preview/referencias.png": "a5be325a93af4f474132a26cd42ad40e400f946529e21d115d223ae547ff6ff2",
+    "preview/direita.png": "bea88615b27ad2076d5d06ad59ec4caa2d0a6e1bf5569fe2ad58f52bbbbc0306",
+    "preview/esquerda.png": "d320a5a400916f0db50050e409f89cc36b072bfd22d01e07dcbfe40546758bc0",
+    "preview/animacoes.gif": "05852220ad171db968a04cf923fa8b1e5e66899d4deb39f05c0f6c74f64d0e71"
+  }
+}

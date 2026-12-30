@@ -1,0 +1,837 @@
+{
+  "commit": "ba20bc410b446c970df3c8fc10ad9fc31a425e28",
+  "manifesto": "4a0036ba1c5d88fb677500f0cd147f3bb0d1dea5f845698f87d1f902f4cb8c7c",
+  "navegador": "161.0.8219.4",
+  "comparacoesRGBA": 532,
+  "captura": "39555824b96cbc0f7a97e1ab4a9e585551ba05837c6b9c1351b09097294cb5a0",
+  "data": "2026-12-30T23:10:19.271Z",
+  "escopo": "Cena virtual isolada. Jogador, controles, física, animações e carregador originais. Catálogo em memória somente com Fafaz. Sem som, fases ou progressão.",
+  "porVisual": {
+    "00": {
+      "chaves": [],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "01": {
+      "chaves": [
+        "skirt"
+      ],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "02": {
+      "chaves": [
+        "skirt",
+        "bodice"
+      ],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "03": {
+      "chaves": [
+        "skirt",
+        "bodice",
+        "necklace"
+      ],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "04": {
+      "chaves": [
+        "skirt",
+        "bodice",
+        "necklace",
+        "crown"
+      ],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "05": {
+      "chaves": [
+        "skirt",
+        "bodice",
+        "necklace",
+        "crown",
+        "cape"
+      ],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    },
+    "06": {
+      "chaves": [],
+      "trajetos": {
+        "E": {
+          "vistos": {
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "idle-D": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-E": [
+              15
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-E": [
+              10
+            ],
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "hurt-E": [
+              12
+            ],
+            "celebrate-E": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        },
+        "D": {
+          "vistos": {
+            "fall-E": [
+              11
+            ],
+            "land-E": [
+              16
+            ],
+            "idle-E": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "run-E": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "skid-D": [
+              15
+            ],
+            "run-D": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "jump-D": [
+              10
+            ],
+            "fall-D": [
+              11
+            ],
+            "land-D": [
+              16
+            ],
+            "hurt-D": [
+              12
+            ],
+            "celebrate-D": [
+              13,
+              14,
+              17,
+              18
+            ]
+          },
+          "salto": true,
+          "pouso": true
+        }
+      }
+    }
+  },
+  "verificacoes": 2482
+}

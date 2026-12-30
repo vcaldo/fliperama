@@ -1,0 +1,7 @@
+# Estudo do livro e da gravata
+
+Ferramenta integrada `imagegen`, um estudo de pose com `fafaz-assets/06-idle-01.png`. O que aproveitamos foi a posição relativa da mão, da capa, do corte dourado e da gravata. A imagem de estudo não entra no gerador, nas folhas ou na prévia. Desenhamos o livro diretamente na grade, com a mão próxima por cima do canto e o marcador por baixo.
+
+## Prompt
+
+Use case: stylized-concept. A single exploratory pixel-art design study for the user's own adult character Irmão Fafaz from the supplied image. Reference image is for identity and costume only. Solve one legibility question: how to hold his tiny black Bible tight to the chest, with gold page edge, a small cross and a red ribbon, while the cyan tie and both eyes still read. He is running right, free arm forward. Expressive oversized head tilted slightly right, compact original retro platform hero silhouette. Extremely coarse, economical, orthogonal colored square clusters as if designed within just 16 pixels wide by 24 pixels tall, shown hugely enlarged with nearest-neighbor; about 10 pixels across his face. Clean one-square nearly black outline. Short side-parted dark hair, warm peach skin, confident half smile, unshaded big dark eyes, no glasses, white shirt, baggy navy suit, black shoes. Pure flat color, very few shades. Only one tiny full-length figure standing out against solid light blue background. No text, no sheet, no grid, no shadow, no embellishments, no illustration in high detail.
