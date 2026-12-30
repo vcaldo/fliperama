@@ -164,7 +164,8 @@ test('a conexão cai no meio da partida e volta sozinha', async ({ club }) => {
   await expect.poll(() => clock(ana), { timeout: 15000 }).toBeLessThan(59)
   await beto.context().setOffline(true)
   club.cut()
-  await expect(beto.locator('#net-note')).toContainText('Sem conexão')
+  // Without a WebSocket close event, the client checks for 6s of silence once per second.
+  await expect(beto.locator('#net-note')).toContainText('Sem conexão', { timeout: 10000 })
   await beto.context().setOffline(false)
   await expect(ana.locator('#net-note')).toBeHidden({ timeout: 15000 })
   await expect(beto.locator('#net-note')).toBeHidden({ timeout: 15000 })
