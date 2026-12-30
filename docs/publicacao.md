@@ -2,7 +2,7 @@
 
 O servidor `172.233.108.136` executa o projeto `fliperama` com [Compose](../compose.yaml), [produção](../compose.prod.yaml) e [Caddy](../Caddyfile.fliperama) da revisão da release. Só o Caddy publica TCP 80 e 443. Os serviços de aplicação rodam como `node`, com raiz somente leitura, `/data` gravável e `GET /healthz` na rede interna, porta 8080. O proxy usa HTTP/1.1 e HTTP/2. Os volumes `fliperama_caddy_data` e `fliperama_caddy_config` persistem certificados e configuração.
 
-**Produção, DNS, Caddy ativo, webhook e BotFather exigem autorização explícita.** Para transferir os dados entre servidores, siga o [roteiro de corte e retorno](corte.md). Preserve o bot e o [webhook compartilhado](telegram.md). A URL registrada permanece `https://hugatto.dibre.fun/api/telegram/webhook`.
+**Produção, DNS, Caddy ativo, webhook e BotFather exigem autorização explícita.** Para transferir os dados entre servidores, siga o [roteiro de corte e retorno](corte.md). O bot usa `https://bot.fliperama.fun/api/telegram/webhook`. A primeira passagem da `v1.1.1` para a `v1.2.0` exige a [troca da URL no Telegram](telegram.md#trocar-a-url-registrada) após o apply. Para [reverter a troca](telegram.md#reverter-a-troca), restaure também o cadastro compatível. Atualizações normais preservam esse registro.
 
 ## Releases e deploy manual
 

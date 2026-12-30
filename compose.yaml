@@ -25,7 +25,7 @@ x-telegram: &telegram
   TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
   TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-fliperamagamesbot}
   TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
-  TELEGRAM_ORIGIN: ${TELEGRAM_ORIGIN:-https://hugatto.dibre.fun}
+  TELEGRAM_ORIGIN: ${TELEGRAM_ORIGIN:-https://bot.fliperama.fun}
 
 x-piruckle: &piruckle
   PIRUCKLE_ORIGIN: ${PIRUCKLE_ORIGIN:-https://piruckle.fliperama.fun}

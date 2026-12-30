@@ -157,24 +157,28 @@ function fixture(tag = version) {
     model.volumes[name] = { external: true, name: 'test_' + name }
     manifest.images[name] = prefix + '/' + name + '@' + digest
   }
-  const bot = { TELEGRAM_ORIGIN: 'https://hugatto.dibre.fun', TELEGRAM_BOT_USERNAME: 'fliperamagamesbot',
+  const historical = ['v1.1.0', 'v1.1.1'].includes(tag)
+  const bot = { TELEGRAM_ORIGIN: historical ? 'https://hugatto.dibre.fun' : 'https://bot.fliperama.fun',
+    TELEGRAM_BOT_USERNAME: 'fliperamagamesbot',
     TELEGRAM_REMOTE_GAMES: '', TELEGRAM_BOT_TOKEN: 'never-forward-this' }
   service('bot', bot)
+  const proxy = (match, upstream) => ({ match: [match], handle: [{
+    handler: 'reverse_proxy', upstreams: [{ dial: upstream + ':8080' }],
+  }] })
   function add(name) {
     const host = name + '.fliperama.fun'
     const old = name === 'hugatto'
     service(name, { [name.toUpperCase() + '_ORIGIN']: 'https://' + host })
     bot.TELEGRAM_REMOTE_GAMES += ',' + name + '=http://' + name + ':8080'
     request.games[name] = { name, service: name, path: '/games/' + name + '/telegram' }
-    const proxy = (match, upstream) => ({ match: [match], handle: [{
-      handler: 'reverse_proxy', upstreams: [{ dial: upstream + ':8080' }],
-    }] })
     const handlers = [proxy({ path: ['/games/' + name + '/*', '/healthz'] }, name)]
-    if (old) handlers.push(proxy({ host: ['hugatto.dibre.fun'], path: ['/api/telegram/webhook'] }, 'bot'))
+    if (old && historical) handlers.push(proxy({ host: ['hugatto.dibre.fun'], path: ['/api/telegram/webhook'] }, 'bot'))
     routes.push(site([host, ...(old ? ['hugatto.dibre.fun'] : [])], handlers))
   }
   add('hugatto')
-  routes.push(site(['bot.fliperama.fun'], []))
+  if (tag !== 'v1.1.0') routes.push(site(['bot.fliperama.fun'], historical ? [] : [
+    proxy({ path: ['/api/telegram/webhook'], method: ['POST'] }, 'bot'),
+  ]))
   const read = (commit, path) => {
     assert.equal(commit, sha)
     return 'pinned ' + path
@@ -223,15 +227,18 @@ test('recusa release, tag ou manifesto incompatível antes de entregar qualquer 
   }
 })
 
-test('a v1.1.0 sem host do bot continua disponível para reversão explícita', async () => {
-  const f = fixture('v1.1.0')
-  f.routes.pop()
-  await assert.rejects(planRelease(f.request, f))
-  const pin = await planRelease({ ...f.request, version: 'v1.1.0' }, f)
-  assert.equal(pin.version, 'v1.1.0')
+test('só a reversão explícita aceita o receptor histórico com ou sem o host preparado', async () => {
+  for (const tag of ['v1.1.0', 'v1.1.1']) {
+    const f = fixture(tag)
+    await assert.rejects(planRelease(f.request, f))
+    const pin = await planRelease({ ...f.request, version: tag }, f)
+    assert.equal(pin.version, tag)
+    f.model.services.bot.environment.TELEGRAM_ORIGIN = 'https://bot.fliperama.fun'
+    await assert.rejects(planRelease({ ...f.request, version: tag }, f), /Webhook/)
+  }
 })
 
-test('o host do bot requer HTTPS sem expor outro webhook, jogos ou APIs', async () => {
+test('só o POST exato no host dedicado pode chegar ao bot', async () => {
   for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session', '/api/telegram/webhook',
     '/internal/launch', '/internal/stats', '/internal/messages']) {
     const f = fixture()
@@ -244,6 +251,17 @@ test('o host do bot requer HTTPS sem expor outro webhook, jogos ou APIs', async 
   const missing = fixture()
   missing.routes.pop()
   await assert.rejects(planRelease(missing.request, missing), /host do bot/)
+  for (const change of [
+    f => { f.routes[2].handle[0].routes[0].match[0].method = ['GET'] },
+    f => { delete f.routes[2].handle[0].routes[0].match[0].method },
+    f => { f.routes[2].handle[0].routes[0].match[0].path = ['/api/telegram/*'] },
+    f => { f.routes[1].handle[0].routes.unshift(f.routes[2].handle[0].routes[0]) },
+    f => { f.model.services.bot.environment.TELEGRAM_ORIGIN = 'https://hugatto.dibre.fun' },
+  ]) {
+    const f = fixture()
+    change(f)
+    await assert.rejects(planRelease(f.request, f))
+  }
   const reserved = fixture()
   reserved.add('bot')
   await assert.rejects(planRelease(reserved.request, reserved))
@@ -267,7 +285,7 @@ test('um novo jogo exige entrada, volume exclusivo, build, imagem, origem e rota
     f => { f.model.services.caddy.image = 'caddy:2' },
     f => { f.routes.at(-1).handle[0].routes[0].handle[0].upstreams[0].dial = 'hugatto:8080' },
     f => { f.routes.at(-1).handle[0].routes[0].match[0].path.push('/internal/*') },
-    f => { delete f.routes[1].handle[0].routes[1].match[0].host },
+    f => { f.routes[2].handle[0].routes[0].handle[0].upstreams[0].dial = 'hugatto:8080' },
     f => { delete f.model.services.novo.build },
     f => { delete f.manifest.images.novo },
   ]) {

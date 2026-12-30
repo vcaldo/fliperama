@@ -29,7 +29,8 @@ async function fixture(t, environment = {}) {
     await stop()
     server = createFliperamaServer({
       TELEGRAM_BOT_TOKEN: '98765:fake', TELEGRAM_BOT_USERNAME: 'fliperamagamesbot',
-      TELEGRAM_WEBHOOK_SECRET: secret, TELEGRAM_ORIGIN: 'https://hugatto.dibre.fun',
+      TELEGRAM_WEBHOOK_SECRET: secret, TELEGRAM_ORIGIN: 'https://bot.fliperama.fun',
+      HUGATTO_ORIGIN: 'https://hugatto.fliperama.fun',
       FLIPERAMA_DATA_DIR: dir,
       ...environment,
     }, {
@@ -66,7 +67,7 @@ async function fixture(t, environment = {}) {
     })
   }
   const update = data => request(webhook, { update_id: ++counter, ...data },
-    { Host: 'hugatto.dibre.fun', 'X-Telegram-Bot-Api-Secret-Token': secret })
+    { Host: 'bot.fliperama.fun', 'X-Telegram-Bot-Api-Secret-Token': secret })
   async function launch(from = user) {
     await update({ callback_query: { id: 'query', game_short_name: 'tabelinha', from } })
     const answer = calls.at(-1)
@@ -156,6 +157,8 @@ test('somente a sessão isolada e válida pode pontuar e o código vale uma vez'
   const code = await launch()
   assert.equal((await request(session, { code }, { Origin: 'https://example.org' })).status, 403)
   const hugatto = { Host: 'hugatto.dibre.fun', Origin: 'https://hugatto.dibre.fun' }
+  const bot = { Host: 'bot.fliperama.fun', Origin: 'https://bot.fliperama.fun' }
+  assert.equal((await request('/games/hugatto' + session, { code }, bot)).status, 403)
   assert.equal((await request('/games/hugatto' + session, { code }, hugatto)).status, 401)
   assert.equal((await request(session, { code })).status, 200)
   assert.equal((await request(session, { code })).status, 401)

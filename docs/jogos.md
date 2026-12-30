@@ -6,7 +6,7 @@ Para descrever uma partida e pedir a implementação completa, use o [prompt de 
 
 Todo jogo novo deve rodar em seu próprio container no projeto Compose `fliperama`, integrado ao bot e ao webhook compartilhados. Adicione obrigatoriamente o nome de domínio do jogo ao mapa de DNS do stack Terraform e inclua o bloco correspondente na configuração versionada do Caddy. Confira que o domínio, a rota e o nome do serviço no Compose correspondem.
 
-O serviço [bot](../server/server.js) recebe o webhook e [encaminha](../server/telegram.js) pelo comando ou nome curto.
+O serviço [bot](../server/server.js) recebe `POST https://bot.fliperama.fun/api/telegram/webhook` e [encaminha](../server/telegram.js) pelo comando ou nome curto. Reserve `bot` para esse serviço e `apex` para a raiz no mapa DNS. Os hosts dos jogos devem devolver 404 nessa rota, inclusive para pedidos com o segredo correto. Mantenha o cadastro do webhook ao integrar jogos.
 
 | Exemplo | Quando seguir | Onde conferir |
 | --- | --- | --- |

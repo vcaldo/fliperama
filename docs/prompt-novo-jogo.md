@@ -27,7 +27,7 @@ Leia `AGENTS.md`, `README.md`, [docs/jogos.md](jogos.md), [docs/telegram.md](tel
 
 ## 3. Conecte ao bot existente
 
-Use [@fliperamagamesbot](https://t.me/fliperamagamesbot) e o webhook único em `POST https://hugatto.dibre.fun/api/telegram/webhook`. Preserve `TELEGRAM_ORIGIN`, os comandos e os nomes curtos existentes. Configure `<SERVIÇO>_ORIGIN` com a origem HTTPS do novo jogo. O servidor deve iniciar mesmo sem o bot configurado. Nunca peça o token no chat nem o envie ao navegador. Mantenha segredos, dados privados e URLs de sessão fora do Git, dos planos, do estado, dos logs e das capturas.
+Use [@fliperamagamesbot](https://t.me/fliperamagamesbot) e o webhook único em `POST https://bot.fliperama.fun/api/telegram/webhook`. Preserve `TELEGRAM_ORIGIN`, os comandos e os nomes curtos existentes. Configure `<SERVIÇO>_ORIGIN` com a origem HTTPS do novo jogo. O servidor deve iniciar mesmo sem o bot configurado. Nunca peça o token no chat nem o envie ao navegador. Mantenha segredos, dados privados e URLs de sessão fora do Git, dos planos, do estado, dos logs e das capturas.
 
 - **[Telegram Games](https://core.telegram.org/bots/games)** é o caminho habitual. Reutilize `server/telegram.js` para enviar o cartão com `sendGame`, reconhecer `game_short_name` e responder via `answerCallbackQuery` com a URL HTTPS. Use `callback_query.from` para identificar quem tocou em **Jogar**, mesmo que outra pessoa tenha enviado o comando.
 - **[Mini App](https://core.telegram.org/bots/webapps)** usa o botão **Abrir** e o link direto cadastrado. Se usar identidade, [valide a assinatura e a idade de initData no servidor](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app). Descarte dados inválidos.

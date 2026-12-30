@@ -38,7 +38,7 @@ Use o [`.env.example`](../../.env.example) e mantenha os valores reais no `.env`
 | `PIRUCKLE_PORT` | Porta local do Compose, `127.0.0.1:8182` por padrão |
 | `PIRUCKLE_SERVICE_URL` | Para rodar o bot fora do Compose, use `http://127.0.0.1:8182`. Dentro da rede ele acessa `http://piruckle:8080` |
 
-O único webhook continua em `https://hugatto.dibre.fun/api/telegram/webhook`. As rotas `/internal/launch`, `/internal/messages` e `/internal/stats` exigem o segredo entre serviços. O [Caddy](../../Caddyfile.fliperama) publica apenas o caminho do jogo e `/healthz` no domínio do Piruckle.
+O único webhook continua em `https://bot.fliperama.fun/api/telegram/webhook`. As rotas `/internal/launch`, `/internal/messages` e `/internal/stats` exigem o segredo entre serviços. O [Caddy](../../Caddyfile.fliperama) publica apenas o caminho do jogo e `/healthz` no domínio do Piruckle.
 
 ## Dados e privacidade
 
@@ -84,7 +84,7 @@ O validador abre o banco para leitura. O diretório `/data` precisa aceitar o ar
 
 ## Ativação em produção
 
-1. Com autorização para publicar, confira `piruckle.fliperama.fun` e o alias `piruckle.dibre.fun` no [Terraform](../../infra/terraform/dns/README.md) e no Caddy do projeto. Preserve o único webhook no host antigo do Hugatto.
+1. Com autorização para publicar, confira `piruckle.fliperama.fun` e o alias `piruckle.dibre.fun` no [Terraform](../../infra/terraform/dns/README.md) e no Caddy do projeto. Preserve o único webhook em `bot.fliperama.fun`.
 2. Siga o [guia de publicação](../../docs/publicacao.md), configure os IDs e o segredo e preserve o volume externo. O `terraform apply` manual instala o Piruckle por digest antes de atualizar o bot. Use uma única instância por volume.
 3. No servidor, confira as permissões e os totais abaixo. O primeiro comando consulta `getMe`, `getChatMember` e `getWebhookInfo`. O bot [recebe mensagens comuns](https://core.telegram.org/bots/faq#what-messages-will-my-bot-get) se for administrador ou estiver no grupo com a privacidade desativada. Se necessário, use `/setprivacy` → **Disable** no BotFather e remova e adicione o bot de novo ao grupo. Não é preciso registrar outro webhook. Peça confirmação antes de qualquer alteração no webhook.
 

@@ -7,7 +7,7 @@ import { buildNames } from '../../../tools/images.mjs'
 const caddyImage = /^caddy:\d+\.\d+\.\d+-alpine@sha256:[a-f0-9]{64}$/
 const label = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const webhook = '/api/telegram/webhook'
-const receiver = 'hugatto.dibre.fun'
+const botHost = 'bot.fliperama.fun'
 
 // Never read a developer's .env or interpolate real service credentials into a plan.
 export function inspectFiles(files) {
@@ -37,11 +37,12 @@ export function inspectFiles(files) {
 
 // Follow nested Caddy "handle" blocks in their adapted order. Reject new matcher
 // types until they are explicitly supported here and exercised by the probe.
-function destination(routes, host, path) {
+function destination(routes, host, path, method = 'GET') {
   for (const route of routes) {
     if (route.match && !route.match.some(match => {
-      if (Object.keys(match).some(key => !['host', 'path'].includes(key))) throw Error('Matcher não validado')
-      return (!match.host || match.host.includes(host)) &&
+      if (Object.keys(match).some(key => !['host', 'path', 'method'].includes(key)) ||
+          (match.method && match.method.join() !== 'POST')) throw Error('Matcher não validado')
+      return (!match.method || match.method.includes(method)) && (!match.host || match.host.includes(host)) &&
         (!match.path || match.path.some(p => p === path || (p.endsWith('/*') && path.startsWith(p.slice(0, -1)))))
     })) continue
     for (const action of route.handle) {
@@ -52,14 +53,14 @@ function destination(routes, host, path) {
       }
       if (action.handler === 'static_response') return action.status_code
       if (action.handler === 'subroute') {
-        const result = destination(action.routes, host, path)
+        const result = destination(action.routes, host, path, method)
         if (result !== undefined) return result
       }
     }
   }
 }
 
-export function validateTopology(games, legacy, { model, caddy }, version) {
+export function validateTopology(games, legacy, { model, caddy }, requested) {
   const { services, volumes } = model
   const names = buildNames(services)
   const expected = ['bot', ...Object.values(games).map(game => game.service)].sort()
@@ -85,11 +86,14 @@ export function validateTopology(games, legacy, { model, caddy }, version) {
   if (servers.length !== 1 || servers[0].listen.join() !== ':443') throw Error('Listener inesperado no Caddy')
   const { routes } = servers[0]
   const hosts = new Set(['fliperama.fun'])
-  // An explicit rollback retains the protected A record even on v1.1.0.
-  if (version !== 'v1.1.0') {
-    hosts.add('bot.fliperama.fun')
-    for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session']) {
-      if (destination(routes, 'bot.fliperama.fun', path) !== 404) throw Error('Rota indevida no host do bot')
+  // Only an explicit rollback may re-enable the historical receiver.
+  const receiver = ['v1.1.0', 'v1.1.1'].includes(requested) ? 'hugatto.dibre.fun' : botHost
+  if (requested !== 'v1.1.0') {
+    hosts.add(botHost)
+    for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session', webhook + '/']) {
+      if (['GET', 'POST'].some(method => destination(routes, botHost, path, method) !== 404)) {
+        throw Error('Rota indevida no host do bot')
+      }
     }
   }
   const bot = services.bot.environment
@@ -121,8 +125,10 @@ export function validateTopology(games, legacy, { model, caddy }, version) {
     throw Error('Hosts do Caddy divergentes do DNS')
   }
   for (const host of hosts) {
-    if (destination(routes, host, webhook) !== (host === receiver ? 'bot:8080' : 404) ||
-        ['/internal/launch', '/internal/stats', '/internal/messages'].some(p => destination(routes, host, p) !== 404)) {
+    if (destination(routes, host, webhook, 'POST') !== (host === receiver ? 'bot:8080' : 404) ||
+        (receiver === botHost && destination(routes, host, webhook) !== 404) ||
+        ['/internal/launch', '/internal/stats', '/internal/messages'].some(p =>
+          ['GET', 'POST'].some(method => destination(routes, host, p, method) !== 404))) {
       throw Error('Webhook ou API interna exposta em ' + host)
     }
   }

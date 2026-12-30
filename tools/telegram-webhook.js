@@ -15,7 +15,7 @@ if (!['set', 'info', 'piruckle'].includes(command)) {
     if (bot.username.toLowerCase() !== username) throw new Error()
     if (command === 'set') {
       await botRequest(token, 'setWebhook', {
-        url, secret_token: secret, allowed_updates: updates,
+        url, secret_token: secret, allowed_updates: updates, drop_pending_updates: false,
       })
     }
     if (command === 'piruckle') {
@@ -32,10 +32,10 @@ if (!['set', 'info', 'piruckle'].includes(command)) {
     console.log(JSON.stringify({
       bot: '@' + bot.username,
       url: info.url === url ? url : info.url ? 'Outra URL' : '',
+      ip_address: info.ip_address,
       allowed_updates: activeUpdates,
       pending_update_count: info.pending_update_count,
       last_error_date: info.last_error_date,
-      last_error_message: info.last_error_message,
     }, null, 2))
     if (info.url !== url || activeUpdates.length !== updates.length ||
         !updates.every(type => activeUpdates.includes(type))) process.exitCode = 1

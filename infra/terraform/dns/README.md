@@ -17,6 +17,8 @@ O [mapa](main.tf) preserva `linode_domain_record.game["<id>"]` com `prevent_dest
 
 Em 30/12/2026 os cinco servidores autoritativos respondiam NXDOMAIN para `bot.fliperama.fun`. A API da Linode confirmou a ausência de A, AAAA ou CNAME para `bot` ou curinga. A partir da `v1.1.1`, `linode_domain_record.public["bot"]` acrescenta um único A com TTL 300 para `172.233.108.136`. A raiz e o bot são reservados fora de `local.games`. A [preparação do HTTPS](../../../docs/telegram.md#preparar-o-domínio-do-bot) preserva o cadastro no Telegram e os outros nove registros.
 
+Desde a `v1.2.0`, o Caddy aceita o webhook apenas em `POST https://bot.fliperama.fun/api/telegram/webhook`. A troca do cadastro é uma [operação separada](../../../docs/telegram.md#trocar-a-url-registrada). Somente planos explícitos de `v1.1.1` ou `v1.1.0` aceitam o receptor no Hugatto antigo. As duas opções mantêm os dez A no estado, inclusive o do bot.
+
 O estado único fica em `~/.fliperama/dns/terraform.tfstate`. Restrinja o acesso às cópias e aos planos. Não inicialize outro estado para publicar. O backend local só coordena operações que usam o mesmo arquivo. Para trocar de máquina, interrompa as operações e transfira o estado pelo canal privado.
 
 ## Inicializar no computador do operador

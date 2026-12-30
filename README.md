@@ -11,7 +11,7 @@ O [@fliperamagamesbot](https://t.me/fliperamagamesbot) reúne jogos e Mini Apps 
 
 Em grupos, envie o comando com o nome do bot, como `/piruckle@fliperamagamesbot`, e toque em **Jogar**. O Hugatto compartilha o placar entre web e Telegram. O Piruckle tem um desafio e um ranking por dia.
 
-[fliperama.fun](https://fliperama.fun/) leva ao bot. Os cartões abrem os jogos em `hugatto.fliperama.fun`, `tabelinha.fliperama.fun`, `piruckle.fliperama.fun` e `vestiario.fliperama.fun`. Os quatro endereços em `dibre.fun` continuam atendendo links e sessões antigos. No domínio novo, toque de novo em **Jogar** para obter o cookie desse host.
+[fliperama.fun](https://fliperama.fun/) leva ao bot. O Telegram envia os comandos e os toques em **Jogar** ao [webhook único](docs/telegram.md) em `bot.fliperama.fun`. Os cartões abrem os jogos em `hugatto.fliperama.fun`, `tabelinha.fliperama.fun`, `piruckle.fliperama.fun` e `vestiario.fliperama.fun`. Os quatro endereços em `dibre.fun` continuam atendendo links e sessões antigos. No domínio novo, toque de novo em **Jogar** para obter o cookie desse host.
 
 ## Criar um jogo
 

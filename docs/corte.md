@@ -1,5 +1,7 @@
 # Corte entre servidores
 
+Este roteiro descreve a transferência da `v1.1.0`. Na operação atual, o [webhook dedicado](telegram.md#trocar-a-url-registrada) fica em `bot.fliperama.fun`. Para voltar a uma instalação que só aceita o webhook antigo, [reverta primeiro o cadastro e a versão](telegram.md#reverter-a-troca) com um único receptor ativo. A retirada da ponte tem uma [verificação própria](#retirar-a-ponte).
+
 Use este roteiro uma vez, com autorização explícita. A origem é `admin@172.233.123.150`, com o proxy `beammp-caddy` ainda atendendo outros sites. O destino é `admin@172.233.108.136`. Nunca inicie o receptor novo com o antigo ativo. Mantenha `@fliperamagamesbot`, os quatro nomes curtos e a URL registrada `https://hugatto.dibre.fun/api/telegram/webhook`.
 
 ## Preparação sem interromper os jogos
@@ -96,7 +98,15 @@ done
 
 Depois da propagação rode `npm run verify:hugatto` e `npm run verify:vestiario` da raiz. Confira [containers e digests](publicacao.md#atualizar-e-verificar), o plano completo sem mudanças e [Telegram real](telegram.md#corte-e-testes-reais) separadamente do ensaio. Se um cliente continuar no IP anterior, teste também pela ponte. O cookie é exclusivo do host. Reabra pelo cartão ao trocar de domínio.
 
+## Retirar a ponte
+
+1. Obtenha autorização para retirar só as rotas do Fliperama. Aguarde o TTL antigo a partir da confirmação nos cinco servidores autoritativos. Na migração de 29/12/2026, a janela de 86.400 s termina em 30/12 às 23h09 UTC. Se houver clientes ainda no IP antigo, preserve a ponte. Confirme DNS nos cinco NS, resolvedores públicos e clientes locais. Confira `getWebhookInfo`, fila e cartões reais com o IP `172.233.108.136`. Teste HTTPS e os links dos quatro aliases no destino.
+2. Na origem compare o Caddyfile ativo com a cópia completa de referência. Se houver mudanças de terceiros, parta do arquivo atual e revise o novo diff. Salve uma cópia privada. Remova de uma **cópia** apenas o trecho exato de [Caddyfile.bridge](../infra/terraform/dns/Caddyfile.bridge), que precisa ocorrer uma só vez. Valide o resultado pelo stdin antes de usar `apply_proxy_file`. Preserve o inode do bind, o Caddy de `beammp-manager`, os demais sites e seus certificados.
+3. Confira a configuração carregada e a saúde dos outros sites. Verifique que o IP antigo não encaminha mais os quatro hosts e que os links antigos ainda funcionam pelo DNS no destino. Não apague A, volumes, imagens ou revisões. Se houver impacto, restaure a cópia privada pelo mesmo procedimento e teste a ponte novamente.
+
 ## Reversão entre servidores
+
+Se a ponte já foi retirada, prepare a manutenção e as rotas de retorno sobre o Caddyfile **atual** da origem. Confira que os outros sites serão preservados antes de qualquer recarga.
 
 1. Se ainda não houve gravações no destino, é possível usar os volumes preservados. Havendo qualquer dúvida, trate o destino como fonte de verdade. Mantenha a versão anterior, seu ambiente e as imagens guardadas. Não restaure o snapshot inicial sobre partidas recentes.
 2. Volte os dois proxies a manutenção com 503, sem romper o TLS. Aguarde a drenagem, pare o bot novo e depois os jogos novos. Confirme os cinco volumes sem escritores. Repita auditoria e backup cifrado **do destino**, transfira para a origem e restaure com `volumes.py restore --prefix retorno_` em cinco volumes vazios. Audite com `volumes.py audit --prefix retorno_`. Verifique a compatibilidade dos esquemas antes de reativar qualquer versão. Se necessário, migre uma cópia offline e reconcilie placares, partidas, desafios, tentativas, sessões e recibos. Nunca reúna tickets antigos já trocados.

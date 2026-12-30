@@ -109,7 +109,7 @@ class Rollout:
         services = model["services"]
         require(set(services) == set(self.images) | {"caddy"}, "Serviços divergentes")
         bot = services["bot"]["environment"]
-        require(bot["TELEGRAM_ORIGIN"] == "https://hugatto.dibre.fun" and
+        require(bot["TELEGRAM_ORIGIN"] == "https://bot.fliperama.fun" and
                 bot["TELEGRAM_BOT_USERNAME"].lstrip("@").lower() == "fliperamagamesbot" and
                 bot["HUGATTO_TELEGRAM_GAME_SHORT_NAME"] == "hugatto" and
                 bot["PIRUCKLE_TELEGRAM_GAME_SHORT_NAME"] == "piruckle" and
@@ -217,11 +217,13 @@ class Rollout:
             elif host == "bot.fliperama.fun":
                 wait_until(lambda: request("/")[0] == 404, 300 if port == 443 else 20,
                            "Falha na preparação do HTTPS do bot")
-                for path in ("/healthz", "/games/hugatto/", "/api/telegram/session"):
-                    require(request(path)[0] == 404, "Rota indevida no host do bot")
+                for path in ("/healthz", "/games/hugatto/", "/api/telegram/session", "/api/telegram/webhook/"):
+                    for post in (False, True):
+                        require(request(path, post)[0] == 404, "Rota indevida no host do bot")
             else:
                 wait_until(lambda: request("/")[0] == 302, 300 if port == 443 else 20, "Falha na raiz")
-            expected = 403 if host == "hugatto.dibre.fun" else 404
+            expected = 403 if host == "bot.fliperama.fun" else 404
+            require(request("/api/telegram/webhook")[0] == 404, "GET do webhook em " + host)
             require(request("/api/telegram/webhook", True)[0] == expected, "Webhook incorreto em " + host)
             for path in ("/internal/stats", "/internal/messages", "/internal/launch"):
                 require(request(path, path != "/internal/stats")[0] == 404, "API interna em " + host)

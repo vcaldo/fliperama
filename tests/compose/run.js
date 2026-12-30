@@ -125,8 +125,8 @@ function http(game, path, body, headers = {}, target = proxy) {
   })
 }
 const webhook = '/api/telegram/webhook'
-const auth = { Host: 'hugatto.dibre.fun', 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
-const update = async data => assert.equal((await http('hugatto', webhook, data, auth)).status, 200)
+const auth = { 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
+const update = async data => assert.equal((await http('bot', webhook, data, auth)).status, 200)
 const cookies = {}
 let id = 0
 const commands = {}
@@ -139,20 +139,30 @@ async function verifyRouting() {
   const home = await http('', '/', undefined, { Host: 'fliperama.fun' })
   assert.equal(home.status, 302)
   assert.equal(home.headers.location, 'https://t.me/fliperamagamesbot')
+  assert.equal((await http('', webhook, {}, { ...auth, Host: 'fliperama.fun' })).status, 404)
   for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session',
-    '/internal/launch', '/internal/stats', '/internal/messages', webhook]) {
+    '/internal/launch', '/internal/stats', '/internal/messages', webhook + '/']) {
     assert.equal((await http('bot', path)).status, 404)
-    assert.equal((await http('bot', path, {}, { ...auth, Host: 'bot.fliperama.fun' })).status, 404)
+    assert.equal((await http('bot', path, {}, auth)).status, 404)
   }
-  assert.equal((await http('bot', webhook, {}, {}, port('bot'))).status, 404)
-  assert.equal((await http('hugatto', webhook, {}, {}, port('bot'))).status, 404)
+  assert.equal((await http('bot', webhook)).status, 404)
+  assert.equal((await http('bot', webhook, {})).status, 403)
+  const directBot = port('bot')
+  assert.equal((await http('bot', webhook, {}, {}, directBot)).status, 403)
+  const registration = JSON.parse(local('exec', '-T', 'bot', 'node', 'tools/telegram-webhook.js', 'set'))
+  assert.equal(registration.url, 'https://bot.fliperama.fun' + webhook)
+  assert.equal(registration.ip_address, '192.0.2.1')
+  assert.equal(registration.last_error_message, undefined)
+  assert.deepEqual(registration.allowed_updates, ['message', 'callback_query'])
+  assert.equal(registration.pending_update_count, 2)
   for (const game of games) {
     for (const Host of [game + '.fliperama.fun', oldHost(game)].filter(Boolean)) {
       assert.equal((await http(game, '/healthz', undefined, { Host })).status, 200)
       for (const path of ['/internal/launch', '/internal/stats', '/internal/messages']) {
         assert.equal((await http(game, path, {}, { Host })).status, 404)
       }
-      assert.equal((await http(game, webhook, {}, { Host })).status, Host === 'hugatto.dibre.fun' ? 403 : 404)
+      assert.equal((await http(game, webhook, {}, { ...auth, Host })).status, 404)
+      assert.equal((await http(game, webhook, {}, { ...auth, Host }, directBot)).status, 404)
     }
     const direct = port(game)
     const endpoint = game === 'piruckle' ? '/internal/launch' : webhook

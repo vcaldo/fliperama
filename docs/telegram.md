@@ -1,6 +1,6 @@
 # Bot do Fliperama no Telegram
 
-O [@fliperamagamesbot](https://t.me/fliperamagamesbot) recebe mensagens e callbacks em `POST https://hugatto.dibre.fun/api/telegram/webhook`. Só esse host chega ao serviço `bot` no [Caddy](../Caddyfile.fliperama). Os outros hosts, inclusive `hugatto.fliperama.fun`, respondem 404 nessa rota. Os jogos recebem interações pela rede Docker.
+O Telegram entrega os comandos e os toques em **Jogar** do [@fliperamagamesbot](https://t.me/fliperamagamesbot) em `POST https://bot.fliperama.fun/api/telegram/webhook`. O [Caddy](../Caddyfile.fliperama) encaminha apenas esse método e caminho ao serviço `bot`. Na raiz e nos domínios dos jogos, incluindo `hugatto.dibre.fun`, o webhook responde 404. Os jogos recebem as interações pela rede Docker.
 
 ## Configuração compartilhada
 
@@ -11,7 +11,7 @@ Crie o bot com `/newbot` no [BotFather](https://t.me/BotFather) se necessário. 
 | `TELEGRAM_BOT_TOKEN` | Token do BotFather |
 | `TELEGRAM_BOT_USERNAME` | Usuário do bot, com ou sem `@` |
 | `TELEGRAM_WEBHOOK_SECRET` | Segredo aleatório, por exemplo gerado por `openssl rand -hex 32` |
-| `TELEGRAM_ORIGIN` | Origem HTTPS do webhook, hoje `https://hugatto.dibre.fun` |
+| `TELEGRAM_ORIGIN` | `https://bot.fliperama.fun`, exclusiva do webhook |
 | `HUGATTO_ORIGIN` | `https://hugatto.fliperama.fun` com abertura em `/games/hugatto/telegram` |
 | `TABELINHA_ORIGIN` | `https://tabelinha.fliperama.fun` com abertura em `/` |
 | `PIRUCKLE_ORIGIN` | `https://piruckle.fliperama.fun` com abertura em `/games/piruckle/telegram` |
@@ -51,13 +51,13 @@ docker exec fliperama-bot-1 node tools/telegram-webhook.js info
 docker exec fliperama-bot-1 node tools/telegram-webhook.js piruckle
 ```
 
-O utilitário confere a identidade do bot via `getMe` e verifica a URL, a fila e os tipos `message` e `callback_query`. Use `piruckle` no lugar de `info` para consultar também a permissão de leitura no grupo. Ambos são somente de consulta. O Piruckle mantém o webhook do Hugatto. Para um cadastro inicial ou uma troca de URL ou segredo, obtenha confirmação antes de executar `set`, que atualiza a configuração sem descartar a fila. [Bot API](https://core.telegram.org/bots/api#setwebhook)
+O utilitário confere a identidade do bot via `getMe` e verifica a URL, o IP de entrega, a fila e os tipos `message` e `callback_query`. Use `piruckle` no lugar de `info` para consultar também a permissão de leitura no grupo. Ambos são somente de consulta. O cadastro inicial e a troca de URL ou segredo exigem autorização explícita. O [setWebhook](https://core.telegram.org/bots/api#setwebhook) substitui o cadastro único e preserva a fila com `drop_pending_updates=false`. Não execute `deleteWebhook`.
 
 O webhook valida o segredo antes de ler o JSON. Cada receptor guarda recibos de updates em `/data/telegram.sqlite` por 48 horas para evitar duplicação, inclusive após reinícios. O mesmo arquivo pode conter sessões temporárias, que devem ficar fora dos backups de placar.
 
 ## Corte e testes reais
 
-Mantenha a URL registrada durante o [corte](corte.md). Com o receptor anterior parado, o proxy de origem atende caches antigos e encaminha por HTTPS ao único receptor novo. Não execute `set`, não descarte a fila e não altere o BotFather nesta transição.
+No [corte entre servidores](corte.md) da `v1.1.0`, o cadastro continuou em `hugatto.dibre.fun` e a ponte encaminhou os acessos em cache ao único receptor novo. A mudança abaixo é uma etapa separada. Atualizações normais do Fliperama e inclusão de jogos dispensam novo cadastro.
 
 ### Preparar o domínio do bot
 
@@ -71,6 +71,24 @@ done
 ```
 
 Exija 404 e 403, nessa ordem, certificado válido e fila vazia em `info`. Em caso de falha, mantenha o registro no Telegram e corrija a preparação. Um plano explícito da `v1.1.0` recupera a revisão anterior com seu ambiente e conserva o novo A. A ativação em outra URL exige uma versão compatível e autorização própria.
+
+### Trocar a URL registrada
+
+1. Confirme DNS e TLS do novo host, identidade, fila e permissão do bot. Mantenha a `v1.1.1` com seu ambiente privado. Em `/opt/stacks/fliperama/.env` do destino, altere só `TELEGRAM_ORIGIN` para `https://bot.fliperama.fun`, mantendo permissão 0600. Não edite a cópia da versão anterior.
+2. No computador do operador, [publique por plano salvo](publicacao.md#atualizar-e-verificar) com `-var='release_version=v1.2.0'`. O plano deve manter os dez registros. Aguarde o apply e confira `current` e os seis containers saudáveis. Repita os dois POSTs acima. Exija 403 no bot e 404 no Hugatto antigo. Mantenha esta janela curta. O Telegram [repete entregas sem sucesso por tempo limitado](https://core.telegram.org/bots/api#setwebhook).
+3. Com autorização para a troca, execute no destino logo após validar as rotas.
+
+```sh
+docker exec fliperama-bot-1 node tools/telegram-webhook.js set
+docker exec fliperama-bot-1 node tools/telegram-webhook.js info
+docker exec fliperama-bot-1 node tools/telegram-webhook.js piruckle
+```
+
+Confirme `@fliperamagamesbot`, a nova URL, IP `172.233.108.136`, os dois tipos de atualização, fila drenada e ausência de novos erros. Confira os quatro jogos no cliente real. Preserve os comandos, nomes curtos e o BotFather. As origens dos jogos e os cookies permanecem iguais.
+
+### Reverter a troca
+
+Em caso de resposta incerta de `set`, consulte `info` antes de repetir. Para retornar, restaure só `TELEGRAM_ORIGIN=https://hugatto.dibre.fun` no ambiente base, publique por plano explícito a `v1.1.1` com seus volumes atuais e exija novamente 404 no host do bot e 403 no antigo. Se o cadastro tiver mudado, rode `set` no receptor recuperado. Confira `info`, `piruckle` e os quatro cartões. O DNS antigo já aponta para o destino. O A de `bot` continua protegido, mesmo durante a reversão. Não ligue o bot do servidor anterior.
 
 ### Testes reais
 

@@ -6,7 +6,7 @@ Abra o [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e 
 
 1. Siga a [configuração compartilhada do bot](../../../docs/telegram.md).
 2. Em [@BotFather](https://t.me/BotFather), envie `/newgame`, selecione o bot e registre **Hugatto**. Use a [capa de 640 × 360](hugatto-telegram.png) e uma descrição que mencione o placar público. [Gaming Platform](https://core.telegram.org/bots/games)
-3. Informe o nome curto exato em `HUGATTO_TELEGRAM_GAME_SHORT_NAME`, cujo padrão é `hugatto`. A configuração antiga `TELEGRAM_GAME_SHORT_NAME` ainda funciona. Defina `HUGATTO_ORIGIN` se a origem HTTPS do jogo for diferente de `TELEGRAM_ORIGIN`.
+3. Informe o nome curto exato em `HUGATTO_TELEGRAM_GAME_SHORT_NAME`, cujo padrão é `hugatto`. A configuração antiga `TELEGRAM_GAME_SHORT_NAME` ainda funciona. Use `HUGATTO_ORIGIN=https://hugatto.fliperama.fun` para abrir o jogo. Reserve `TELEGRAM_ORIGIN=https://bot.fliperama.fun` para o [webhook compartilhado](../../../docs/telegram.md).
 
 ## Do botão ao ranking
 

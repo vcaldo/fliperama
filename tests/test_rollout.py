@@ -62,6 +62,34 @@ class RolloutTests(unittest.TestCase):
         self.assertEqual(args[-1], "novo")
         self.stack.probe.assert_not_called()
 
+    @patch.object(rollout, "command")
+    def test_waits_for_bot_on_each_authoritative_server(self, command):
+        command.return_value = b"192.0.2.1\n"
+        rollout.Rollout.wait_dns(self.stack)
+        bot = [c.args for c in command.call_args_list if c.args[-2] == "bot.fliperama.fun"]
+        self.assertEqual([args[1] for args in bot], [f"@ns{n}.linode.com" for n in range(1, 6)])
+        self.assertTrue(all("+norecurse" in args for args in bot))
+
+    @patch.object(rollout, "command")
+    def test_rejects_wrong_webhook_before_advancing_current(self, command):
+        def response(*args):
+            url = args[-1]
+            if url == "https://fliperama.fun:443/":
+                return b"302"
+            if url == "https://bot.fliperama.fun:443/api/telegram/webhook" and "-d" in args:
+                return b"200"  # A request without the shared secret must be rejected.
+            return b"404"
+
+        self.stack.preflight = Mock()
+        del self.stack.verify_routes  # Exercise the real checks with a simulated HTTP client.
+        self.stack.proxy.parent.mkdir()
+        self.stack.proxy.write_text("previous")
+        command.side_effect = response
+        with self.assertRaisesRegex(rollout.RolloutError, "Webhook incorreto em bot"):
+            self.stack.publish()
+        self.assertEqual(self.stack.proxy.read_text(), "previous")
+        self.assertFalse(self.stack.current.is_symlink())
+
     def test_dns_or_tls_failure_keeps_previous_revision_and_restores_proxy(self):
         self.stack.preflight = Mock()
         self.stack.proxy.parent.mkdir()
