@@ -35,6 +35,8 @@ O voo começa com o aviso **Nível 1 · Rio de Janeiro**. A cada mudança de ní
 
 Cada torre recebe a abertura correspondente à pontuação com que o Hugo vai se aproximar dela. Aberturas já visíveis permanecem estáveis ao avançar de nível ou girar a tela. Cada partida começa no Rio, no nível 1.
 
+O céu, os marcos e os objetos próximos se deslocam em velocidades diferentes. Uma faixa liga cada cenário ao seguinte, inclusive do Podcast de volta ao Rio. Com a opção de reduzir movimento ligada, o fundo fica parado e muda no quinto ponto. Veja [uma volta em retrato e paisagem](https://github.com/user-attachments/assets/857dafae-ae78-4775-9b61-e6dba716b114) e o [guia de arte dos cenários](docs/arte.md#cenários).
+
 ## Placar compartilhado
 
 O servidor guarda cada partida concluída, inclusive com zero pontos. O ranking mostra as **10 melhores partidas** em ordem decrescente. Em caso de empate, aparece primeiro a que foi registrada antes. Um nome pode aparecer várias vezes. Ao pausar e sair pela casinha, a partida é abandonada sem envio.
@@ -86,4 +88,4 @@ npm run test:browser -- games/hugatto
 npm run verify:hugatto -- http://127.0.0.1:4173
 ```
 
-A suíte cobre a física, a progressão, a repetição de cenários, o placar compartilhado e a abertura pelo Telegram com sessão simulada. A verificação compara os arquivos públicos da instalação byte a byte, confirma o isolamento dos arquivos privados e consulta o placar sem enviar partidas. Sem argumento, verifica a instalação publicada em `hugatto.fliperama.fun`.
+A suíte cobre a física, a progressão, as sete emendas, a transparência das camadas, o carregamento com falhas, o placar compartilhado e a abertura pelo Telegram com sessão simulada. A verificação compara os arquivos públicos da instalação byte a byte, confirma o isolamento dos arquivos privados e consulta o placar sem enviar partidas. Sem argumento, verifica a instalação publicada em `hugatto.fliperama.fun`.
