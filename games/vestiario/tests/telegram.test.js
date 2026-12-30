@@ -49,7 +49,7 @@ test('o código abre uma única sessão, e a sessão expira', async t => {
   assert.deepEqual(await opened.json(), { name: "João D'Ávila" })
   assert.equal((await request(session, { code })).status, 401)
   const header = opened.headers.get('set-cookie').split('; ')
-  for (const part of ['Secure', 'HttpOnly', 'SameSite=Strict', 'Path=/games/vestiario/api/telegram', 'Max-Age=43200']) {
+  for (const part of ['Secure', 'HttpOnly', 'SameSite=Strict', 'Path=/games/vestiario/', 'Max-Age=43200']) {
     assert.ok(header.includes(part), part)
   }
   const Cookie = header[0]

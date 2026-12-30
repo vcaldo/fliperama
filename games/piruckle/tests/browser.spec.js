@@ -24,7 +24,7 @@ const test = base.extend({
         if (headers['set-cookie']) {
           const [name, value] = headers['set-cookie'].split(';')[0].split('=')
           await page.context().addCookies([{ name, value, domain: new URL(origin).hostname,
-            path: mount + '/api', secure: true, httpOnly: true, sameSite: 'Strict' }])
+            path: mount + '/', secure: true, httpOnly: true, sameSite: 'Strict' }])
           delete headers['set-cookie']
         }
         await route.fulfill({ status: response.status, headers, body: Buffer.from(await response.arrayBuffer()) })
@@ -49,7 +49,7 @@ async function inside(page) {
 
 test('link sem código, base esgotada e tentativa de reutilizar o código', async ({ app, page }) => {
   await page.goto(origin + mount + '/telegram')
-  await expect(page.locator('#notice')).toContainText('Volte ao Telegram')
+  await expect(page.locator('body')).toContainText('Abra este jogo pelo Telegram')
   await expect(page.locator('#game')).toBeHidden()
   const url = await app.launch()
   await page.goto(url)
@@ -62,7 +62,7 @@ test('link sem código, base esgotada e tentativa de reutilizar o código', asyn
   await expect(page.locator('#notice')).toContainText('Volte ao Telegram')
   await expect(page.locator('#game')).toBeHidden()
   await page.reload()
-  await expect(page.locator('#notice')).toContainText('Volte ao Telegram')
+  await expect(page.locator('body')).toContainText('Abra este jogo pelo Telegram')
 })
 
 test('dica preserva o rascunho e as tentativas, persiste ao recarregar e some no fim', async ({ app, page }) => {

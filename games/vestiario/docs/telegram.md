@@ -19,7 +19,7 @@ O jogo já está cadastrado com o nome curto `vestiario`, e o link dele é [t.me
 - Se o Vestiário estiver fora do ar, o botão **Jogar** avisa e os outros jogos continuam respondendo.
 - A URL abre `https://vestiario.fliperama.fun/games/vestiario/telegram#code=…`. O código dura 90 segundos e só vale uma vez. A sessão dura 12 horas e fica em um cookie próprio deste jogo.
 - O ID da conta do Telegram identifica o jogador no servidor. Duas pessoas com o mesmo nome têm linhas separadas, e quem troca de nome mantém o recorde. O ID não aparece na API nem na tela.
-- Fora do Telegram, a página mostra só o link do jogo. Sem a sessão aberta pelo botão **Jogar**, a partida não começa e a API recusa leitura e envio do ranking. A pontuação é calculada no cliente, como no Hugatto.
+- Sem a sessão aberta pelo botão **Jogar**, a página de produção mostra o link para o bot e a API recusa leitura e envio do ranking. A pontuação contra a máquina é calculada no cliente. Em [desenvolvimento](../README.md#desenvolver), jogue como `dev`.
 
 ## Verificação
 

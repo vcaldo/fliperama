@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pinnedFiles, planRelease } from '../../infra/terraform/dns/release.mjs'
 import { buildServices, pushImages, resolveImages, tagReleaseImages } from '../../tools/images.mjs'
-import { destinations, verifyLaunch } from './launch.js'
+import { destinations, verifyAssets, verifyLaunch } from './launch.js'
 
 const project = 'ensaio-' + randomUUID()
 const games = Object.keys(destinations)
@@ -31,7 +31,7 @@ for (const service of services) {
   env[key + '_DATA_VOLUME'] = project + '_' + service
   const image = project + '-' + service + ':local'
   testImages.push(project + '-' + service, image)
-  overrides[service] = { image }
+  overrides[service] = { image, ports: ['127.0.0.1:0:8080'] }
   if (service !== 'piruckle') Object.assign(overrides[service], {
     environment: { NODE_OPTIONS: '--import=/mock.mjs' },
     volumes: ['./tests/compose/mock.mjs:/mock.mjs:ro'],
@@ -63,7 +63,7 @@ const run = (args, input, stderr = 'inherit') => execFileSync('docker', args, {
 const docker = (...args) => run(args)
 const compose = (files, ...args) => docker('compose', '--env-file', '.env.example', '-p', project,
   '-f', 'compose.yaml', ...files.flatMap(file => ['-f', file]), ...args)
-const local = (...args) => compose(['compose.override.yaml', extra], ...args)
+const local = (...args) => compose([extra], ...args)
 const port = (service, internal = 8080) => Number(local('port', service, String(internal)).split(':').pop())
 async function deployLocal() {
   const prefix = '127.0.0.1:' + port('registry', 5000) + '/' + project
@@ -130,7 +130,7 @@ async function verifyDev() {
   const make = target => execFileSync('make', [target], {
     env: devEnv, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'],
   })
-  make('dev-up')
+  const urls = make('dev-up')
   const status = make('dev-status')
   for (const service of services) {
     const direct = port(service)
@@ -147,15 +147,22 @@ async function verifyDev() {
       assert.match(disabled.text, /Telegram indisponível/)
     } else {
       const root = 'games/' + destinations[service].id + '/'
-      const page = await get('/' + root + (service === 'piruckle' ? 'telegram' : ''))
+      const name = { hugatto: 'Hugatto', piruckle: 'Piruckle', vestiario: 'Um Dia no Vestiário', tabelinha: 'Tabelinha' }[service]
+      assert.ok(urls.includes(name + '  http://' + address + '/' + root), service + ' — URL incorreta')
+      const page = await get('/' + root)
+      const session = await get('/' + root + 'api/telegram/session')
+      assert.deepEqual(JSON.parse(session.text), { name: 'dev' })
       assert.equal(page.status, 200, service)
-      assert.ok(page.text === readFileSync(root + 'public/index.html', 'utf8'), service + ' — HTML incorreto')
+      assert.ok(page.text === readFileSync(root + 'game.html', 'utf8'), service + ' — HTML incorreto')
     }
     local('exec', '-T', service, 'touch', '/data/' + project + '-' + service)
   }
   make('dev-down')
   assert.equal(local('ps', '--all', '-q', ...services), '')
-  console.log('make dev-up sem credenciais, estado, saúde, portas e rotas locais OK')
+  compose(['compose.override.yaml'], 'up', '-d', '--wait')
+  for (const service of services) local('exec', '-T', service, 'test', '-f', '/data/' + project + '-' + service)
+  compose(['compose.override.yaml'], 'down', '--volumes')
+  console.log('make dev-up sem credenciais, URLs, saúde, identidade dev e persistência após dev-down OK')
 }
 
 const auth = { 'X-Telegram-Bot-Api-Secret-Token': env.TELEGRAM_WEBHOOK_SECRET }
@@ -191,6 +198,23 @@ async function verifyRouting() {
   for (const game of games) {
     for (const Host of [game + '.fliperama.fun', oldHost(game)].filter(Boolean)) {
       assert.equal((await http(game, '/healthz', undefined, { Host })).status, 200)
+      const { id, mount } = destinations[game]
+      if (['piruckle', 'vestiario'].includes(game)) {
+        assert.equal((await http(game, '/', undefined, { Host })).headers.location, mount + '/')
+      }
+      const routes = new Set([mount + '/', '/games/' + id + '/', mount + '/index.html', mount + '/telegram'])
+      if (game === 'hugatto') for (const alias of ['/', '/telegram', '/index.html']) routes.add(alias)
+      if (game === 'tabelinha') routes.delete('/telegram')
+      for (const path of routes) {
+        const page = await http(game, path, undefined, { Host })
+        assert.equal(page.status, 200, Host + path)
+        assert.ok(page.text === readFileSync('games/' + id + '/public/index.html', 'utf8'))
+      }
+      const action = game === 'piruckle' ? '/api/guesses' : '/api/telegram/scores'
+      for (const prefix of new Set([mount, '/games/' + id, ...(game === 'hugatto' ? [''] : [])])) {
+        assert.equal((await http(game, prefix + action, {}, { Host })).status, 401)
+        if (game === 'hugatto') assert.equal((await http(game, prefix + '/api/scores', {}, { Host })).status, 401)
+      }
       for (const path of ['/internal/launch', '/internal/stats', '/internal/messages']) {
         assert.equal((await http(game, path, {}, { Host })).status, 404)
       }
@@ -227,6 +251,11 @@ async function play(game) {
   const response = await exchange()
   assert.equal(response.status, 200, game + ' — falha ao iniciar sessão pelo Telegram')
   cookies[game] = { Cookie: response.headers['set-cookie'][0].split(';')[0] }
+  const url = new URL(answer.url)
+  const page = await http(game, url.pathname, undefined, cookies[game])
+  assert.equal(page.status, 200)
+  assert.ok(page.text === readFileSync('games/' + destinations[game].id + '/game.html', 'utf8'), game + ' — partida incorreta')
+  await verifyAssets(game, page, url, http)
   assert.equal((await exchange()).status, 401)
   if (old) assert.equal((await http(game, path, { code }, { Host: old, Origin: 'https://' + old })).status, 401)
   console.log(game + ' — URL do Telegram, HTML, JS, CSS e sessão OK')
@@ -262,6 +291,10 @@ try {
   for (const name of services) {
     assert.ok(!prod.services[name].ports && 'default' in prod.services[name].networks)
     assert.ok(prod.volumes[name].external)
+    assert.equal(prod.services[name].environment.FLIPERAMA_DEV, '0')
+    assert.equal(dev.services[name].environment.FLIPERAMA_DEV, '1')
+    assert.equal(dev.volumes[name].name, project + '_dev_' + name)
+    assert.notEqual(dev.volumes[name].name, prod.volumes[name].name)
     assert.equal(model.volumes[name].name, project + '_' + name)
     assert.ok(!model.volumes[name].external)
     const { ports, volumes } = dev.services[name]
@@ -277,10 +310,7 @@ try {
   started = true
   await verifyDev()
   local('up', '-d', '--build', '--wait')
-  for (const service of services) {
-    local('exec', '-T', service, 'test', '-f', '/data/' + project + '-' + service)
-  }
-  console.log('make dev-down preservou os dados de todos os volumes')
+  for (const service of services) local('exec', '-T', service, 'test', '!', '-e', '/data/' + project + '-' + service)
   await verifyRouting()
   for (const game of games) await play(game)
   assert.equal((await scores('hugatto', { run: 'a'.repeat(32), score: 8 })).status, 201)
@@ -322,6 +352,7 @@ try {
 } finally {
   if (started) {
     local('down', '--volumes')
+    compose(['compose.override.yaml'], 'down', '--volumes')
     for (const name of ['caddy_data', 'caddy_config']) {
       const volume = project + '_' + name
       if (docker('volume', 'ls', '-q').split('\n').includes(volume)) docker('volume', 'rm', volume)

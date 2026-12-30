@@ -21,7 +21,7 @@ async function tick(page, ms) {
 
 test.beforeEach(async ({ page }) => {
   // Never publish synthetic runs when checking a deployed site.
-  if (process.env.BASE_URL) await page.route('**/api/scores', route => {
+  if (process.env.BASE_URL) await page.route(/\/api\/(?:telegram\/)?scores$/, route => {
     if (route.request().method() === 'POST') return route.fulfill({ json: { id: 1, scores: [] } })
     return route.continue()
   })
@@ -105,11 +105,10 @@ test('galeria permite escolher o Marista, fechar e decolar pelo teclado', async 
 
 test('Hugo 99 Táxi aparece no resultado e a miniatura acompanha o nome da pessoa no ranking', async ({ page }) => {
   const runs = []
-  await page.route('**/api/scores', route => {
-    if (route.request().method() === 'POST') runs.push(route.request().postDataJSON())
+  await page.route(/\/api\/(?:telegram\/)?scores$/, route => {
+    if (route.request().method() === 'POST') runs.push({ ...route.request().postDataJSON(), name: 'dev' })
     return route.fulfill({ json: { id: runs.length, scores: runs.map((r, i) => ({ ...r, id: i + 1 })) } })
   })
-  await page.locator('#player').fill('Lúcia')
   for (const { id, label } of [{ id: 'taxi', label: '99 Táxi' }, { id: 'mago', label: 'Mago' }]) {
     await page.locator('#wardrobe').click()
     await page.getByRole('button', { name: label, exact: true }).click()
@@ -123,7 +122,7 @@ test('Hugo 99 Táxi aparece no resultado e a miniatura acompanha o nome da pesso
     await page.locator('#home').click()
   }
   await page.locator('#open-ranking').click()
-  await expect(page.locator('#standings bdi')).toHaveText(['Lúcia', 'Lúcia'])
+  await expect(page.locator('#standings bdi')).toHaveText(['dev', 'dev'])
   await expect(page.locator('#standings img')).toHaveCount(2)
   await expect(page.locator('#standings img').first()).toHaveAttribute('alt', 'Hugo 99 Táxi')
   await expect(page.locator('#standings img').last()).toHaveAttribute('alt', 'Hugo Mago')
@@ -211,10 +210,10 @@ test('telas estreitas e paisagem mantêm os controles dentro da área visível',
         return left >= 0 && top >= 0 && right <= innerWidth && bottom <= innerHeight
       }
       return {
-        allInside: ['#logo', '#previous', '#next', '#player', '#open-ranking', '#play', '#sound', '.record', '.hint'].every(visible),
+        allInside: ['#logo', '#previous', '#next', '#telegram-player', '#open-ranking', '#play', '#sound', '.record', '.hint'].every(visible),
         logoAbove: area('#logo').bottom < area('#hero').top,
-        selectorAbove: area('#outfit').bottom < area('.name-field').top,
-        nameClear: area('.name-field').bottom <= area('#play').top || area('.name-field').right <= area('#play').left,
+        selectorAbove: area('#outfit').bottom < area('#telegram-player').top,
+        nameClear: area('#telegram-player').bottom <= area('#play').top || area('#telegram-player').right <= area('#play').left,
         rankingClear: area('#open-ranking').right < area('#sound').left,
         noScroll: document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight,
       }
@@ -243,33 +242,15 @@ test('telas estreitas e paisagem mantêm os controles dentro da área visível',
   }
 })
 
-test('nome aceita espaços e acentos sem acionar atalhos, valida e fica salvo', async ({ page }) => {
-  const field = page.getByRole('textbox', { name: 'Seu nome no ranking' })
-  await field.fill('<Ana>')
-  await page.keyboard.press('Enter')
-  await state(page, 'menu')
-  await expect(page.locator('#name-error')).toBeVisible()
-  await expect(field).toHaveAttribute('aria-invalid', 'true')
-  await field.fill('Ana')
-  await page.keyboard.press('Space')
-  await page.keyboard.type('M P')
-  await page.keyboard.press('ArrowLeft')
-  await expect(field).toHaveValue('Ana M P')
-  await expect(page.locator('#sound')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('#outfit-name')).toHaveText('Clássico')
-  await expect(page.locator('#name-error')).toBeHidden()
-  await field.fill('  João   César ')
-  await page.keyboard.press('Enter')
-  await state(page, 'playing')
-  await page.keyboard.press('p')
-  await expect(page.locator('#result-row')).toBeHidden()
-  await page.locator('#home').click()
+test('a identidade local é fixa e ignora apelidos antigos', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('hugatto.nome', 'Apelido'))
   await page.reload()
   await state(page, 'menu')
-  await expect(field).toHaveValue('João César')
+  await expect(page.locator('#telegram-name')).toHaveText('dev')
+  await expect(page.getByRole('textbox')).toHaveCount(0)
 })
 
-test('uma partida chega ao nível 9, repete os cenários, salva para outro jogador e reinicia', async ({ page, browser }, testInfo) => {
+test('uma partida chega ao nível 9, repete os cenários, salva para outro navegador e reinicia', async ({ page, browser }) => {
   test.setTimeout(60_000)
   // Keep the gaps centered and observe the images actually painted on the
   // canvas. All input, collisions and score changes still go through the game.
@@ -285,8 +266,7 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro jogad
       return draw.call(this, image, ...args)
     }
   })
-  const name = 'Piloto ' + testInfo.project.name
-  await page.locator('#player').fill(name)
+  const name = 'dev'
   await page.locator('#play').click()
   let level = 0
   const scenes = [...SCENES, ...SCENES.slice(0, 2)]
@@ -330,8 +310,8 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro jogad
     try {
       await other.goto(page.url())
       await other.locator('#open-ranking').click()
-      await expect(other.locator('#standings li').filter({ hasText: name }).locator('span:last-child')).toHaveText('40')
-      await expect(other.locator('#player')).toHaveValue('')
+      await expect(other.locator('#standings li').filter({ hasText: name }).first().locator('span:last-child')).toHaveText('40')
+      await expect(other.locator('#telegram-name')).toHaveText('dev')
     } finally { await other.close() }
   }
   await page.locator('#again').click()
@@ -345,11 +325,11 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro jogad
 test('erros ao carregar e salvar permitem repetir o envio e continuar jogando', async ({ page }) => {
   const sent = []
   let online = false
-  await page.route('**/api/scores', route => {
+  await page.route(/\/api\/(?:telegram\/)?scores$/, route => {
     const post = route.request().method() === 'POST'
     if (post) sent.push(route.request().postDataJSON())
     if (!online) return route.abort('failed')
-    return route.fulfill({ json: { id: 8, scores: [{ id: 8, name: 'Visitante', score: 0 }] } })
+    return route.fulfill({ json: { id: 8, scores: [{ id: 8, name: 'dev', score: 0 }] } })
   })
   await page.locator('#open-ranking').click()
   await expect(page.locator('#ranking-status')).toContainText('Verifique a conexão')
@@ -362,7 +342,8 @@ test('erros ao carregar e salvar permitem repetir o envio e continuar jogando', 
   await state(page, 'over')
   await expect(page.locator('#save-status')).toContainText('Sem conexão')
   expect(sent).toHaveLength(1)
-  expect(sent[0]).toMatchObject({ name: 'Visitante', score: 0 })
+  expect(sent[0]).toMatchObject({ score: 0 })
+  expect(sent[0]).not.toHaveProperty('name')
   online = true
   await page.locator('#retry').click()
   await expect(page.locator('#save-status')).toContainText('1º lugar')
@@ -415,7 +396,7 @@ test('ranking vazio, atualização e dez posições em retrato e paisagem', asyn
     id: i + 1, name: 'Piloto ' + (i + 1), score: 100 - i, skin: SKINS[i].id,
   }))
   let scores = []
-  await page.route('**/api/scores', route => route.fulfill({ json: { scores } }))
+  await page.route(/\/api\/(?:telegram\/)?scores$/, route => route.fulfill({ json: { scores } }))
   await page.locator('#open-ranking').click()
   await expect(page.locator('#ranking-status')).toContainText('Nenhuma partida')
   scores = rows

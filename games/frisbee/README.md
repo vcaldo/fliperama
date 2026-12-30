@@ -1,6 +1,6 @@
 # Tabelinha no Telegram com Bobeto e Rotário
 
-Envie `/tabelinha` ao [@fliperamagamesbot](https://t.me/fliperamagamesbot?game=tabelinha) e toque em **Jogar**. O nome na abertura vem da conta que tocou no botão. [Na web](https://tabelinha.fliperama.fun/), quem está sem sessão pode jogar e consultar o ranking. O registro de pontos exige uma sessão do Telegram.
+Envie `/tabelinha` ao [@fliperamagamesbot](https://t.me/fliperamagamesbot?game=tabelinha) e toque em **Jogar**. O nome na abertura vem da conta que tocou no botão. Em produção, a [entrada direta](https://tabelinha.fliperama.fun/) sem sessão mostra **Abrir no Telegram**. A partida e o registro de pontos exigem uma sessão iniciada pelo cartão.
 
 ## Jogar
 
@@ -20,7 +20,7 @@ No celular, segure uma direção e use o outro dedo para erguer o braço ou merg
 
 ## Desenvolvimento
 
-Na raiz, rode `make dev-up` e abra [Tabelinha no Docker](http://127.0.0.1:8184/games/frisbee/). Para diagnosticar, confira [a saúde](http://127.0.0.1:8184/healthz) e `make dev-logs SERVICE=tabelinha`. Para validar o envio de recordes com sessão, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+Na raiz, rode `make dev-up` e abra [Tabelinha no Docker](http://127.0.0.1:8184/games/frisbee/). Jogue como `dev`, complete os três lançamentos e confira seu recorde no ranking local. Para diagnosticar, confira [a saúde](http://127.0.0.1:8184/healthz) e `make dev-logs SERVICE=tabelinha`. Para validar o envio de recordes com sessão, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
 
 Na raiz do Fliperama, execute `npm ci` e `npm start`. Abra [a partida local](http://127.0.0.1:4173/games/frisbee/). Em produção o [Caddy](../../Caddyfile.fliperama) encaminha `tabelinha.fliperama.fun` ao serviço `tabelinha:8080` preservando `Host`. O identificador interno continua sendo `frisbee`. Veja os guias do [bot](../../docs/telegram.md) e de [publicação](../../docs/publicacao.md).
 

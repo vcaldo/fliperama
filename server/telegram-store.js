@@ -76,8 +76,10 @@ export function telegramStore(directory, bot, now = Date.now) {
         },
         session(cookie) {
           if (!valid(cookie)) return
-          return open().get(`SELECT user_id, name FROM tickets WHERE hash = ? AND bot = ? AND kind = 'session'
+          const row = open().get(`SELECT user_id, name, expires FROM tickets WHERE hash = ? AND bot = ? AND kind = 'session'
             AND expires > ?`, [digest(cookie), scope, now()])
+          // Long-lived sockets can check the same deadline without querying SQLite on every frame.
+          if (row) return { user_id: row.user_id, name: row.name, expired: () => now() >= row.expires }
         },
       }
     },

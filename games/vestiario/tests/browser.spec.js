@@ -34,19 +34,6 @@ test.beforeEach(async ({ page }) => {
   await state(page, 'menu')
 })
 
-test('fora do Telegram, a página só mostra o link do jogo', async ({ page }) => {
-  const calls = []
-  page.on('request', request => request.url().includes('/api/') && calls.push(request.url()))
-  for (const path of ['/', mount, mount + '#code=' + 'x'.repeat(43)]) {
-    await page.goto(path)
-    await expect(page.locator('#loading-text')).toContainText('só abre pelo Telegram')
-    await expect(page.locator('#open-bot')).toBeVisible()
-    await expect(page.locator('#open-bot')).toHaveAttribute('href', 'https://t.me/fliperamagamesbot?game=vestiario')
-    await state(page, 'loading')
-  }
-  expect(calls).toEqual([])
-})
-
 test('o jogo começa com o volume em 10%, mesmo para quem tinha os padrões antigos', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('vestiario.prefs', JSON.stringify({ music: .35, effects: .9, duration: '120' })))
   await page.reload()

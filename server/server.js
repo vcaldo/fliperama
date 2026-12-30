@@ -1,5 +1,7 @@
 import { createServer } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { join } from 'node:path'
+import { development } from './access.js'
 import { games } from './games.js'
 import { json } from './http.js'
 import { createTelegramBot, remoteGames, telegramConfig, WEBHOOK_PATH } from './telegram.js'
@@ -7,6 +9,7 @@ import { telegramStore } from './telegram-store.js'
 import { piruckleBot } from './piruckle.js'
 
 export function createFliperamaServer(env = process.env, { send, now, registry = games } = {}) {
+  const local = development(env)
   const service = env.FLIPERAMA_SERVICE
   const hub = service === 'bot' || (!service && registry === games)
   if (service === 'bot') registry = []
@@ -14,11 +17,14 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
     registry = registry.filter(game => game.id === service)
     if (!registry.length) throw new Error('FLIPERAMA_SERVICE inválido.')
   }
-  const dataDir = env.FLIPERAMA_DATA_DIR || env.HUGATTO_DATA_DIR ||
+  const root = env.FLIPERAMA_DATA_DIR || (!local && env.HUGATTO_DATA_DIR) ||
     fileURLToPath(new URL('../data/', import.meta.url))
+  const dataDir = local ? join(root, 'dev') : root
+  // Do not pass credentials, production origins or legacy database overrides to local games.
+  if (local) env = { FLIPERAMA_DEV: '1', PIRUCKLE_TIMEZONE: env.PIRUCKLE_TIMEZONE }
   let config
   try {
-    config = telegramConfig(env)
+    config = local ? null : telegramConfig(env)
   } catch {
     console.error('Bot do Telegram desativado. Verifique as variáveis TELEGRAM_*.')
   }
@@ -34,7 +40,7 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
   })
   let remotes
   try {
-    remotes = remoteGames(hub ? env.TELEGRAM_REMOTE_GAMES : '')
+    remotes = remoteGames(hub && !local ? env.TELEGRAM_REMOTE_GAMES : '')
     if (service === 'bot') {
       const shortName = env.HUGATTO_TELEGRAM_GAME_SHORT_NAME || 'hugatto'
       if (shortName !== 'hugatto' && remotes.has('hugatto')) {
@@ -121,9 +127,23 @@ export function createFliperamaServer(env = process.env, { send, now, registry =
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const server = createFliperamaServer()
+  const env = { ...process.env }
+  if (process.argv.includes('--dev')) env.FLIPERAMA_DEV ??= '1'
+  let registry = games
+  if (development(env) && !env.FLIPERAMA_SERVICE) {
+    const { vestiario } = await import('../games/vestiario/index.js')
+    const { piruckle } = await import('../games/piruckle/server.js')
+    registry = [...games, vestiario, piruckle]
+  }
+  const server = createFliperamaServer(env, { registry })
   const port = Number(process.env.PORT ?? 4173)
   const host = process.env.HOST || '127.0.0.1'
-  server.listen(port, host, () => console.log(`Fliperama em http://${host}:${server.address().port}`))
+  server.listen(port, host, () => {
+    const origin = `http://${host}:${server.address().port}`
+    console.log(`Fliperama em ${origin}`)
+    if (development(env) && !env.FLIPERAMA_SERVICE) {
+      for (const { id, title } of registry) console.log(`${title}  ${origin}/games/${id}/`)
+    }
+  })
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close())
 }

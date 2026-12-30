@@ -60,7 +60,7 @@ tabelinha.fliperama.fun, tabelinha.dibre.fun {
 piruckle.fliperama.fun, piruckle.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
-	@public path /games/piruckle/* /healthz
+	@public path / /games/piruckle /games/piruckle/* /healthz
 	handle @public {
 		reverse_proxy piruckle:8080
 	}

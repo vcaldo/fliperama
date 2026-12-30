@@ -35,7 +35,10 @@ test('comando privado, grupo, tópico, botão Jogar e callback somente para quem
 
 test('nenhum visitante, código curto de uso único, identidade do cookie e isolamento entre jogos', async t => {
   const f = await setup(t)
-  for (const path of ['/', '/telegram', mount + '/', mount + '/index.html', mount + '/database.js',
+  for (const path of ['/', mount, mount + '/', mount + '/index.html', mount + '/telegram']) {
+    assert.match(await (await f.request(path)).text(), /Abra este jogo pelo Telegram/)
+  }
+  for (const path of ['/telegram', mount + '/database.js',
     mount + '/public/index.html', '/data/piruckle.sqlite', '/api/telegram/webhook']) {
     assert.equal((await f.request(path)).status, 404, path)
   }
@@ -50,7 +53,7 @@ test('nenhum visitante, código curto de uso único, identidade do cookie e isol
   const response = sessions.find(s => s.ok)
   assert.deepEqual(await response.json(), { name: 'JoãO Silva' })
   const header = response.headers.get('set-cookie')
-  for (const attr of ['HttpOnly', 'Secure', 'Path=/games/piruckle/api', 'SameSite=Strict', 'Max-Age=43200']) {
+  for (const attr of ['HttpOnly', 'Secure', 'Path=/games/piruckle/', 'SameSite=Strict', 'Max-Age=43200']) {
     assert.ok(header.split('; ').includes(attr))
   }
   const auth = { Cookie: header.split(';')[0] }

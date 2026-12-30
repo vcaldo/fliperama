@@ -444,7 +444,7 @@ test('dois dedos mantêm a corrida e o braço, inclusive ao soltar em ordem inve
   await expect(page.locator('#controls .held')).toHaveCount(0)
 })
 
-test('sem armazenamento ou sessão, a web não inventa identidade nem envia pontos', async ({ page }) => {
+test('sem sessão, a partida não começa nem envia pontos', async ({ page }) => {
   let submissions = 0
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Storage disabled') } })
@@ -454,15 +454,10 @@ test('sem armazenamento ou sessão, a web não inventa identidade nem envia pont
     submissions++
     return route.fulfill({ status: 401, json: {} })
   })
-  await open(page)
+  await page.goto(base)
+  await expect(page.locator('#open-bot')).toBeVisible()
   await expect(page.locator('#open-bot')).toHaveAttribute('href', 'https://t.me/fliperamagamesbot?game=tabelinha')
   await expect(page.locator('#name')).toBeHidden()
-  await page.click('#start')
-  for (let i = 0; i < 3; i++) {
-    await throwPlane(page)
-    await tick(page, 10800)
-    await page.click('#next')
-  }
-  await expect(page.locator('#position')).toContainText('Jogue pelo Telegram')
+  await expect(page.locator('#start')).toBeDisabled()
   expect(submissions).toBe(0)
 })

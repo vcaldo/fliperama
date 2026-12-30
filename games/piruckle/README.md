@@ -23,7 +23,7 @@ Ao acertar, você ganha um ponto pelo acerto e um por tentativa que sobrou. A de
 
 ## Desenvolvimento local
 
-Na raiz, rode `make dev-up`. Confira [a saúde](http://127.0.0.1:8182/healthz) e abra [a entrada do Piruckle](http://127.0.0.1:8182/games/piruckle/telegram). Sem sessão, a página orienta a voltar ao Telegram. Use `make dev-logs SERVICE=piruckle` para o diagnóstico. Para validar a sessão e o desafio diário com dados fictícios, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+Na raiz, rode `make dev-up`. Confira [a saúde](http://127.0.0.1:8182/healthz) e abra [o Piruckle no Docker](http://127.0.0.1:8182/games/piruckle/). Com `npm ci` e `npm start`, abra [o Piruckle no Node](http://127.0.0.1:4173/games/piruckle/). Nos dois casos, jogue como `dev` e confira o resultado no ranking após acertar ou esgotar as tentativas. O desafio diário usa uma mensagem fictícia, sem coleta, importação ou dependência do Hunspell local. Use `make dev-logs SERVICE=piruckle` para o diagnóstico. Para validar a sessão e o desafio diário com dados fictícios, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
 
 ## Configuração
 
@@ -37,7 +37,7 @@ Use o [`.env.example`](../../.env.example) e mantenha os valores reais no `.env`
 | `PIRUCKLE_INTERNAL_SECRET` | Segredo exclusivo dos dois serviços, gerado com `openssl rand -hex 32`. Em branco, desativa a integração |
 | `PIRUCKLE_SOURCE_USER_ID` | ID positivo do autor indicado no prompt privado |
 | `PIRUCKLE_SOURCE_CHAT_ID` | ID negativo do grupo indicado no prompt privado. Sem os dois IDs, deixe a coleta desligada |
-| `PIRUCKLE_DATA_VOLUME` | Volume próprio, `piruckle_data` por padrão |
+| `PIRUCKLE_DATA_VOLUME` | Volume de produção, `piruckle_data` por padrão. O override usa `fliperama_dev_piruckle` no projeto padrão |
 | `FLIPERAMA_DATA_DIR` | Diretório de dados dentro de cada container, `/data` |
 | `PIRUCKLE_PORT` | Porta local do Compose, `127.0.0.1:8182` por padrão |
 | `PIRUCKLE_SERVICE_URL` | Para rodar o bot fora do Compose, use `http://127.0.0.1:8182`. Dentro da rede ele acessa `http://piruckle:8080` |

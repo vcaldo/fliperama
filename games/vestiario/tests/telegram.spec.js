@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/telegram/scores', route => route.fulfill({ status: 401, json: {} }))
 })
 
-test('Telegram limpa o código, usa o nome da conta e não abre a partida pelo endereço web', async ({ page }) => {
+test('Telegram limpa o código, usa o nome da conta e mantém a identidade na rota principal', async ({ page }) => {
   const exchanged = []
   await page.route('**/api/telegram/session', route => {
     if (route.request().method() === 'POST') exchanged.push(route.request().postDataJSON())
@@ -40,10 +40,9 @@ test('Telegram limpa o código, usa o nome da conta e não abre a partida pelo e
   await expect(page.locator('#telegram-player')).toContainText('ranking público')
   await page.locator('#setup-form [type=submit]').click()
   await expect(page.locator('#n0')).toHaveText(name)
-  // An open session does not turn the web address into another way in.
   await page.goto(mount + '/')
-  await expect(page.locator('#loading-text')).toContainText('só abre pelo Telegram')
-  await state(page, 'loading')
+  await state(page, 'menu')
+  await expect(page.locator('#telegram-name')).toHaveText(name)
 })
 
 test('um código inválido ou sessão ausente orienta a reabrir pelo Telegram', async ({ page }) => {

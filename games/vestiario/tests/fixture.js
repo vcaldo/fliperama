@@ -66,12 +66,13 @@ export async function fixture(t, env = config) {
 // Browsers only keep the game's cookie on HTTPS. This stands in for Caddy: the page
 // uses plain HTTP on a local port and the server sees its public origin. It can also
 // delay the WebSocket, in each direction, to play as if over a mobile network.
-export async function gateway(t, target, { delay = 0, port = 0, open } = {}) {
+export async function gateway(t, target, { delay = 0, port = 0, open, origin = config.VESTIARIO_ORIGIN } = {}) {
   const sockets = new Set()
   const headers = req => ({
     ...req.headers,
-    ...req.headers.origin && { origin: config.VESTIARIO_ORIGIN },
-    ...req.headers.cookie && { cookie: req.headers.cookie.replace('local-vestiario=', '__Secure-vestiario=') },
+    host: new URL(origin).host,
+    ...req.headers.origin && { origin },
+    ...req.headers.cookie && { cookie: req.headers.cookie.replace('local-', '__Secure-') },
   })
   const forward = (req, extra) => httpRequest(target() + req.url, { method: req.method, headers: headers(req), agent: false, ...extra })
   const server = createServer(async (req, res) => {

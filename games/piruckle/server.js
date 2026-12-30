@@ -1,16 +1,16 @@
 import { timingSafeEqual } from 'node:crypto'
+import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { json, readJson } from '../../server/http.js'
-import { serveFile } from '../../server/static.js'
+import { development, gameAccess } from '../../server/access.js'
 import { gameOrigins } from '../../server/telegram.js'
-import { SESSION_SECONDS, telegramStore } from '../../server/telegram-store.js'
+import { telegramStore } from '../../server/telegram-store.js'
 import { openGame } from './database.js'
 import { sourceConfig } from './source.js'
 
 const ROOT = fileURLToPath(new URL('./public/', import.meta.url))
 const MOUNT = '/games/piruckle'
-const COOKIE = '__Secure-piruckle'
 const REOPEN = 'Volte ao Telegram e toque em Jogar para abrir o Piruckle.'
 const assets = new Set(['/style.css', '/main.js', '/letters.js', '/logo.png', '/fredoka.woff2', '/OFL.txt', '/tiles.svg'])
 
@@ -19,18 +19,17 @@ function methodError(res, allow) {
   json(res, 405, { error: 'Método inválido.' })
 }
 
-export function createPiruckleServer(env, { known, now = Date.now }) {
-  const directory = env.FLIPERAMA_DATA_DIR || fileURLToPath(new URL('../../data/piruckle/', import.meta.url))
-  const { allows } = gameOrigins('piruckle', env.PIRUCKLE_ORIGIN || 'https://piruckle.fliperama.fun')
-  const secret = env.PIRUCKLE_INTERNAL_SECRET
+function createGame(env, directory, { known, now = Date.now } = {}) {
+  const local = development(env)
+  const { allows } = gameOrigins('piruckle', (!local && env.PIRUCKLE_ORIGIN) || 'https://piruckle.fliperama.fun')
+  const secret = !local && env.PIRUCKLE_INTERNAL_SECRET
   if (secret && !/^[\w-]{32,}$/.test(secret)) throw new Error('PIRUCKLE_INTERNAL_SECRET inválido.')
   const expected = secret && Buffer.from('Bearer ' + secret)
-  const ticket = (value, seconds) =>
-    `${COOKIE}=${value}; Path=${MOUNT}/api; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Strict`
-  const source = (env.PIRUCKLE_SOURCE_USER_ID || env.PIRUCKLE_SOURCE_CHAT_ID) ? sourceConfig(env) : null
-  const store = telegramStore(directory, env.TELEGRAM_BOT_USERNAME || 'fliperamagamesbot', now)
-  const sessions = store.sessions('piruckle')
-  const game = openGame({ directory, source, known, timeZone: env.PIRUCKLE_TIMEZONE || undefined, now })
+  const source = !local && (env.PIRUCKLE_SOURCE_USER_ID || env.PIRUCKLE_SOURCE_CHAT_ID) ? sourceConfig(env) : null
+  const store = expected ? telegramStore(directory, env.TELEGRAM_BOT_USERNAME || 'fliperamagamesbot', now) : null
+  const sessions = store?.sessions('piruckle')
+  const access = gameAccess(env, 'piruckle', sessions, allows)
+  const game = openGame({ directory, source, known, timeZone: env.PIRUCKLE_TIMEZONE || undefined, now, local })
 
   async function internal(req, res, path) {
     const auth = Buffer.from(req.headers.authorization || '')
@@ -61,25 +60,9 @@ export function createPiruckleServer(env, { known, now = Date.now }) {
   }
 
   async function api(req, res, path) {
-    if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
-    if (!expected) return json(res, 401, { error: REOPEN })
-    if (path === '/api/telegram/session') {
-      if (req.method !== 'POST') return methodError(res, 'POST')
-      const body = await readJson(req, res)
-      if (!body) return
-      const result = sessions.exchange(body.code)
-      // A stale link must not fall back to an earlier account on reload.
-      if (!result) {
-        res.setHeader('Set-Cookie', ticket('', 0))
-        return json(res, 401, { error: REOPEN })
-      }
-      res.setHeader('Set-Cookie', ticket(result.cookie, SESSION_SECONDS))
-      return json(res, 200, { name: result.name })
-    }
-
-    const cookie = req.headers.cookie?.split(';').map(part => part.trim())
-      .find(part => part.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1)
-    const player = sessions.session(cookie)
+    if (path === '/api/telegram/session') return access.session(req, res, MOUNT)
+    if (!access.sameOrigin(req)) return json(res, 403, { error: 'Origem inválida.' })
+    const player = access.player(req)
     if (!player) return json(res, 401, { error: REOPEN })
     if (path === '/api/guesses') {
       if (req.method !== 'POST') return methodError(res, 'POST')
@@ -95,6 +78,31 @@ export function createPiruckleServer(env, { known, now = Date.now }) {
     json(res, 404, { error: 'Rota desconhecida.' })
   }
 
+  return {
+    internal,
+    handle(req, res, route) {
+      if (route.startsWith('/api/')) return api(req, res, route)
+      if (['/', '/telegram', '/index.html', '/js/access.js', '/js/access.css'].includes(route) || assets.has(route)) {
+        return access.page(req, res, ROOT, route)
+      }
+      res.writeHead(404).end()
+    },
+    close() {
+      game.close()
+      store?.close()
+    },
+  }
+}
+
+export const piruckle = {
+  id: 'piruckle',
+  title: 'Piruckle',
+  create: ({ env, dataDir }) => createGame(env, join(dataDir, 'piruckle')),
+}
+
+export function createPiruckleServer(env, options) {
+  const directory = env.FLIPERAMA_DATA_DIR || fileURLToPath(new URL('../../data/piruckle/', import.meta.url))
+  const app = createGame(env, development(env) ? join(directory, 'dev') : directory, options)
   const server = createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'no-referrer')
@@ -102,13 +110,11 @@ export function createPiruckleServer(env, { known, now = Date.now }) {
     const path = req.url.split('?')[0]
     try {
       if (path === '/healthz' && ['GET', 'HEAD'].includes(req.method)) return json(res, 200, { ok: true })
-      if (path.startsWith('/internal/')) return await internal(req, res, path)
-      if (path.startsWith(MOUNT + '/')) {
-        const route = path.slice(MOUNT.length)
-        if (route.startsWith('/api/')) return await api(req, res, route)
-        if (route === '/telegram') return await serveFile(req, res, ROOT, '/index.html', { noStore: true })
-        if (assets.has(route)) return await serveFile(req, res, ROOT, route)
+      if (path.startsWith('/internal/')) return await app.internal(req, res, path)
+      if ((path === '/' || path === MOUNT) && ['GET', 'HEAD'].includes(req.method)) {
+        return res.writeHead(308, { Location: MOUNT + '/' }).end()
       }
+      if (path.startsWith(MOUNT + '/')) return await app.handle(req, res, path.slice(MOUNT.length))
       res.writeHead(404).end()
     } catch {
       if (req.aborted) return
@@ -116,16 +122,13 @@ export function createPiruckleServer(env, { known, now = Date.now }) {
       json(res, 503, { error: 'Piruckle indisponível. Tente novamente.' })
     }
   })
-  server.on('close', () => {
-    game.close()
-    store.close()
-  })
+  server.on('close', app.close)
   return server
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { dictionary } = await import('./dictionary/index.js')
-  const server = createPiruckleServer(process.env, { known: dictionary() })
+  const known = development(process.env) ? undefined : (await import('./dictionary/index.js')).dictionary()
+  const server = createPiruckleServer(process.env, { known })
   const port = Number(process.env.PORT ?? 4176)
   server.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Piruckle na porta ${server.address().port}`))
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close())

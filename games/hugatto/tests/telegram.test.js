@@ -88,7 +88,7 @@ test('configuração opcional, origem HTTPS fixa e isolamento do jogo web', asyn
   assert.throws(() => telegramConfig({ ...config, TELEGRAM_WEBHOOK_SECRET: 'invalid!' }))
   const { request } = await fixture(t, {})
   assert.equal((await request(webhook, { update_id: 1 }, secret)).status, 404)
-  assert.equal((await request('/api/scores', { name: 'Web', score: 0 })).status, 201)
+  assert.equal((await request('/api/scores', { name: 'Web', score: 0 })).status, 404)
   const web = await request('/')
   const tg = await request('/telegram')
   assert.equal(tg.status, 200)
@@ -175,7 +175,7 @@ test('um código opaco só pode ser trocado uma vez, expira e nunca é uma sess�
   assert.equal(result.headers.get('cache-control'), 'no-store')
   assert.deepEqual(await result.json(), { name: "João D'Ávila" })
   const header = result.headers.get('set-cookie')
-  for (const attr of ['Secure', 'HttpOnly', 'SameSite=Strict', 'Path=/api/telegram', 'Max-Age=43200']) {
+  for (const attr of ['Secure', 'HttpOnly', 'SameSite=Strict', 'Path=/', 'Max-Age=43200']) {
     assert.ok(header.split('; ').includes(attr), attr)
   }
   assert.doesNotMatch(header, /Domain=/i)
@@ -201,7 +201,10 @@ test('um código opaco só pode ser trocado uma vez, expira e nunca é uma sess�
 test('o jogador do callback sem username entra no mesmo ranking web, com desempate e run idempotente', async t => {
   const { request, launch, directory } = await fixture(t)
   const browser = { name: 'Web', score: 18, skin: 'mago' }
-  assert.equal((await request('/api/scores', browser)).status, 201)
+  assert.equal((await request('/api/scores', browser)).status, 401)
+  const web = await request(session, { code: await launch({ id: 2, first_name: 'Web' }) })
+  const other = { Cookie: web.headers.get('set-cookie').split(';')[0] }
+  assert.equal((await request('/api/scores', { ...browser, run: 'f'.repeat(32) }, other)).status, 201)
   const entry = { run: 'a'.repeat(32), score: 18, skin: 'taxi' }
   assert.equal((await request(scores, entry)).status, 401)
   const result = await request(session, { code: await launch() })
@@ -219,9 +222,9 @@ test('o jogador do callback sem username entra no mesmo ranking web, com desempa
   assert.deepEqual(await retry.json(), await first.json())
   assert.equal((await request(scores, { ...entry, score: 22 }, auth)).status, 409)
   assert.equal((await request(scores, { ...entry, skin: 'hugo' }, auth)).status, 409)
-  assert.equal((await request('/api/scores', { ...browser, run: entry.run })).status, 409)
+  assert.equal((await request('/api/scores', { ...browser, run: entry.run }, other)).status, 409)
   assert.equal((await request(scores, { ...entry, run: 'b'.repeat(32), score: 22, skin: 'mit' }, auth)).status, 201)
-  for (let i = 0; i < 10; i++) await request('/api/scores', { name: 'Visitante', score: i })
+  for (let i = 0; i < 10; i++) await request('/api/scores', { run: String(i).padStart(32, '0'), score: i }, other)
   const data = await (await request('/api/scores')).json()
   assert.equal(data.scores.length, 10)
   assert.deepEqual(data.scores.slice(0, 3), [
@@ -286,7 +289,7 @@ test('um webhook distingue comandos de jogos e Mini Apps, e callbacks usam o nom
   const mountedSession = '/games/hugatto' + session
   const result = await request(mountedSession, { code: await launch() })
   assert.equal(result.status, 200)
-  assert.match(result.headers.get('set-cookie'), /Path=\/games\/hugatto\/api\/telegram;/)
+  assert.match(result.headers.get('set-cookie'), /Path=\/games\/hugatto\/;/)
   const Cookie = result.headers.get('set-cookie').split(';')[0]
   assert.equal((await request('/games/hugatto' + scores, { score: 1, run: 'c'.repeat(32) }, { Cookie })).status, 201)
   const legacy = await (await request('/api/scores')).json()

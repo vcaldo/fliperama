@@ -84,6 +84,7 @@ export async function fixture({ withVestiario = false, ...override } = {}) {
   await restart()
   return {
     api, request, update, launch, login, calls, auth, forwarded, directory, restart,
+    get vest() { return override.TELEGRAM_REMOTE_GAMES?.split('=')[1] },
     get host() { return host },
     get shared() { return shared },
     advance(ms) { time += ms },

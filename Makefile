@@ -13,6 +13,7 @@ DEV_COMPOSE := docker compose --env-file .env.example -f compose.yaml -f compose
 
 dev-up:
 	@$(DEV_COMPOSE) up -d --build --wait
+	@$(DEV_COMPOSE) ps --format "{{if .Label \"fliperama.title\"}}{{.Label \"fliperama.title\"}}  http://{{(index .Publishers 0).URL}}:{{(index .Publishers 0).PublishedPort}}{{.Label \"fliperama.path\"}}{{end}}"
 
 dev-status:
 	@$(DEV_COMPOSE) ps --all

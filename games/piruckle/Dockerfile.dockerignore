@@ -1,10 +1,13 @@
 **
 !package.json
 !package-lock.json
+!server/access.js
+!server/public/**
 !server/http.js
 !server/static.js
 !server/telegram.js
 !server/telegram-store.js
+!games/piruckle/game.html
 !games/piruckle/*.js
 !games/piruckle/public/**
 !games/piruckle/dictionary/*.js

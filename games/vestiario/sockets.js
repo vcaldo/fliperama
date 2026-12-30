@@ -30,11 +30,11 @@ export function roomSockets({ telegram, rooms }) {
   }, HEARTBEAT_MS)
   heartbeat.unref()
 
-  function accept(socket, { user_id, name }) {
+  function accept(socket, { user_id, name, expired }) {
     socket.alive = true
     let received = 0
     let second = 0
-    const seat = rooms.connect({ id: String(user_id), name }, {
+    const seat = rooms.connect({ id: String(user_id), name, expired }, {
       send(message) {
         if (socket.readyState !== socket.OPEN) return
         // The next snapshot replaces this one, so a slow phone never piles them up.
@@ -49,7 +49,7 @@ export function roomSockets({ telegram, rooms }) {
     socket.on('message', (data, binary) => {
       const time = Math.floor(performance.now() / 1000)
       if (time !== second) [second, received] = [time, 0]
-      if (binary || ++received > MAX_MESSAGES) return socket.close(1008)
+      if (expired?.() || binary || ++received > MAX_MESSAGES) return socket.close(1008)
       let message
       try {
         message = JSON.parse(data)

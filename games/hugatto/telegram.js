@@ -1,19 +1,20 @@
 import { json, readJson } from '../../server/http.js'
-import { SESSION_SECONDS } from '../../server/telegram-store.js'
+import { gameAccess } from '../../server/access.js'
 import { gameOrigins, telegramName } from '../../server/telegram.js'
 
 export { telegramName }
 
-const COOKIE = '__Secure-hugatto'
 const REOPEN = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
 
 export function hugattoTelegram({ mount, env, config, sessions, board }) {
-  const { origin, allows } = gameOrigins('hugatto', env.HUGATTO_ORIGIN || config.origin)
+  const { origin, allows } = gameOrigins('hugatto', env.HUGATTO_ORIGIN || config?.origin || 'https://hugatto.fliperama.fun')
   const gameShortName = env.HUGATTO_TELEGRAM_GAME_SHORT_NAME || env.TELEGRAM_GAME_SHORT_NAME || 'hugatto'
   if (!/^\w+$/.test(gameShortName)) throw new Error('Nome curto do Hugatto inválido.')
 
+  const access = gameAccess(env, 'hugatto', sessions, allows)
   return {
-    entry: {
+    access,
+    entry: sessions && {
       command: 'hugatto',
       gameShortName,
       launch(from) {
@@ -23,26 +24,16 @@ export function hugattoTelegram({ mount, env, config, sessions, board }) {
       },
     },
     async handle(req, res, path, prefix) {
-      const session = path === '/api/telegram/session'
-      if (req.method !== 'POST' && !(session && req.method === 'GET')) {
-        res.setHeader('Allow', session ? 'GET, POST' : 'POST')
+      if (path === '/api/telegram/session') return access.session(req, res, prefix)
+      if (req.method !== 'POST') {
+        res.setHeader('Allow', 'POST')
         return json(res, 405, { error: 'Método inválido.' })
       }
-      if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
-      const body = req.method === 'POST' && await readJson(req, res)
-      if (req.method === 'POST' && !body) return
-      if (session && body) {
-        const result = sessions.exchange(body.code)
-        if (!result) return json(res, 401, { error: REOPEN })
-        res.setHeader('Set-Cookie', `${COOKIE}=${result.cookie}; Path=${prefix}/api/telegram; Max-Age=${SESSION_SECONDS}; HttpOnly; Secure; SameSite=Strict`)
-        return json(res, 200, { name: result.name })
-      }
-      const cookie = req.headers.cookie?.split(';').map(part => part.trim())
-        .find(part => part.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1)
-      const player = sessions.session(cookie)
+      if (!access.sameOrigin(req)) return json(res, 403, { error: 'Origem inválida.' })
+      const player = access.player(req)
       if (!player) return json(res, 401, { error: REOPEN })
-      if (session) return json(res, 200, { name: player.name })
-      board.submit(res, body, player.name)
+      const body = await readJson(req, res)
+      if (body) board.submit(res, body, player.name)
     },
   }
 }

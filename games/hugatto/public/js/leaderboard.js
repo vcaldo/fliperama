@@ -1,6 +1,6 @@
 import { playerName, validScore, TOP } from './score-rules.js'
 import { skinById } from './skins.js'
-import { api, reopen, viaTelegram } from './telegram.js'
+import { api, reopen } from './telegram.js'
 
 const get = id => document.getElementById(id)
 const dialog = get('ranking')
@@ -16,15 +16,14 @@ async function request(entry) {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), 5000)
   try {
-    const authenticated = viaTelegram && !!entry
-    const response = await fetch(new URL(authenticated ? 'telegram/scores' : 'scores', api), {
+    const response = await fetch(new URL(entry ? 'telegram/scores' : 'scores', api), {
       signal: controller.signal,
       method: entry ? 'POST' : 'GET',
       headers: entry ? { 'Content-Type': 'application/json' } : {},
       body: entry && JSON.stringify(entry),
       keepalive: !!entry,
     })
-    if (authenticated && response.status === 401) throw new Error(reopen)
+    if (response.status === 401) throw new Error(reopen)
     if (!response.ok) throw new Error('Placar indisponível')
     const data = await response.json()
     if (!Array.isArray(data?.scores) || data.scores.length > TOP ||
@@ -96,11 +95,10 @@ async function send(entry) {
   }
 }
 
-export function saveResult(name, score, skin) {
+export function saveResult(score, skin) {
   const bytes = crypto.getRandomValues(new Uint8Array(16))
   const run = Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('')
   currentRun = { score, run, skin }
-  if (!viaTelegram) currentRun.name = name
   savedId = null
   send(currentRun)
 }

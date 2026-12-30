@@ -1,17 +1,50 @@
 # Local only. Compose automatically includes this file without explicit -f.
+x-dev: &dev
+  NODE_ENV: development
+  FLIPERAMA_DEV: "1"
+
 services:
   bot:
+    environment: *dev
     ports:
       - "127.0.0.1:${BOT_PORT:-8180}:8080"
   hugatto:
+    environment: *dev
+    labels:
+      fliperama.title: Hugatto
+      fliperama.path: /games/hugatto/
     ports:
       - "127.0.0.1:${HUGATTO_PORT:-${FLIPERAMA_PORT:-8181}}:8080"
   piruckle:
+    environment: *dev
+    labels:
+      fliperama.title: Piruckle
+      fliperama.path: /games/piruckle/
     ports:
       - "127.0.0.1:${PIRUCKLE_PORT:-8182}:8080"
   vestiario:
+    environment: *dev
+    labels:
+      fliperama.title: Um Dia no Vestiário
+      fliperama.path: /games/vestiario/
     ports:
       - "127.0.0.1:${VESTIARIO_PORT:-8183}:8080"
   tabelinha:
+    environment: *dev
+    labels:
+      fliperama.title: Tabelinha
+      fliperama.path: /games/frisbee/
     ports:
       - "127.0.0.1:${TABELINHA_PORT:-8184}:8080"
+
+volumes:
+  bot:
+    name: ${COMPOSE_PROJECT_NAME}_dev_bot
+  hugatto:
+    name: ${COMPOSE_PROJECT_NAME}_dev_hugatto
+  piruckle:
+    name: ${COMPOSE_PROJECT_NAME}_dev_piruckle
+  vestiario:
+    name: ${COMPOSE_PROJECT_NAME}_dev_vestiario
+  tabelinha:
+    name: ${COMPOSE_PROJECT_NAME}_dev_tabelinha

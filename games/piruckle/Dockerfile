@@ -19,7 +19,8 @@ RUN apk add --no-cache libhunspell && \
     mkdir /data && chown node:node /data
 COPY --from=dictionaries /usr/share/hunspell/ /usr/share/hunspell/
 COPY --from=dictionaries /build/dictionary/*.node /build/dictionary/*.txt ./games/piruckle/dictionary/
-COPY server/http.js server/static.js server/telegram.js server/telegram-store.js ./server/
+COPY server/public/ ./server/public/
+COPY server/access.js server/http.js server/static.js server/telegram.js server/telegram-store.js ./server/
 COPY games/piruckle/ ./games/piruckle/
 USER node
 EXPOSE 8080

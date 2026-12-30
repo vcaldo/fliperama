@@ -1,9 +1,8 @@
 import { json, readJson } from '../../server/http.js'
-import { SESSION_SECONDS } from '../../server/telegram-store.js'
+import { gameAccess } from '../../server/access.js'
 import { gameOrigins } from '../../server/telegram.js'
 import { MAX_NAME, playerName } from './public/js/score-rules.js'
 
-const COOKIE = '__Secure-vestiario'
 const REOPEN = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
 const graphemes = new Intl.Segmenter('pt', { granularity: 'grapheme' })
 
@@ -27,19 +26,15 @@ export function telegramName({ first_name, last_name, username }) {
 }
 
 export function vestiarioTelegram({ mount, env, config, sessions, board }) {
-  const { origin, hosts, allows } = gameOrigins('vestiario', env.VESTIARIO_ORIGIN || config.origin)
+  const { origin, hosts, allows } = gameOrigins('vestiario', env.VESTIARIO_ORIGIN || config?.origin || 'https://vestiario.fliperama.fun')
 
-  function account(req) {
-    const cookie = req.headers.cookie?.split(';').map(part => part.trim())
-      .find(part => part.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1)
-    return sessions.session(cookie)
-  }
+  const access = gameAccess(env, 'vestiario', sessions, allows)
 
   return {
-    hosts,
+    hosts, access,
     // WebSockets skip CORS, so a missing or foreign Origin is refused before the cookie counts.
-    player: req => req.headers.origin && allows(req) ? account(req) : undefined,
-    entry: {
+    player: req => req.headers.origin && access.sameOrigin(req) ? access.player(req) : undefined,
+    entry: sessions && {
       // The Fliperama bot forwards by this name. It must match the one in BotFather.
       command: 'vestiario',
       gameShortName: 'vestiario',
@@ -50,26 +45,18 @@ export function vestiarioTelegram({ mount, env, config, sessions, board }) {
       },
     },
     async handle(req, res, path, prefix) {
-      const session = path === '/api/telegram/session'
+      if (path === '/api/telegram/session') return access.session(req, res, prefix)
       const duels = path === '/api/telegram/duels'
-      // Only the server records online matches.
       const methods = duels ? ['GET'] : ['GET', 'POST']
       if (!methods.includes(req.method)) {
         res.setHeader('Allow', methods.join(', '))
         return json(res, 405, { error: 'Método inválido.' })
       }
-      if (!allows(req)) return json(res, 403, { error: 'Origem inválida.' })
+      if (!access.sameOrigin(req)) return json(res, 403, { error: 'Origem inválida.' })
+      const player = access.player(req)
+      if (!player) return json(res, 401, { error: REOPEN })
       const body = req.method === 'POST' && await readJson(req, res)
       if (req.method === 'POST' && !body) return
-      if (session && body) {
-        const result = sessions.exchange(body.code)
-        if (!result) return json(res, 401, { error: REOPEN })
-        res.setHeader('Set-Cookie', `${COOKIE}=${result.cookie}; Path=${prefix}/api/telegram; Max-Age=${SESSION_SECONDS}; HttpOnly; Secure; SameSite=Strict`)
-        return json(res, 200, { name: result.name })
-      }
-      const player = account(req)
-      if (!player) return json(res, 401, { error: REOPEN })
-      if (session) return json(res, 200, { name: player.name })
       if (duels) return board.ownDuels(res, player.user_id)
       if (!body) return board.own(res, player.user_id)
       board.submit(res, body, player.name, player.user_id)

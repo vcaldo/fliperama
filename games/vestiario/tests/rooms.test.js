@@ -29,7 +29,7 @@ function arena({ save } = {}) {
       count: t => inbox.filter(m => m.t === t).length,
       send: (t, data) => me.seat.receive({ t, ...data }),
       connect() {
-        me.seat = rooms.connect({ id: 'id-' + name, name }, {
+        me.seat = rooms.connect({ id: 'id-' + name, name, expired: () => me.expired }, {
           send: message => inbox.push(structuredClone(message)), replaced: () => me.replaced++,
         })
         return me
@@ -297,6 +297,22 @@ for (const [label, delay, jitter] of [['rede local', 2, 0], ['4G', 60, 25], ['re
     assert.ok(Math.abs(sides[0].guess.tick - ana.last('s').n) < 120)
   })
 }
+
+test('a sessão expirada não aceita comandos no WebSocket já aberto nem grava o duelo', async t => {
+  const game = await fixture(t)
+  const address = game.address().replace('http', 'ws') + mount + '/api/telegram/rooms'
+  const headers = { ...await game.login(), Origin: config.VESTIARIO_ORIGIN }
+  const socket = new WebSocket(address, { headers })
+  await once(socket, 'message')
+  game.advance(12 * 60 * 60 * 1000)
+  socket.send(JSON.stringify({ t: 'create', ...still }))
+  assert.equal((await once(socket, 'close'))[0], 1008)
+  const { duel, saved } = arena()
+  const [ana, beto] = duel()
+  ana.expired = true
+  beto.send('leave')
+  assert.deepEqual(saved, [])
+})
 
 test('servidor real: exige sessão e origem, salva o duelo e separa os dois rankings', async t => {
   const game = await fixture(t)

@@ -15,7 +15,7 @@ class Rehearsal(Rollout):
     def compose(self, *args):
         return docker("compose", "-p", self.project, "--project-directory", str(self.root),
                       "--env-file", str(self.rev / ".env"), "-f", str(self.rev / "compose.yaml"),
-                      "-f", str(self.rev / "compose.prod.yaml"), "-f", "compose.override.yaml",
+                      "-f", str(self.rev / "compose.prod.yaml"),
                       "-f", str(self.root / "test.yaml"), "-f", str(self.rev / "images.json"), *args)
 
     def verify_model(self, model):
@@ -58,8 +58,9 @@ def rehearse(bundle, root):
     require((root / ".env").stat().st_mode & 0o777 == 0o600, "Ambiente do ensaio exposto")
     overrides = "services:\n  caddy:\n    ports: !override ['127.0.0.1:0:80']\n"
     for name in bundle["pin"]["images"]:
+        overrides += f"  {name}:\n    ports: ['127.0.0.1:0:8080']\n"
         if name != "piruckle":
-            overrides += (f"  {name}:\n    environment:\n      NODE_OPTIONS: --import=/mock.mjs\n"
+            overrides += ("    environment:\n      NODE_OPTIONS: --import=/mock.mjs\n"
                           "    volumes: ['./mock.mjs:/mock.mjs:ro']\n")
     overrides += "volumes:\n"
     for key in ("caddy_data", "caddy_config"):

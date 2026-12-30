@@ -139,7 +139,18 @@ function play(db, day, player, entry) {
   return state
 }
 
-export function openGame({ directory, source, known, timeZone = DEFAULT_ZONE, now = Date.now }) {
+function localChallenge(db, day) {
+  // One synthetic message per calendar day. No source chat or native dictionary.
+  const id = Date.parse(day) / 86400000
+  const letter = n => String.fromCharCode(97 + Math.floor(n) % 26)
+  const word = 'zu' + letter(id / 676) + 'p' + letter(id / 26) + 'x' + letter(id)
+  collect(db, { user: 1, chat: -1 }, token => token !== word, {
+    user_id: 1, chat_id: -1, chat_type: 'group', message_id: id, date: id * 86400,
+    text: 'A palavra de hoje é ' + word + '!',
+  })
+}
+
+export function openGame({ directory, source, known, local = false, timeZone = DEFAULT_ZONE, now = Date.now }) {
   const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone })
   const today = () => calendar.format(now())
   mkdirSync(directory, { recursive: true })
@@ -160,7 +171,11 @@ export function openGame({ directory, source, known, timeZone = DEFAULT_ZONE, no
       return transaction(db, () => messages.filter(message => collect(db, source, known, message)).length)
     },
     game(player, entry) {
-      const state = transaction(db, () => play(db, today(), player, entry))
+      const state = transaction(db, () => {
+        const day = today()
+        if (local) localChallenge(db, day)
+        return play(db, day, player, entry)
+      })
       return { ...state, timeZone, name: player.name }
     },
     ranking(player) {

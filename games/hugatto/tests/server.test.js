@@ -6,12 +6,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import sqlite from 'node-sqlite3-wasm'
-import { MAX_NAME, MAX_SCORE } from '../public/js/score-rules.js'
+import { MAX_SCORE } from '../public/js/score-rules.js'
 import { SKINS } from '../public/js/skins.js'
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'hugatto-'))
-  const directory = join(root, 'data')
+  const directory = join(root, 'dev')
   let child
   async function stop() {
     if (!child || child.exitCode !== null || child.signalCode !== null) return
@@ -27,7 +27,7 @@ async function fixture(t) {
     await stop()
     child = spawn(process.execPath, ['server/server.js'], {
       windowsHide: true,
-      env: { ...process.env, HOST: '127.0.0.1', PORT: '0', HUGATTO_DATA_DIR: directory },
+      env: { ...process.env, HOST: '127.0.0.1', PORT: '0', FLIPERAMA_SERVICE: 'hugatto', FLIPERAMA_DATA_DIR: root, FLIPERAMA_DEV: '1', NODE_ENV: 'development' },
     })
     const [line] = await once(child.stdout, 'data', { signal: AbortSignal.timeout(8000) })
     const url = new URL('/api/scores', line.toString().match(/http:\/\/\S+/)[0])
@@ -36,7 +36,7 @@ async function fixture(t) {
       post: (entry, headers = {}) => fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
-        body: typeof entry === 'string' ? entry : JSON.stringify(entry),
+        body: typeof entry === 'string' ? entry : JSON.stringify({ run: crypto.randomUUID().replaceAll('-', ''), ...entry }),
       }),
       url,
     }
@@ -54,8 +54,8 @@ test('dois clientes compartilham um top 10 ordenado, inclusive após trocar o pr
   const tie = await client.post({ name: "  Joa\u0303o   D'Ávila  ", score: 30 })
   const { scores } = await tie.json()
   assert.deepEqual(scores.map(row => row.score), [30, 30, 23, 18, 14, 12, 11, 9, 8, 6])
-  assert.equal(scores[0].name, 'Piloto 30')
-  assert.equal(scores[1].name, "João D'Ávila")
+  assert.equal(scores[0].name, 'dev')
+  assert.equal(scores[1].name, 'dev')
   assert.ok((await stat(join(directory, 'scores.sqlite'))).size > 0)
   const second = await start()
   const response = await second.get()
@@ -99,7 +99,7 @@ test('migração preserva partidas antigas e guarda o Hugo de cada voo, inclusiv
     const saved = await post(entry)
     assert.equal(saved.status, 201)
     const data = await saved.json()
-    assert.deepEqual(data.scores[1], { id: i + 11, name: 'André', score: i, skin })
+    assert.deepEqual(data.scores[1], { id: i + 11, name: 'dev', score: i, skin })
     assert.deepEqual(await (await post(entry)).json(), data)
     assert.equal((await post({ ...entry, skin: SKINS[(i + 1) % SKINS.length].id })).status, 409)
   }
@@ -114,10 +114,9 @@ test('a API rejeita dados inválidos, corpos grandes e métodos indevidos sem gr
   const { start } = await fixture(t)
   const { url, post, get } = await start()
   const ok = { name: 'Léo', score: 6 }
-  const names = [undefined, null, false, 2, [], '', '   ', '<Ana>', '!!!', 'José\n', 'A\u202eB', 'a'.repeat(MAX_NAME + 1)]
   const scores = [undefined, null, false, {}, [], '7', -1, 0.1, MAX_SCORE + 1, Number.MAX_SAFE_INTEGER + 1]
   for (const entry of [
-    ...names.map(name => ({ ...ok, name })), ...scores.map(score => ({ ...ok, score })),
+    ...scores.map(score => ({ ...ok, score })),
     { ...ok, run: ['a'.repeat(32)] }, { ...ok, run: '' }, '{', 'null', '[]',
   ]) {
     const response = await post(entry)
@@ -144,7 +143,7 @@ test('jogo e áudio continuam disponíveis mesmo sem acesso ao armazenamento pri
     assert.ok(response.headers.get('content-security-policy').includes("default-src 'self'"))
     if (path.endsWith('.mp3')) assert.equal(response.headers.get('content-type'), 'audio/mpeg')
     const cached = await fetch(asset, { headers: { 'If-None-Match': response.headers.get('etag') } })
-    assert.equal(cached.status, 304, path)
+    assert.equal(cached.status, path === '/' ? 200 : 304, path)
   }
   for (const path of ['/server/server.js', '/data/scores.sqlite', '/package.json', '/..%2fserver%2fserver.js',
     '/games/hugatto/leaderboard.js', '/games/hugatto/docs/arte.md', '/games/hugatto/public/index.html']) {

@@ -2,7 +2,7 @@
 
 **[Jogar Um Dia no Vestiário no Telegram](https://t.me/fliperamagamesbot?game=vestiario)**
 
-No [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/vestiario` e toque em **Jogar**. Em grupos, use `/vestiario@fliperamagamesbot`. O jogo só abre pelo Telegram. O endereço web mostra apenas o caminho para o bot.
+No [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/vestiario` e toque em **Jogar**. Em grupos, use `/vestiario@fliperamagamesbot`. Em produção, o endereço direto sem sessão mostra **Abrir no Telegram**.
 
 Futebol de cabeça contra a máquina, em **Jogar offline**, ou contra outra pessoa, em **Jogar multiplayer**. Faça mais gols antes de o relógio zerar. No empate, o gol de ouro decide em até 30 segundos.
 
@@ -38,16 +38,11 @@ As preferências ficam em `localStorage`, na chave `vestiario.prefs.2`.
 
 ## Desenvolver
 
-O Vestiário tem [servidor próprio](server.js) e não aparece no endereço do Hugatto. Da raiz do Fliperama:
+Na raiz, rode `npm ci` e `npm start`. Abra [Um Dia no Vestiário](http://127.0.0.1:4173/games/vestiario/), escolha **Jogar offline** e confira `dev` na preparação. Termine a partida e veja a posição em **Artilheiros**. O [servidor próprio](server.js) também pode ser iniciado com `npm run start:vestiario` na [porta 4175](http://127.0.0.1:4175/games/vestiario/).
 
-```sh
-npm ci
-npm run start:vestiario
-```
+O modo local usa uma única identidade. Para testar o multiplayer com duas contas simuladas, rode `npm run preview:vestiario` e abra os dois endereços que ele mostra.
 
-A [página local](http://127.0.0.1:4175/games/vestiario/) mostra só o convite para o Telegram, porque a partida exige uma sessão aberta pelo bot. Para jogar no computador sem o Telegram, inclusive o multiplayer com duas janelas, rode `npm run preview:vestiario` e abra os dois endereços que ele mostra. Os testes de navegador simulam essa sessão e percorrem o jogo inteiro.
-
-Com Docker, rode `make dev-up` na raiz e abra [o convite do Vestiário](http://127.0.0.1:8183/games/vestiario/). Confira [a saúde](http://127.0.0.1:8183/healthz) e `make dev-logs SERVICE=vestiario`. Para validar a sessão e o ranking, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+Com Docker, rode `make dev-up` na raiz e abra [o Vestiário como `dev`](http://127.0.0.1:8183/games/vestiario/). Confira [a saúde](http://127.0.0.1:8183/healthz) e `make dev-logs SERVICE=vestiario`. Para validar a sessão e o ranking, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
 
 | Arquivo | Responsabilidade |
 | --- | --- |
@@ -68,5 +63,5 @@ Com Docker, rode `make dev-up` na raiz e abra [o convite do Vestiário](http://1
 ```sh
 npm test
 npm run test:browser -- games/vestiario
-npm run verify:vestiario -- http://127.0.0.1:4175
+npm run verify:vestiario -- http://127.0.0.1:4173
 ```

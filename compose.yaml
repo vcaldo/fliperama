@@ -22,6 +22,7 @@ x-service: &service
     driver: local
 
 x-telegram: &telegram
+  FLIPERAMA_DEV: "0"
   TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
   TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-fliperamagamesbot}
   TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-}
@@ -65,6 +66,7 @@ services:
       dockerfile: games/piruckle/Dockerfile
     environment:
       <<: *piruckle
+      FLIPERAMA_DEV: "0"
       TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-fliperamagamesbot}
       PIRUCKLE_TIMEZONE: ${PIRUCKLE_TIMEZONE:-America/Sao_Paulo}
     volumes: [piruckle:/data]

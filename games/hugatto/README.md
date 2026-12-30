@@ -1,16 +1,16 @@
 # Hugatto
 
-**[Jogar Hugatto](https://hugatto.fliperama.fun/games/hugatto/)**
+**[Jogar Hugatto](https://t.me/fliperamagamesbot?game=hugatto)**
 
-No [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e toque em **Jogar**. Em grupos, use `/hugatto@fliperamagamesbot`. O Telegram e a página web compartilham o mesmo jogo e as mesmas 10 melhores partidas.
+No [@fliperamagamesbot](https://t.me/fliperamagamesbot), envie `/hugatto` e toque em **Jogar**. Em grupos, use `/hugatto@fliperamagamesbot`. Em produção, o [endereço direto](https://hugatto.fliperama.fun/games/hugatto/) sem sessão mostra **Abrir no Telegram**.
 
 Escolha o Hugo e passe entre as torres. Cada par ultrapassado por inteiro vale um ponto. A cada cinco pontos, você sobe um nível. Bater em uma torre ou no chão encerra a partida e toca o **Hello Moto** se o som estiver ligado.
 
 | Ação | Controle |
 | --- | --- |
-| Identificar a partida | No navegador, digite um apelido ou deixe em branco para jogar como **Visitante**. Pelo Telegram, confira na tela inicial o nome da sua conta que aparecerá no ranking público. |
+| Identificar a partida | Confira na tela inicial o nome da sua conta que aparecerá no ranking público. |
 | Escolher o Hugo | Clique ou toque no personagem para ver os 11 trajes e a opção **Sortear**. As setas da tela e as teclas ← e → também trocam o traje. |
-| Decolar | Use **Jogar**, clique ou toque no céu, ou aperte **Espaço**. No campo de nome, **Enter** decola e **Esc** sai da edição. |
+| Decolar | Use **Jogar**, clique ou toque no céu, ou aperte **Espaço**. |
 | Ganhar altura | A cada clique, toque ou **Espaço**, o Hugo sobe. Solte e repita para outro impulso. |
 | Pausar e continuar | Use o botão de pausa, **P** ou **Esc**. Mudar de aba ou sair da janela pausa o voo. |
 | Ligar ou desligar o som | Use o botão de som ou **M**. O botão de tela cheia aparece em navegadores compatíveis. |
@@ -41,17 +41,17 @@ O servidor guarda cada partida concluída, inclusive com zero pontos. O ranking 
 
 O resultado mostra o Hugo usado naquele voo. No ranking, a miniatura do personagem aparece ao lado do nome da pessoa. Trocar de traje não altera partidas anteriores. A API aceita o campo `skin` com um dos [identificadores de traje](public/js/skins.js). Partidas antigas sem essa informação continuam legíveis e não recebem uma miniatura inventada.
 
-O nome deve começar com letra ou número e pode ter até 20 caracteres. Aceita acentos, espaços, ponto, apóstrofo, hífen e sublinhado. O servidor só aceita pontuações inteiras de 0 a 99.999. A sessão do Telegram autentica a origem do nome. O navegador continua aceitando apelidos livres, então podem aparecer nomes iguais. Nos dois casos, a pontuação é calculada no cliente.
+O nome deve começar com letra ou número e pode ter até 20 caracteres. Aceita acentos, espaços, ponto, apóstrofo, hífen e sublinhado. O servidor só aceita pontuações inteiras de 0 a 99.999. A sessão do Telegram autentica a origem do nome. Contas com nomes iguais podem aparecer no placar. A pontuação é calculada no cliente.
 
-O nome do Telegram vem de quem tocou em **Jogar**, mesmo quando outra pessoa pediu o jogo no grupo. O Hugatto combina nome e sobrenome, adapta os caracteres e limita o comprimento. Se o nome for inutilizável, usa o usuário sem `@` ou, na falta dele, **Jogador Telegram**. O apelido salvo no navegador fica preservado. Se a sessão expirar, abra o jogo de novo pelo botão do Telegram.
+O nome do Telegram vem de quem tocou em **Jogar**, mesmo quando outra pessoa pediu o jogo no grupo. O Hugatto combina nome e sobrenome, adapta os caracteres e limita o comprimento. Se o nome for inutilizável, usa o usuário sem `@` ou, na falta dele, **Jogador Telegram**. O jogo ignora apelidos antigos do navegador. Se a sessão expirar, abra o jogo de novo pelo botão do Telegram.
 
-Se a conexão falhar, você pode tentar enviar novamente na tela de resultado ou seguir jogando. A repetição do envio da mesma partida não duplica o registro. Sair dessa tela descarta a opção de reenviar. As preferências de som, traje, nome e o recorde do dispositivo ficam em `localStorage` nas chaves `hugatto.som`, `hugatto.hugo`, `hugatto.nome` e `hugatto.recorde`. Se o navegador bloquear esse armazenamento, as preferências duram até recarregar a página. O ranking continua compartilhado.
+Se a conexão falhar, você pode tentar enviar novamente na tela de resultado ou seguir jogando. A repetição do envio da mesma partida não duplica o registro. Sair dessa tela descarta a opção de reenviar. As preferências de som, traje e o recorde do dispositivo ficam em `localStorage` nas chaves `hugatto.som`, `hugatto.hugo` e `hugatto.recorde`. Se o navegador bloquear esse armazenamento, as preferências duram até recarregar a página. O ranking continua compartilhado.
 
 ## Desenvolver
 
-Na raiz, rode `make dev-up` e abra [Hugatto no Docker](http://127.0.0.1:8181/games/hugatto/). Jogue e envie uma pontuação pelo navegador. Confira [a saúde](http://127.0.0.1:8181/healthz) e `make dev-logs SERVICE=hugatto`. Para validar também a sessão do Telegram, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+Na raiz, rode `make dev-up` e abra [Hugatto no Docker](http://127.0.0.1:8181/games/hugatto/). Jogue como `dev` e confira a pontuação no ranking local. Confira [a saúde](http://127.0.0.1:8181/healthz) e `make dev-logs SERVICE=hugatto`. Para validar também a sessão do Telegram, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
 
-Siga a [configuração local do Fliperama](../../README.md#executar-localmente) e abra [o jogo](http://127.0.0.1:4173/games/hugatto/). O [módulo do Hugatto](index.js) serve a interface e o [placar](leaderboard.js). O primeiro acesso à API do placar cria `scores.sqlite` no diretório de dados. Use `HUGATTO_DATA_DIR` para configurar um diretório próprio para o placar quando rodar pelo Node.
+Com `npm start` na raiz, abra [o jogo](http://127.0.0.1:4173/games/hugatto/). O [módulo do Hugatto](index.js) serve a interface e o [placar](leaderboard.js). O primeiro acesso à API do placar cria `scores.sqlite` no diretório de dados. Em desenvolvimento, o placar fica em `data/dev/scores.sqlite` por padrão. O diretório legado `HUGATTO_DATA_DIR` só se aplica fora desse modo.
 
 O lançamento no Telegram usa a Gaming Platform. A configuração do jogo, as sessões e o checklist manual estão no [guia do Hugatto no Telegram](docs/telegram.md).
 

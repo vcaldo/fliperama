@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/scores', route => route.fulfill({ json: { scores: [] } }))
 })
 
-test('Telegram limpa o código, mostra o nome público e preserva o apelido web', async ({ page }) => {
+test('Telegram limpa o código, mostra o nome público e ignora o apelido web', async ({ page }) => {
   const exchanged = []
   await page.route('**/api/telegram/session', route => {
     if (route.request().method() === 'POST') exchanged.push(route.request().postDataJSON())
@@ -56,8 +56,8 @@ test('Telegram limpa o código, mostra o nome público e preserva o apelido web'
   await page.locator('#home').click()
   await expect(page.locator('#telegram-name')).toHaveText(name)
   await page.goto(mount + '/')
-  await expect(page.locator('#player')).toHaveValue('Apelido web')
-  await expect(page.locator('#telegram-player')).toBeHidden()
+  await expect(page.locator('#player')).toHaveCount(0)
+  await expect(page.locator('#telegram-name')).toHaveText(name)
 })
 
 test('um código inválido ou sessão ausente orienta a reabrir sem entrar como Visitante', async ({ page }) => {
@@ -160,31 +160,4 @@ test('voo pelo Telegram gira sem perder ponto, pausa e reenvia o mesmo run sem n
   await expect(page.locator('#save-status')).toContainText('Salvo!')
   expect(runs[2].run).not.toEqual(runs[0].run)
   expect(publicPosts).toEqual([])
-})
-
-test('teclado virtual reduz a área visível e permite decolar pelo campo web', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 600 })
-  await page.goto(mount + '/')
-  await state(page, 'menu')
-  await page.locator('#player').fill('Piloto')
-  await page.evaluate(() => {
-    Object.defineProperties(visualViewport, {
-      height: { value: 232, configurable: true },
-      offsetTop: { value: 64, configurable: true },
-    })
-    visualViewport.dispatchEvent(new Event('resize'))
-  })
-  await tick(page, 100)
-  await expect(page.locator('#game')).toHaveCSS('height', '232px')
-  await inside(page, ['#player', '#play'])
-  await page.keyboard.press('Enter')
-  await state(page, 'playing')
-  await page.evaluate(() => {
-    delete visualViewport.height
-    delete visualViewport.offsetTop
-    visualViewport.dispatchEvent(new Event('resize'))
-  })
-  await tick(page, 100)
-  await expect(page.locator('#game')).toHaveCSS('height', '600px')
-  await state(page, 'playing')
 })

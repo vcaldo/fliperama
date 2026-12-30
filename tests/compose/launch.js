@@ -24,6 +24,12 @@ export async function verifyLaunch(game, value, http) {
   assert.match(page.headers['content-type'] || '', /^text\/html\b/i)
   assert.ok(page.text === readFileSync(root + 'index.html', 'utf8'), game + ' — HTML de outro jogo ou página incompleta')
 
+  assert.ok(page.text.includes('Abra este jogo pelo Telegram') && page.text.includes('https://t.me/fliperamagamesbot?game=' + game))
+  await verifyAssets(game, page, url, http)
+  return { origin: url.origin, code: value.slice(prefix.length) }
+}
+
+export async function verifyAssets(game, page, url, http) {
   const script = page.text.match(/<script\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1]
   const style = page.text.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["']/i)?.[1]
   for (const [file, type] of [[script, /^(text|application)\/javascript\b/i], [style, /^text\/css\b/i]]) {
@@ -36,5 +42,4 @@ export async function verifyLaunch(game, value, http) {
     assert.match(result.headers['content-type'] || '', type, label)
     assert.ok(result.text.trim(), label + ' vazio')
   }
-  return { origin: url.origin, code: value.slice(prefix.length) }
 }

@@ -81,7 +81,6 @@ $('ranking').onclick = $('result-board').onclick = board
 async function save(finished) {
   show('retry', false)
   show('result-bot', !user)
-  if (!user) return text('position', 'Jogue pelo Telegram para entrar no ranking.')
   text('position', 'Consultando sua posição…')
   try {
     const { player } = await submit(finished)
@@ -243,6 +242,7 @@ async function init() {
   show('name', Boolean(user))
   text('name', user ?? '')
   show('open-bot', !user)
+  if (!user) return
   if (!Array.isArray(list) || !list.length) throw new Error('Lista de mensagens vazia.')
   messages = list
   $('start').disabled = false

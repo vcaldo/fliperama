@@ -1,7 +1,6 @@
 import { playerName } from './score-rules.js'
 
 export const api = new URL('../api/', import.meta.url)
-export const viaTelegram = location.pathname === new URL('../telegram', import.meta.url).pathname
 export const reopen = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
 
 // Use the URL only once, before waiting for images or the first frame.

@@ -81,7 +81,7 @@ async function fixture(t, environment = {}) {
     const result = await request(session, { code })
     assert.equal(result.status, 200)
     const cookie = result.headers['set-cookie'][0]
-    assert.match(cookie, /^__Secure-tabelinha=[\w-]{43}; Path=\/api\/telegram; Max-Age=43200; HttpOnly; Secure; SameSite=Strict$/)
+    assert.match(cookie, /^__Secure-tabelinha=[\w-]{43}; Path=\/; Max-Age=43200; HttpOnly; Secure; SameSite=Strict$/)
     return { Cookie: cookie.split(';')[0] }
   }
   return { request, update, launch, login, calls, start, advance: ms => { time += ms } }
@@ -91,7 +91,7 @@ test('domínio próprio, pasta local e JSON de falas sem publicar os pacotes pri
   const { request } = await fixture(t)
   const home = await request('/')
   assert.equal(home.status, 200)
-  assert.match(home.text, /Tabelinha no Telegram com Bobeto e Rotário/)
+  assert.match(home.text, /<h1>Tabelinha<\/h1>/)
   assert.match(home.text, /fliperamagamesbot\?game=tabelinha/)
   const shared = { Host: 'localhost:4173' }
   assert.equal((await request('/games/frisbee/', undefined, shared)).text, home.text)

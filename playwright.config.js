@@ -14,11 +14,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: external ? undefined : [{
-    command: 'node server/server.js',
+    command: 'npm start',
     env: { HOST: '127.0.0.1', PORT: '4174', FLIPERAMA_DATA_DIR: 'test-results/board' },
     url: local + '/healthz',
   }, {
-    command: 'node games/vestiario/server.js',
+    command: 'node games/vestiario/server.js --dev',
     env: { HOST: '127.0.0.1', PORT: '4175', FLIPERAMA_DATA_DIR: 'test-results/vestiario' },
     url: 'http://127.0.0.1:4175/healthz',
   }],

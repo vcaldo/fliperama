@@ -3,19 +3,16 @@ import { Renderer } from './renderer.js'
 import { Sound } from './sound.js'
 import { SKINS } from './skins.js'
 import { SCENES, sceneForLevel } from './scenes.js'
-import { MAX_NAME, playerName } from './score-rules.js'
 import { saveResult, setupLeaderboard } from './leaderboard.js'
-import { openTelegram, reopen, viaTelegram } from './telegram.js'
+import { openTelegram, reopen } from './telegram.js'
 
 const get = id => document.getElementById(id)
 const canvas = get('game')
 const app = get('app')
 const gallery = get('gallery')
-const player = get('player')
 const sound = new Sound()
 const images = new Map()
 const backdrops = new Map()
-let activeName
 let noticeUntil = 0
 let screen = 'loading'
 let renderer
@@ -160,19 +157,6 @@ function announceLevel() {
 }
 
 function start() {
-  if (screen === 'menu' && !viaTelegram) {
-    const raw = player.value.trim()
-    const value = raw ? playerName(raw) : 'Visitante'
-    if (!value) {
-      get('name-error').hidden = false
-      player.setAttribute('aria-invalid', 'true')
-      player.focus()
-      return
-    }
-    activeName = value
-    player.value = raw ? value : ''
-    save('nome', player.value)
-  }
   sound.stopHit()
   game = startGame()
   const outfit = SKINS[skin]
@@ -236,7 +220,7 @@ function update(dt, now) {
     hitTime = now
     sound.play('hit')
     show('impact')
-    saveResult(activeName, game.score, SKINS[skin].id)
+    saveResult(game.score, SKINS[skin].id)
   }
 }
 
@@ -278,7 +262,6 @@ function fitViewport() {
     const clipped = Math.abs(view.scale - 1) < .01 && view.height < innerHeight - 1
     root.setProperty('--view-height', clipped ? `${view.height}px` : '100dvh')
     root.setProperty('--view-top', clipped ? `${view.offsetTop}px` : '0px')
-    app.toggleAttribute('data-keyboard', clipped && !viaTelegram && view.height < innerHeight - 80)
   }
   view.addEventListener('resize', sync)
   view.addEventListener('scroll', sync)
@@ -287,15 +270,6 @@ function fitViewport() {
 }
 
 function controls() {
-  if (!viaTelegram) {
-    player.maxLength = MAX_NAME
-    player.value = playerName(read('nome')) || ''
-    get('name-error').textContent = `Use até ${MAX_NAME} caracteres. Comece com letra ou número e evite símbolos.`
-    player.oninput = () => {
-      get('name-error').hidden = true
-      player.removeAttribute('aria-invalid')
-    }
-  }
   get('previous').onclick = () => choose(-1)
   get('next').onclick = () => choose(1)
   get('play').onclick = action
@@ -330,11 +304,6 @@ function controls() {
   })
   document.addEventListener('keydown', event => {
     if (gallery.open || get('ranking').open || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
-    if (event.target === player) {
-      if (event.key === 'Enter' && !event.repeat) action()
-      if (event.key === 'Escape') player.blur()
-      return
-    }
     if (event.code === 'Space' || event.key === ' ') {
       if (event.target instanceof HTMLButtonElement && event.target.matches(':focus-visible')) return
       event.preventDefault()
@@ -374,18 +343,12 @@ function controls() {
 
 async function init() {
   fitViewport()
-  if (viaTelegram) {
-    player.disabled = true
-    player.closest('label').hidden = true
-    get('name-help').hidden = true
-    const name = await openTelegram().catch(() => null)
-    if (!name) {
-      get('loading').textContent = reopen
-      return
-    }
-    get('telegram-name').textContent = name
-    get('telegram-player').hidden = false
+  const name = await openTelegram().catch(() => null)
+  if (!name) {
+    get('loading').textContent = reopen
+    return
   }
+  get('telegram-name').textContent = name
   const menuSceneIndex = Math.floor(Math.random() * SCENES.length)
   const menuScene = SCENES[menuSceneIndex]
   // Wait for the menu panorama while the other scenes load independently.

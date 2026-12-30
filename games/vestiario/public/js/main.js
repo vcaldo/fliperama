@@ -10,7 +10,7 @@ import { Predictor } from './predict.js'
 import { Renderer } from './renderer.js'
 import { ROOM_DURATIONS } from './score-rules.js'
 import { sound } from './sound.js'
-import { invite, openTelegram, reopen, viaTelegram } from './telegram.js'
+import { openTelegram, reopen } from './telegram.js'
 
 const $ = id => document.getElementById(id),
   stage = $('stage')
@@ -535,9 +535,9 @@ function fitViewport() {
 }
 
 async function init() {
-  player = viaTelegram && (await openTelegram().catch(() => null))
+  player = await openTelegram().catch(() => null)
   if (!player) {
-    $('loading-text').textContent = viaTelegram ? reopen : invite
+    $('loading-text').textContent = reopen
     $('open-bot').hidden = false
     return
   }

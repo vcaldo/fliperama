@@ -25,22 +25,25 @@ if (site.protocol === 'https:') {
   assert.ok([301, 302, 307, 308].includes(redirect.status))
 }
 
+const local = site.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(site.hostname)
+const dev = local && (await fetch(site, options())).headers.get('x-fliperama-game') === 'hugatto'
+const entry = dev ? join(root, '..', 'game.html') : join(root, 'index.html')
 let total = 0
 for await (const path of files(root)) {
   const filename = relative(root, path).split(sep).join('/')
   const url = new URL(filename === 'index.html' ? './' : filename, site)
   const response = await fetch(url, options())
   assert.equal(response.status, 200, filename)
-  const local = await readFile(path)
-  assert.ok(local.equals(Buffer.from(await response.arrayBuffer())), 'Arquivo divergente: ' + filename)
+  const expected = await readFile(filename === 'index.html' ? entry : path)
+  assert.ok(expected.equals(Buffer.from(await response.arrayBuffer())), 'Arquivo divergente: ' + filename)
   total++
 }
 const launch = await fetch(new URL('telegram', site), options())
 assert.equal(launch.status, 200, 'Entrada do Telegram')
 assert.match(launch.headers.get('cache-control') || '', /no-store/)
 assert.match(launch.headers.get('content-security-policy') || '', /frame-ancestors 'none'/)
-assert.ok((await readFile(join(root, 'index.html'))).equals(Buffer.from(await launch.arrayBuffer())))
-for (const name of ['Dockerfile', 'compose.yaml', 'README.md', 'server/server.js', 'server/telegram.js',
+assert.ok((await readFile(entry)).equals(Buffer.from(await launch.arrayBuffer())))
+for (const name of ['game.html', 'Dockerfile', 'compose.yaml', 'README.md', 'server/server.js', 'server/telegram.js',
   'games/hugatto/public/index.html', 'games/hugatto/telegram.js', '.env',
   'data/scores.sqlite', 'scores.sqlite', 'data/telegram.sqlite', 'telegram.sqlite', 'package.json']) {
   for (const base of [site, site.origin]) {

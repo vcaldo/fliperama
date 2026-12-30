@@ -54,6 +54,6 @@ test('rejeita redirecionamento, 404, HTML de outro jogo e assets ausentes ou com
       assert.equal(game, 'hugatto')
       assert.ok(!path.includes('#'))
       return path === '/games/hugatto/telegram' ? html : asset
-    }), /main\.js/)
+    }), /access\.js/)
   }
 })

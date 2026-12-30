@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server/server.js",
-    "start:vestiario": "node games/vestiario/server.js",
+    "start": "node server/server.js --dev",
+    "start:vestiario": "node games/vestiario/server.js --dev",
     "preview:vestiario": "node games/vestiario/tests/preview.js",
     "test": "node tests/unit.mjs",
     "test:browser": "playwright test",

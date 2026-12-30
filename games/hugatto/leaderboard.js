@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import sqlite from 'node-sqlite3-wasm'
 import { MAX_NAME, MAX_SCORE, TOP, playerName, validScore } from './public/js/score-rules.js'
 import { skinById } from './public/js/skins.js'
-import { json, readJson } from '../../server/http.js'
+import { json } from '../../server/http.js'
 
 function openBoard(directory) {
   mkdirSync(directory, { recursive: true })
@@ -39,16 +39,16 @@ export function leaderboard(directory) {
     for (const row of scores) if (row.skin === null) delete row.skin
     json(res, status, { id, scores })
   }
-  function submit(res, { score, run, skin }, rawName, requireRun = true) {
+  function submit(res, { score, run, skin }, rawName) {
     const name = playerName(rawName)
     if (!name || !validScore(score)) return json(res, 400, { error: 'Nome ou pontuação inválidos.' })
     if (skin !== undefined && !skinById(skin)) return json(res, 400, { error: 'Hugo inválido.' })
-    if ((requireRun || run !== undefined) && (typeof run !== 'string' || !/^[a-f0-9]{32}$/.test(run))) {
+    if (typeof run !== 'string' || !/^[a-f0-9]{32}$/.test(run)) {
       return json(res, 400, { error: 'Identificador de partida inválido.' })
     }
     // Both entry points share the same unique run and tie-breaking order.
     const result = database().run('INSERT INTO scores(run, name, score, skin) VALUES (?, ?, ?, ?) ON CONFLICT(run) DO NOTHING',
-      [run ?? null, name, score, skin ?? null])
+      [run, name, score, skin ?? null])
     if (result.changes) return standings(res, 201, result.lastInsertRowid)
     const previous = database().get('SELECT id, name, score, skin FROM scores WHERE run = ?', [run])
     if (previous.name !== name || previous.score !== score || previous.skin !== (skin ?? null)) {
@@ -60,13 +60,11 @@ export function leaderboard(directory) {
     close() { db?.close() },
     submit,
     async handle(req, res) {
-      if (!['GET', 'HEAD', 'POST'].includes(req.method)) {
-        res.setHeader('Allow', 'GET, HEAD, POST')
+      if (!['GET', 'HEAD'].includes(req.method)) {
+        res.setHeader('Allow', 'GET, HEAD')
         return json(res, 405, { error: 'Método inválido.' })
       }
-      if (req.method !== 'POST') return standings(res)
-      const entry = await readJson(req, res)
-      if (entry) submit(res, entry, entry.name, false)
+      return standings(res)
     },
   }
 }

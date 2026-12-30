@@ -1,9 +1,6 @@
 import { playerName } from './score-rules.js'
 
 export const api = new URL('../api/', import.meta.url)
-// The bot's link opens /telegram. Any other address only shows the way to the bot.
-export const viaTelegram = location.pathname === new URL('../telegram', import.meta.url).pathname
-export const invite = 'Este jogo só abre pelo Telegram. Envie o cartão do jogo em uma conversa e toque em Jogar.'
 export const reopen = 'Sessão inválida ou expirada. Volte ao Telegram e toque em Jogar.'
 
 // Use the URL only once, before waiting for images or the first frame.

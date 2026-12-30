@@ -17,7 +17,15 @@ Crie o bot com `/newbot` no [BotFather](https://t.me/BotFather) se necessário. 
 | `PIRUCKLE_ORIGIN` | `https://piruckle.fliperama.fun` com abertura em `/games/piruckle/telegram` |
 | `VESTIARIO_ORIGIN` | `https://vestiario.fliperama.fun` com abertura em `/games/vestiario/telegram` |
 
-O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o Hugatto e a Tabelinha continuam disponíveis na web e o bot fica desativado.
+O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o bot fica desativado. Isso não libera partidas em produção.
+
+## Entrada e sessão
+
+Em produção, envie o comando ao [@fliperamagamesbot](https://t.me/fliperamagamesbot) e toque em **Jogar**. Sem sessão, a página pública mostra o nome, **Abra este jogo pelo Telegram** e **Abrir no Telegram** para o jogo escolhido. A [entrada compartilhada](../server/public/js/access.js) remove o fragmento do histórico e troca o código de uso único de 90 segundos por um cookie `HttpOnly`, `Secure` e `SameSite=Strict`. O cookie cobre a página e a API do jogo. Cookies antigos restritos à API podem ser reaproveitados até o vencimento original.
+
+O [servidor](../server/access.js) verifica a sessão antes de servir a partida. Cada jogo também valida suas ações e gravações. A sessão identifica quem tocou no cartão. Não é possível confirmar se o cliente que apresenta o cookie é o Telegram ou um navegador externo. Um código ainda válido também pode ser usado por quem o receber. Nunca divulgue esses dados.
+
+Para desenvolvimento, [abra as URLs locais](../README.md#executar-localmente) impressas por `make dev-up` ou `npm start`. O jogador é `dev` e o bot fica desativado. Use a [Bot API simulada](publicacao.md#ensaio-local-isolado) para testar cartões e sessões separadamente.
 
 ## Jogos em containers próprios
 
