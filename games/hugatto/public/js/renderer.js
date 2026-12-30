@@ -1,6 +1,6 @@
 import { RULES, tilt } from './game.js'
 import { landscape, groundLine, sparkle } from './landscape.js'
-import { sceneForLevel } from './scenes.js'
+import { sceneFrame } from './scenes.js'
 import { tower } from './robots.js'
 
 function showcase(ctx, width, time) {
@@ -28,10 +28,9 @@ function hugo(ctx, sprite, x, y, angle, size) {
 }
 
 export class Renderer {
-  constructor(canvas, rio, scenes, menuScene) {
+  constructor(canvas, scenery, menuScene) {
     this.canvas = canvas
-    this.rio = rio
-    this.scenes = scenes
+    this.scenery = scenery
     this.menuScene = menuScene
     this.ctx = canvas.getContext('2d', { alpha: false })
     this.motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -64,10 +63,7 @@ export class Renderer {
     const reduced = this.motion.matches
     const time = reduced ? 0 : now
     const scroll = game?.distance ?? 0
-    const scene = game ? sceneForLevel(game.level) : this.menuScene
-    const backdrop = this.scenes.get(scene)
-    landscape(ctx, backdrop || this.rio, backdrop ? scene : sceneForLevel(1),
-      width, time, scroll, game && !reduced ? scroll - game.levelStart : 0)
+    landscape(ctx, this.scenery, sceneFrame(game, this.menuScene, reduced), time)
     if (!game) {
       showcase(ctx, width, time)
       groundLine(ctx, width, 0)

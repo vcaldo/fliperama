@@ -63,7 +63,8 @@ test('a tela inicial sorteia um cenário a cada carregamento e mantém a escolha
     window.menuBackdrops = []
     const draw = CanvasRenderingContext2D.prototype.drawImage
     CanvasRenderingContext2D.prototype.drawImage = function (image, ...args) {
-      if (this.canvas.id === 'game' && document.getElementById('app').dataset.screen === 'menu' && image.src) {
+      if (this.canvas.id === 'game' && document.getElementById('app').dataset.screen === 'menu' &&
+          /\/scenes\/[^/]+\.webp$/.test(image.src)) {
         const name = image.src.split('/').pop()
         if (window.menuBackdrops.at(-1) !== name) window.menuBackdrops.push(name)
       }
@@ -74,8 +75,10 @@ test('a tela inicial sorteia um cenário a cada carregamento e mantém a escolha
     await page.evaluate(value => sessionStorage.setItem('menu-random', value), random)
     await page.reload()
     await state(page, 'menu')
-    await tick(page, 100)
-    expect(await page.evaluate(() => window.menuBackdrops)).toEqual([expected])
+    await expect.poll(async () => {
+      await tick(page, 100)
+      return page.evaluate(() => window.menuBackdrops)
+    }).toEqual([expected])
   }
   await page.locator('#play').click()
   await expect(page.locator('#level-badge')).toHaveAttribute('title', 'Rio de Janeiro')
@@ -256,12 +259,29 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro naveg
   // canvas. All input, collisions and score changes still go through the game.
   await page.evaluate(() => {
     Math.random = () => .5
-    window.backgrounds = []
+    window.backgrounds = { sky: [], landmark: [], near: [] }
+    window.seamErrors = []
+    const edges = {}
     const draw = CanvasRenderingContext2D.prototype.drawImage
     CanvasRenderingContext2D.prototype.drawImage = function (image, ...args) {
-      if (this.canvas.id === 'game' && image.src?.includes('/scenes/')) {
-        const id = image.src.split('/').pop().split('.')[0]
-        if (window.backgrounds.at(-1) !== id) window.backgrounds.push(id)
+      if (this.canvas.id === 'game' && image.src?.includes('/scenes/') &&
+          document.getElementById('app').dataset.screen === 'playing') {
+        const [, row, , , x, y, width, height] = args
+        const [name, dir] = image.src.split('/').reverse()
+        const key = dir === 'joins' ? ['sky', 'landmark', 'near'][row / 288] :
+          dir === 'scenes' ? 'landmark' : dir
+        const previous = edges[key]
+        if (x > 0 && (previous?.right !== x || previous.y !== y || previous.height !== height)) {
+          window.seamErrors.push({ name, key, previous, x, y, height })
+        }
+        edges[key] = { right: x + width, y, height }
+        // While crossing a join both neighbours may be drawn. Track the
+        // piece under the centre pixel of each layer in the actual game.
+        if (x <= this.canvas.width / 2 && x + width > this.canvas.width / 2) {
+          const track = window.backgrounds[key]
+          const id = name.split('.')[0]
+          if (track.at(-1) !== id) track.push(id)
+        }
       }
       return draw.call(this, image, ...args)
     }
@@ -296,7 +316,10 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro naveg
     await page.keyboard.press('Space')
   }
   expect(level).toBe(9)
-  expect(await page.evaluate(() => window.backgrounds)).toEqual(scenes.map(scene => scene.id))
+  const route = scenes.slice(0, -1).flatMap(({ id }, i) => [id, id + '--' + scenes[i + 1].id])
+  const backgrounds = await page.evaluate(() => window.backgrounds)
+  for (const track of Object.values(backgrounds)) expect(track.slice(0, route.length)).toEqual(route)
+  expect(await page.evaluate(() => window.seamErrors)).toEqual([])
   await tick(page, 2000)
   await state(page, 'over')
   await expect(page.locator('#points')).toHaveText('40')
@@ -319,7 +342,7 @@ test('uma partida chega ao nível 9, repete os cenários, salva para outro naveg
   await state(page, 'playing')
   await expect(page.locator('#score')).toHaveText('0')
   await expect(page.locator('#level')).toHaveText('Nível 1')
-  expect(await page.evaluate(() => window.backgrounds.at(-1))).toBe('rio')
+  expect(await page.evaluate(() => window.backgrounds.landmark.at(-1))).toBe('rio')
 })
 
 test('erros ao carregar e salvar permitem repetir o envio e continuar jogando', async ({ page }) => {

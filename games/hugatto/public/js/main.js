@@ -12,7 +12,7 @@ const app = get('app')
 const gallery = get('gallery')
 const sound = new Sound()
 const images = new Map()
-const backdrops = new Map()
+const scenery = { scenes: new Map() }
 let noticeUntil = 0
 let screen = 'loading'
 let renderer
@@ -144,6 +144,7 @@ function show(next) {
 }
 
 function announceLevel() {
+  preloadRoute(game.level)
   const label = `Nível ${game.level}`
   const scene = sceneForLevel(game.level).label
   get('level').textContent = label
@@ -341,6 +342,37 @@ function controls() {
   }).observe(canvas)
 }
 
+// A slow backdrop must never block the menu, a level or another layer.
+function loadBackdrop(target, key, file, priority) {
+  const image = new Image()
+  target[key] = null
+  image.fetchPriority = priority
+  image.src = 'assets/' + file
+  image.decode().then(() => {
+    target[key] = image
+    dirty = true
+  }).catch(() => { /* Keep the fallback for this layer. */ })
+}
+
+function preloadScene(scene, priority = 'low') {
+  if (scenery.scenes.has(scene)) return
+  const layers = {}
+  scenery.scenes.set(scene, layers)
+  const file = scene.id + '.webp'
+  loadBackdrop(layers, 'landmark', 'scenes/' + file, priority)
+  loadBackdrop(layers, 'sky', 'scenes/sky/' + file, priority)
+  loadBackdrop(layers, 'near', 'scenes/near/' + file, priority)
+}
+
+function preloadRoute(level) {
+  const scene = sceneForLevel(level)
+  const next = sceneForLevel(level + 1)
+  const layers = scenery.scenes.get(scene)
+  if ('join' in layers) return
+  preloadScene(next)
+  loadBackdrop(layers, 'join', `scenes/joins/${scene.id}--${next.id}.webp`, 'low')
+}
+
 async function init() {
   fitViewport()
   const name = await openTelegram().catch(() => null)
@@ -349,27 +381,21 @@ async function init() {
     return
   }
   get('telegram-name').textContent = name
-  const menuSceneIndex = Math.floor(Math.random() * SCENES.length)
-  const menuScene = SCENES[menuSceneIndex]
-  // Wait for the menu panorama while the other scenes load independently.
-  const sceneLoads = SCENES.map(scene => {
+  const menuScene = SCENES[Math.floor(Math.random() * SCENES.length)]
+  preloadScene(menuScene, 'high')
+  preloadScene(SCENES[0], 'auto')
+  loadBackdrop(scenery, 'rio', 'rio.png', 'low')
+  await Promise.all(SKINS.map(async ({ id }) => {
     const image = new Image()
-    if (scene === menuScene) image.fetchPriority = 'high'
-    else if (scene !== SCENES[0]) image.fetchPriority = 'low'
-    image.src = `assets/scenes/${scene.id}.webp`
-    return image.decode().then(() => {
-      backdrops.set(scene, image)
-      dirty = true
-    }).catch(() => { /* Keep the original Rio panorama as a fallback. */ })
-  })
-  await Promise.all(['rio', ...SKINS.map(s => s.id)].map(async id => {
-    const image = new Image()
-    image.src = `assets/${id}.${id === 'rio' ? 'png' : 'webp'}`
+    image.src = `assets/${id}.webp`
     await image.decode()
     images.set(id, image)
   }))
-  await Promise.all([document.fonts.ready, sceneLoads[menuSceneIndex]])
-  renderer = new Renderer(canvas, images.get('rio'), backdrops, menuScene)
+  // In WebKit fonts.ready can wait for the page load event, including
+  // pending panoramas. Only the game font is needed for the first frame.
+  await document.fonts.load('39px Jersey').catch(() => { /* Use monospace. */ })
+  preloadRoute(1)
+  renderer = new Renderer(canvas, scenery, menuScene)
   get('best').textContent = best
   setupGallery()
   setupLeaderboard()
