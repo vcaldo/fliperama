@@ -37,7 +37,7 @@ gh workflow run release.yml --ref main -f version=v1.0.0 \
 
 ### Preparar o servidor
 
-No computador do operador, siga a [inicialização do estado existente](../infra/terraform/dns/README.md#inicializar-no-computador-do-operador) e confira as permissões. No destino, verifique SSH por chave com host conhecido, Docker com Compose e `up --wait`, Python 3.11+, `curl`, `dig`, disco e TCP 80/443. O instalador usa a conta `admin` com acesso ao Docker. O host dispensa checkout, Node no sistema e pacotes npm.
+No destino, verifique SSH por chave com host conhecido, Docker com Compose e `up --wait`, Python 3.11+, `curl`, `dig`, disco e TCP 80/443. O instalador usa a conta `admin` com acesso ao Docker. O host dispensa checkout, Node no sistema e pacotes npm.
 
 ```sh
 sudo install -d -o admin -g admin -m 700 /opt/stacks/fliperama
@@ -58,21 +58,36 @@ printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdi
 unset GHCR_TOKEN
 ```
 
-### Atualizar e verificar
+### Consultar e planejar com Make
 
-Na raiz da cópia do operador, confira o SHA da release, o acesso aos pacotes e o backup. Para a primeira migração, use as [etapas de preparação e corte](corte.md) antes de publicar. Para atualizações com dados compatíveis, no estado já inicializado e com `LINODE_TOKEN` no ambiente, execute em Bash.
+Use o [Makefile](../Makefile) na raiz da cópia do operador, somente com autorização para produção. Instale GNU Make, Node.js 20.10+, Terraform 1.14.1 ou compatível, Git, OpenSSH e Docker com Compose **local**. Confira `docker context show`, a chave do host, o acesso SSH de `admin`, o backup e a leitura das imagens pelo servidor. Para repositório privado, forneça `GH_TOKEN` de leitura no ambiente do operador.
 
-```bash
+Proteja o diretório `~/.fliperama/dns/` e o `.env` da raiz para acesso exclusivo do operador (0700 no diretório, 0600 nos arquivos ou permissões equivalentes no Windows). Use o [estado existente](../infra/terraform/dns/README.md#zonas-e-estado) em `~/.fliperama/dns/terraform.tfstate`. Se faltar, recupere a cópia correta pelo canal privado. Nunca crie um estado vazio.
+
+Coloque `LINODE_API_TOKEN` no `.env` local. O [comando](../tools/prod.mjs) lê só essa chave, sem executar o arquivo, e passa `LINODE_TOKEN` no ambiente de `terraform plan` e `terraform apply`. Mantenha segredos fora da linha de comando e das gravações. A consulta e o planejamento executam `terraform init -reconfigure` em `infra/terraform/dns`, com backend local apontando para esse estado, workspace `default` e lock de providers somente para leitura.
+
+```sh
 git fetch origin main --tags
-cd infra/terraform/dns
-plan="$HOME/.fliperama/dns/rollout.tfplan"
-terraform plan -input=false -out="$plan"
-terraform show "$plan"
-terraform apply -input=false "$plan"
-terraform plan -input=false -detailed-exitcode
+make prod-status
+make prod-plan
 ```
 
-Sem versão, o plano fixa a última release estável publicada no GitHub. Para escolher uma versão, acrescente `-var='release_version=v1.2.3'` aos dois comandos `plan`. Aplique o plano salvo. A seleção e todos os digests ficam fixos mesmo que a release mais recente mude nesse intervalo. Revise tags, SHA, DNS e hashes apresentados. Íntegros e sem nova versão, os recursos devem produzir `No changes`. O [guia do Terraform](../infra/terraform/dns/README.md) detalha as verificações e a ordem de implantação.
+O Terraform seleciona a última release estável publicada no GitHub em cada plano. Para fixar uma versão, use `make prod-status VERSION=v1.2.3` e `make prod-plan VERSION=v1.2.3`.
+
+- `prod-status` interpreta `terraform plan -detailed-exitcode`. Os códigos 0 (sem mudanças) e 2 (mudanças pendentes) concluem a consulta com sucesso. Em caso de diferenças, confira a release e os recursos listados, inclusive DNS. Erros interrompem o Make. O plano temporário da consulta é descartado e preserva a revisão anterior.
+- `prod-plan` invalida a revisão anterior ao iniciar o planejamento, exibe `terraform show` e salva `~/.fliperama/dns/prod.tfplan` e seu comprovante `prod.tfplan.sha256`. Revise a tag, o SHA completo, os digests, os hashes dos arquivos e cada alteração de DNS. Não prossiga se houver exclusões de registros.
+
+### Atualizar e verificar
+
+Para a primeira migração, siga as [etapas de preparação e corte](corte.md). Para atualizações com dados compatíveis, após revisar o plano na mesma máquina e cópia do repositório, execute apenas o comando abaixo.
+
+```sh
+make prod-deploy
+```
+
+O comando exibe o plano salvo novamente. Digite **sim** para confirmar o `terraform apply` manual. Qualquer outra resposta cancela e mantém o plano. O deploy confere o hash após a confirmação e usa o arquivo revisado, com a versão e os digests já fixados. Não aceita `VERSION` nem consulta uma nova release. A tentativa de aplicação consome o plano.
+
+Se o arquivo faltar, mudar ou for rejeitado, confira o estado e eventuais alterações parciais. Gere outro plano com `make prod-plan`, repita a versão se necessário e revise tudo antes de confirmar. Após o deploy, rode `make prod-status` com a mesma seleção. Sem nova release ou desvio, espere produção sem mudanças. O [guia do Terraform](../infra/terraform/dns/README.md#plano-e-apply) detalha os comandos diretos e a ordem de implantação.
 
 O servidor retém os arquivos de `releases/<tag>-<sha>/`, inclusive `compose.yaml`, `compose.prod.yaml`, `Caddyfile.fliperama`, `release.json` e a sobreposição `images.json`. O diretório estável `proxy/` permite trocar o arquivo do Caddy por renomeação atômica. Confira o resultado no servidor sem imprimir o ambiente.
 
@@ -94,18 +109,18 @@ Se validação ou download falhar, corrija a causa e gere outro plano. Uma falha
 
 Para versão compatível com os mesmos jogos, use um plano com a tag anterior e os bancos atuais. Se os dados mudaram de esquema, pare os escritores e reconcilie os dados antes de voltar. Não restaure uma cópia antiga sobre gravações novas.
 
-```bash
-terraform plan -input=false -var='release_version=v1.2.3' -out="$plan"
-terraform show "$plan"
-terraform apply -input=false "$plan"
-terraform plan -input=false -var='release_version=v1.2.3' -detailed-exitcode
+```sh
+make prod-plan VERSION=v1.2.3
+# Revise o plano da versão anterior antes de confirmar.
+make prod-deploy
+make prod-status VERSION=v1.2.3
 ```
 
 Se a versão escolhida não contiver um dos jogos solicitados, o plano falha antes do SSH. Para retirar um jogo adicionado depois, use um worktree da revisão compatível no **mesmo estado**. Preserve no mapa `local.records` a chave e o nome do A já publicado que será desativado, fora da lista `local.games` solicitada. Revise a manutenção desse host e pare apenas o serviço retirado, preservando seu volume. Não remova registros protegidos nem use `--remove-orphans`. Revise a reversão com o operador antes da janela. A release histórica `v1.0.0` antecede esta infraestrutura. Para o primeiro corte, [recupere a instalação preservada na origem](corte.md#reversão-entre-servidores).
 
 ## Ensaio local isolado
 
-Execute na raiz contra Docker local com Buildx, Compose com suporte a `!override`, Python 3.11+ e curl. No Windows, a etapa Linux usa o WSL padrão integrado ao mesmo Docker Desktop. Não aponte o Docker para um servidor remoto.
+Execute na raiz com GNU Make, Docker local com Buildx, Compose com suporte a `!override`, Python 3.11+, curl e Terraform 1.7+. No Windows, use o WSL para a suíte Python e integre o WSL padrão ao mesmo Docker Desktop. Não aponte o Docker para um servidor remoto. Os [testes do Makefile](../tests/prod.test.js) do `npm test` usam um [Terraform simulado](../tests/terraform.mock.mjs), estado temporário e credenciais fictícias.
 
 ```sh
 npm ci
@@ -118,6 +133,7 @@ docker compose --env-file .env.example -f compose.yaml -f compose.override.yaml 
 docker compose --env-file .env.example -f compose.yaml -f compose.prod.yaml config --quiet
 node tests/compose/run.js
 terraform -chdir=infra/terraform/dns fmt -check -recursive
+terraform -chdir=infra/terraform/dns init -backend=false -lockfile=readonly -input=false
 terraform -chdir=infra/terraform/dns validate
 terraform -chdir=infra/terraform/dns test
 ```

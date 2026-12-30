@@ -44,7 +44,9 @@ O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus do
 
 O CI publica os builds da `main` aprovada no GHCR com o SHA completo. Execute **Publicar release** no GitHub Actions com a versão e esse SHA. A release vincula as mesmas imagens aos digests de `manifest.json`. O GitHub não acessa produção.
 
-No computador do operador, use [o estado Terraform existente](infra/terraform/dns/README.md). O `terraform apply` manual instala o bot, cada jogo com seu volume e o Caddy do projeto `fliperama` em `172.233.108.136`. Só o proxy publica portas. Sem versão, o plano fixa a última release estável. Use `-var='release_version=v1.2.3'` **no plano** para instalar ou reverter uma versão compatível. Veja [preparação, publicação e reversão](docs/publicacao.md#releases-e-deploy-manual).
+No computador do operador, use [o estado Terraform existente](infra/terraform/dns/README.md). O `terraform apply` manual instala o bot, cada jogo com seu volume e o Caddy do projeto `fliperama` em `172.233.108.136`. Só o proxy publica portas.
+
+Consulte as mudanças com `make prod-status`, revise o plano de `make prod-plan` e confirme a aplicação com `make prod-deploy`. Sem versão, o plano fixa a última release estável. Use `VERSION=v1.2.3` na consulta e no planejamento para instalar ou reverter uma versão compatível. Veja os [pré-requisitos e comandos](docs/publicacao.md#consultar-e-planejar-com-make).
 
 ## Estrutura
 
@@ -58,6 +60,8 @@ No computador do operador, use [o estado Terraform existente](infra/terraform/dn
 Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa comandos e callbacks ao Hugatto, à Tabelinha e ao [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md). Cada novo jogo exige um container no projeto `fliperama`, uma entrada no [Terraform de DNS](infra/terraform/dns/README.md) e um bloco no [Caddy](Caddyfile.fliperama). Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
 
 ## Testes
+
+Instale GNU Make para os testes dos comandos de produção, que simulam o Terraform.
 
 ```sh
 npm test
