@@ -59,7 +59,7 @@ function destination(routes, host, path) {
   }
 }
 
-export function validateTopology(games, legacy, { model, caddy }) {
+export function validateTopology(games, legacy, { model, caddy }, version) {
   const { services, volumes } = model
   const names = buildNames(services)
   const expected = ['bot', ...Object.values(games).map(game => game.service)].sort()
@@ -85,11 +85,19 @@ export function validateTopology(games, legacy, { model, caddy }) {
   if (servers.length !== 1 || servers[0].listen.join() !== ':443') throw Error('Listener inesperado no Caddy')
   const { routes } = servers[0]
   const hosts = new Set(['fliperama.fun'])
+  // An explicit rollback retains the protected A record even on v1.1.0.
+  if (version !== 'v1.1.0') {
+    hosts.add('bot.fliperama.fun')
+    for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session']) {
+      if (destination(routes, 'bot.fliperama.fun', path) !== 404) throw Error('Rota indevida no host do bot')
+    }
+  }
   const bot = services.bot.environment
   if (bot.TELEGRAM_ORIGIN !== 'https://' + receiver || bot.TELEGRAM_BOT_USERNAME !== 'fliperamagamesbot' ||
       legacy.hugatto !== 'hugatto' || Object.keys(legacy).some(id => !games[id])) throw Error('Webhook ou alias inválido')
   for (const [id, { name, service, path }] of Object.entries(games)) {
-    if (!label.test(id) || id === 'apex' || !label.test(name) || !label.test(service) ||
+    if (!label.test(id) || ['apex', 'bot'].includes(id) || !label.test(name) || name === 'bot' ||
+        !label.test(service) || service === 'bot' ||
         (path !== '/' && path !== '/games/' + id + '/telegram') || (legacy[id] && legacy[id] !== name)) {
       throw Error('ID, domínio ou rota inválida para ' + id)
     }

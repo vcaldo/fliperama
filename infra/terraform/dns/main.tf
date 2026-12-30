@@ -30,7 +30,7 @@ locals {
     piruckle  = "piruckle"
     vestiario = "vestiario"
   }
-  records = merge({ apex = "" }, { for id, game in local.games : id => game.name })
+  records = merge({ apex = "", bot = "bot" }, { for id, game in local.games : id => game.name })
 }
 
 # The only read of "latest". A saved plan contains public pins, never the .env.

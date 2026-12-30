@@ -56,7 +56,7 @@ export async function planRelease({ version: requested, games, legacy }, {
   const sha = object.sha
   const manifest = await api('releases/assets/' + assets[0].id, true)
   const files = await readFiles(sha, read)
-  const { names, caddy } = validateTopology(games, legacy, inspect(files))
+  const { names, caddy } = validateTopology(games, legacy, inspect(files), requested)
   validateManifest(manifest, names, prefix, version, sha)
   const html = {}
   for (const id of Object.keys(games)) html[id] = hash(await read(sha, 'games/' + id + '/public/index.html'))

@@ -25,11 +25,13 @@ run "migration" {
   assert {
     condition = (
       linode_domain_record.public["apex"].name == "" &&
+      linode_domain_record.public["bot"].name == "bot" &&
+      length(linode_domain_record.public) == length(local.games) + 2 &&
       linode_domain_record.public["frisbee"].name == "tabelinha" &&
       terraform_data.stage.triggers_replace[1] == sha256(local.pin) &&
       data.external.release.query.version == ""
     )
-    error_message = "Raiz, Tabelinha ou versão padrão divergente."
+    error_message = "Raiz, bot, Tabelinha ou versão padrão divergente."
   }
 }
 

@@ -15,6 +15,8 @@ A API da Linode e a delegação pública confirmaram `ns1.linode.com` a `ns5.lin
 
 O [mapa](main.tf) preserva `linode_domain_record.game["<id>"]` com `prevent_destroy` e os quatro IDs importados. O plano inicial mantém esses objetos e altera em lugar o alvo `172.233.123.150` para `172.233.108.136` e o TTL de 0 na API (86.400 s efetivos) para 300 s. Acrescenta cinco `linode_domain_record.public` com TTL 300 e três `terraform_data`. Não deve destruir nenhum registro. A raiz e os outros sites de `dibre.fun` ficam fora deste stack.
 
+Em 30/12/2026 os cinco servidores autoritativos respondiam NXDOMAIN para `bot.fliperama.fun`. A API da Linode confirmou a ausência de A, AAAA ou CNAME para `bot` ou curinga. A partir da `v1.1.1`, `linode_domain_record.public["bot"]` acrescenta um único A com TTL 300 para `172.233.108.136`. A raiz e o bot são reservados fora de `local.games`. A [preparação do HTTPS](../../../docs/telegram.md#preparar-o-domínio-do-bot) preserva o cadastro no Telegram e os outros nove registros.
+
 O estado único fica em `~/.fliperama/dns/terraform.tfstate`. Restrinja o acesso às cópias e aos planos. Não inicialize outro estado para publicar. O backend local só coordena operações que usam o mesmo arquivo. Para trocar de máquina, interrompa as operações e transfira o estado pelo canal privado.
 
 ## Inicializar no computador do operador

@@ -73,7 +73,7 @@ class Rollout:
         self.rev = root / "releases" / (self.pin["version"] + "-" + self.pin["sha"])
         self.proxy = root / "proxy" / "Caddyfile"
         self.current = root / "current"
-        self.hosts = {"fliperama.fun": None}
+        self.hosts = {"fliperama.fun": None, "bot.fliperama.fun": None}
         for game_id, game in self.pin["games"].items():
             self.hosts[game["name"] + ".fliperama.fun"] = game_id
             if game_id in self.pin["legacy"]:
@@ -214,6 +214,11 @@ class Rollout:
                 status, body = request(self.pin["games"][game_id]["path"])
                 require(status == 200 and hashlib.sha256(body).hexdigest() == self.pin["html"][game_id],
                         "HTML divergente em " + host)
+            elif host == "bot.fliperama.fun":
+                wait_until(lambda: request("/")[0] == 404, 300 if port == 443 else 20,
+                           "Falha na preparação do HTTPS do bot")
+                for path in ("/healthz", "/games/hugatto/", "/api/telegram/session"):
+                    require(request(path)[0] == 404, "Rota indevida no host do bot")
             else:
                 wait_until(lambda: request("/")[0] == 302, 300 if port == 443 else 20, "Falha na raiz")
             expected = 403 if host == "hugatto.dibre.fun" else 404

@@ -120,16 +120,16 @@ test('recusa digest divergente após a criação da tag', () => {
   }), /Digest divergente/)
 })
 
-function fixture() {
+function fixture(tag = version) {
   const request = { games: {}, legacy: { hugatto: 'hugatto' } }
-  const release = { tag_name: version, draft: false, prerelease: false, published_at: '2026-01-01',
+  const release = { tag_name: tag, draft: false, prerelease: false, published_at: '2026-01-01',
     assets: [{ id: 7, name: 'manifest.json' }] }
-  const manifest = { version, sha, images: {} }
+  const manifest = { version: tag, sha, images: {} }
   const paths = []
   function api(path, binary) {
     paths.push(path)
-    if (path === 'releases/latest' || path === 'releases/tags/' + version) return release
-    if (path === 'git/ref/tags/' + version) return { object: { type: 'commit', sha } }
+    if (path === 'releases/latest' || path === 'releases/tags/' + tag) return release
+    if (path === 'git/ref/tags/' + tag) return { object: { type: 'commit', sha } }
     assert.equal(path, 'releases/assets/7')
     assert.equal(binary, true)
     return manifest
@@ -174,6 +174,7 @@ function fixture() {
     routes.push(site([host, ...(old ? ['hugatto.dibre.fun'] : [])], handlers))
   }
   add('hugatto')
+  routes.push(site(['bot.fliperama.fun'], []))
   const read = (commit, path) => {
     assert.equal(commit, sha)
     return 'pinned ' + path
@@ -222,6 +223,32 @@ test('recusa release, tag ou manifesto incompatível antes de entregar qualquer 
   }
 })
 
+test('a v1.1.0 sem host do bot continua disponível para reversão explícita', async () => {
+  const f = fixture('v1.1.0')
+  f.routes.pop()
+  await assert.rejects(planRelease(f.request, f))
+  const pin = await planRelease({ ...f.request, version: 'v1.1.0' }, f)
+  assert.equal(pin.version, 'v1.1.0')
+})
+
+test('o host do bot requer HTTPS sem expor outro webhook, jogos ou APIs', async () => {
+  for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session', '/api/telegram/webhook',
+    '/internal/launch', '/internal/stats', '/internal/messages']) {
+    const f = fixture()
+    f.routes[2].handle[0].routes.unshift({
+      match: [{ path: [path] }],
+      handle: [{ handler: 'reverse_proxy', upstreams: [{ dial: 'bot:8080' }] }],
+    })
+    await assert.rejects(planRelease(f.request, f), /host do bot|Webhook ou API/)
+  }
+  const missing = fixture()
+  missing.routes.pop()
+  await assert.rejects(planRelease(missing.request, missing), /host do bot/)
+  const reserved = fixture()
+  reserved.add('bot')
+  await assert.rejects(planRelease(reserved.request, reserved))
+})
+
 test('um novo jogo exige entrada, volume exclusivo, build, imagem, origem e rota na mesma revisão', async () => {
   const f = fixture()
   f.request.games.novo = { name: 'novo', service: 'novo', path: '/games/novo/telegram' }
@@ -238,8 +265,8 @@ test('um novo jogo exige entrada, volume exclusivo, build, imagem, origem e rota
     f => { f.model.services.novo.ports = [{ published: '8099' }] },
     f => { f.model.services.novo.environment.NOVO_ORIGIN = 'https://exemplo.org' },
     f => { f.model.services.caddy.image = 'caddy:2' },
-    f => { f.routes[2].handle[0].routes[0].handle[0].upstreams[0].dial = 'hugatto:8080' },
-    f => { f.routes[2].handle[0].routes[0].match[0].path.push('/internal/*') },
+    f => { f.routes.at(-1).handle[0].routes[0].handle[0].upstreams[0].dial = 'hugatto:8080' },
+    f => { f.routes.at(-1).handle[0].routes[0].match[0].path.push('/internal/*') },
     f => { delete f.routes[1].handle[0].routes[1].match[0].host },
     f => { delete f.model.services.novo.build },
     f => { delete f.manifest.images.novo },

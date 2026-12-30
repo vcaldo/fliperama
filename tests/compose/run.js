@@ -139,6 +139,12 @@ async function verifyRouting() {
   const home = await http('', '/', undefined, { Host: 'fliperama.fun' })
   assert.equal(home.status, 302)
   assert.equal(home.headers.location, 'https://t.me/fliperamagamesbot')
+  for (const path of ['/', '/healthz', '/games/hugatto/', '/api/telegram/session',
+    '/internal/launch', '/internal/stats', '/internal/messages', webhook]) {
+    assert.equal((await http('bot', path)).status, 404)
+    assert.equal((await http('bot', path, {}, { ...auth, Host: 'bot.fliperama.fun' })).status, 404)
+  }
+  assert.equal((await http('bot', webhook, {}, {}, port('bot'))).status, 404)
   assert.equal((await http('hugatto', webhook, {}, {}, port('bot'))).status, 404)
   for (const game of games) {
     for (const Host of [game + '.fliperama.fun', oldHost(game)].filter(Boolean)) {

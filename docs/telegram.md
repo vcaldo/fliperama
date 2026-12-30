@@ -59,4 +59,19 @@ O webhook valida o segredo antes de ler o JSON. Cada receptor guarda recibos de 
 
 Mantenha a URL registrada durante o [corte](corte.md). Com o receptor anterior parado, o proxy de origem atende caches antigos e encaminha por HTTPS ao único receptor novo. Não execute `set`, não descarte a fila e não altere o BotFather nesta transição.
 
+### Preparar o domínio do bot
+
+Depois do corte, a versão `v1.1.1` prepara o HTTPS de `bot.fliperama.fun` no Caddy do Fliperama. Publique pelo [apply manual](publicacao.md#atualizar-e-verificar). O plano acrescenta apenas o A do bot à zona nova e substitui os controles da release. Durante essa etapa, o novo host deve responder 404 até para o webhook. O único receptor continua em `hugatto.dibre.fun`.
+
+```bash
+for host in bot.fliperama.fun hugatto.dibre.fun; do
+  curl -sS --resolve "$host:443:172.233.108.136" -o /dev/null -w '%{http_code}\n' \
+    -d '{}' "https://$host/api/telegram/webhook"
+done
+```
+
+Exija 404 e 403, nessa ordem, certificado válido e fila vazia em `info`. Em caso de falha, mantenha o registro no Telegram e corrija a preparação. Um plano explícito da `v1.1.0` recupera a revisão anterior com seu ambiente e conserva o novo A. A ativação em outra URL exige uma versão compatível e autorização própria.
+
+### Testes reais
+
 O [ensaio local](publicacao.md#ensaio-local-isolado) usa a Bot API simulada. Em produção confira separadamente `getMe`, `getWebhookInfo`, a fila e a permissão de coleta. No cliente real abra a conversa privada com o bot, envie cada comando e toque em **Jogar**. Confirme título, identificação e reabertura. Não registre fragmentos, cookies, nomes ou mensagens. Só teste em grupos com autorização para enviar mensagens naquele grupo.
