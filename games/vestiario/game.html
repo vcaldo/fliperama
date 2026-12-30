@@ -36,7 +36,7 @@
             <h1><small>Um dia no</small>Vestiário</h1>
             <nav>
               <button class="btn main" data-go="setup">Jogar offline</button>
-              <button class="btn main" data-go="rooms">Jogar multiplayer</button>
+              <button class="btn main" data-go="rooms">Jogar multiplayer<small id="room-hint" hidden></small></button>
               <button class="btn" data-go="ranking">Artilheiros</button>
               <button class="btn" data-go="help">Como jogar</button>
               <button class="btn" data-sound>Som: ligado</button>
@@ -121,8 +121,10 @@
             <h2>Sala aberta</h2>
             <p class="note waiting" role="status">Esperando outro jogador</p>
             <p class="note" id="waiting-info"></p>
-            <p class="note">Peça a alguém do chat para tocar em Jogar e entrar em Jogar multiplayer.</p>
-            <button class="btn" id="cancel-room">Fechar sala</button>
+            <button class="btn main" id="invite">Convidar amigos</button>
+            <button class="btn" id="copy-invite">Copiar convite</button>
+            <p class="note" id="invite-status" role="status"></p>
+            <button class="btn quiet" id="cancel-room">Fechar sala</button>
           </div>
         </section>
 
@@ -258,6 +260,7 @@
           </button>
         </section>
 
+        <p id="watch-note">Assistindo</p>
         <p id="net-note" role="status" hidden></p>
         <div id="shout" role="status"></div>
 

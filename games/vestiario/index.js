@@ -18,8 +18,13 @@ export const vestiario = {
     let sockets
     if (config || development(env)) {
       try {
-        telegram = vestiarioTelegram({ mount, env, config, sessions: store?.sessions('vestiario'), board })
-        sockets = roomSockets({ telegram, rooms: createRooms({ save: board.duel }) })
+        const rooms = createRooms({
+          save: board.duel,
+          // The local server has no bot to deliver invitations.
+          invite: code => config ? `https://t.me/${config.username}?start=vestiario-${code}` : null,
+        })
+        telegram = vestiarioTelegram({ mount, env, config, sessions: store?.sessions('vestiario'), board, rooms })
+        sockets = roomSockets({ telegram, rooms })
       } catch {
         console.error('Vestiário desativado no Telegram. Verifique a origem do jogo.')
       }
@@ -32,7 +37,7 @@ export const vestiario = {
       legacyPath: path => path === '/',
       async handle(req, res, path, prefix) {
         if (!prefix) return res.writeHead(302, { Location: mount + '/' }).end()
-        if (path === '/api/telegram/session' || path === '/api/telegram/scores' || path === '/api/telegram/duels') {
+        if (['session', 'scores', 'duels', 'rooms', 'arrival'].some(name => path === '/api/telegram/' + name)) {
           if (!telegram) return json(res, 404, { error: 'Telegram indisponível.' })
           return telegram.handle(req, res, path, prefix)
         }

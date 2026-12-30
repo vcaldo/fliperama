@@ -18,6 +18,7 @@ O jogo já está cadastrado com o nome curto `vestiario`, e o link dele é [t.me
 - O Telegram entrega tudo em um único endereço, no serviço `bot` do projeto `fliperama`. Com `TELEGRAM_REMOTE_GAMES`, ele repassa os comandos e botões do Vestiário para `http://vestiario:8080`, pela rede interna. O container do Vestiário responde ao Telegram com o mesmo bot.
 - Se o Vestiário estiver fora do ar, o botão **Jogar** avisa e os outros jogos continuam respondendo.
 - A URL abre `https://vestiario.fliperama.fun/games/vestiario/telegram#code=…`. O código dura 90 segundos e só vale uma vez. A sessão dura 12 horas e fica em um cookie próprio deste jogo.
+- O convite usa `t.me/fliperamagamesbot?start=vestiario-<sala>`. O bot responde com o cartão do jogo, e o próximo toque em **Jogar** daquela pessoa, em até 10 minutos, entra nela. O servidor guarda essa sala por conta e a página a consulta uma única vez ao abrir, porque a entrada compartilhada descarta o fragmento da URL. No [servidor local](../README.md#desenvolver) não há bot, e a sala não mostra os botões de convite.
 - O ID da conta do Telegram identifica o jogador no servidor. Duas pessoas com o mesmo nome têm linhas separadas, e quem troca de nome mantém o recorde. O ID não aparece na API nem na tela.
 - Sem a sessão aberta pelo botão **Jogar**, a página de produção mostra o link para o bot e a API recusa leitura e envio do ranking. A pontuação contra a máquina é calculada no cliente. Em [desenvolvimento](../README.md#desenvolver), jogue como `dev`.
 

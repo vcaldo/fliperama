@@ -56,7 +56,7 @@ export async function fixture(t, env = config) {
     return new URL(calls.at(-1).params.url)
   }
   async function login(from) {
-    const opened = await request(session, { code: (await launch(from)).hash.slice(6) })
+    const opened = await request(session, { code: new URLSearchParams((await launch(from)).hash.slice(1)).get('code') })
     return { Cookie: opened.headers.get('set-cookie').split(';')[0] }
   }
   const address = () => `http://127.0.0.1:${server.address().port}`

@@ -8,6 +8,7 @@ const MAX_AHEAD = 72 /* 0,6 s: com a rede parada, a imagem espera em vez de inve
 const SNAP = 24 /* diferença de relógio que vale um salto */
 const JUMP = 170 /* distância que é reposição de bola, não correção */
 
+/* side null: só assiste, então segue o servidor sem se adiantar */
 export class Predictor {
   constructor({ duration, side }) {
     this.side = side
@@ -63,7 +64,7 @@ export class Predictor {
     for (const t of this.mine.keys()) if (t <= n) this.mine.delete(t)
     if (this.tick < n) this.tick = n
     for (let t = n + 1; t <= this.tick; t++) {
-      this.controls[this.side].bits = this.mine.get(t) ?? this.controls[this.side].bits
+      if (this.side !== null) this.controls[this.side].bits = this.mine.get(t) ?? this.controls[this.side].bits
       this.world.step(1 / TICK)
     }
     this.world.events.length = 0
@@ -83,7 +84,8 @@ export class Predictor {
       s.y *= fade
     })
     if (this.frozen || this.base === null) return
-    const target = this.base + time * TICK + Math.min(this.rtt, 0.4) * TICK + MARGIN
+    const ahead = this.side === null ? 0 : Math.min(this.rtt, 0.4) * TICK + MARGIN
+    const target = this.base + time * TICK + ahead
     const error = target - this.tick - this.acc
     /* relógio pouco errado: anda até 15% mais rápido ou mais devagar, sem ninguém notar */
     if (error > SNAP) this.acc += error
@@ -95,7 +97,7 @@ export class Predictor {
         break
       }
       this.tick++
-      this.press(read())
+      if (this.side !== null) this.press(read())
       this.world.step(1 / TICK)
     }
     this.world.events.length = 0
@@ -112,7 +114,7 @@ export class Predictor {
 
   /* a página sumiu da tela e o loop vai parar: solta os botões */
   release() {
-    if (!this.frozen) this.press(0)
+    if (!this.frozen && this.side !== null) this.press(0)
   }
 
   /* o mundo como deve ser desenhado: placar confirmado e correções suavizadas */

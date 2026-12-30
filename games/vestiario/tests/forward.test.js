@@ -59,10 +59,12 @@ test('o mesmo bot leva cada comando e botão ao container do seu jogo', async t 
   await command('/hugatto@fliperamagamesbot')
   await command('/vestiario@fliperamagamesbot')
   await command('/vestiario@outrobot')
+  await command('/start vestiario-a1b2c3d4e5f6')
   await press('hugatto')
   await press('vestiario')
   assert.deepEqual(calls.map(([from, method, params]) => [from, method, params.game_short_name ?? new URL(params.url).host]), [
     ['fliperama', 'sendGame', 'hugatto'],
+    ['vestiario', 'sendGame', 'vestiario'],
     ['vestiario', 'sendGame', 'vestiario'],
     ['fliperama', 'answerCallbackQuery', 'hugatto.example.org'],
     ['vestiario', 'answerCallbackQuery', 'vestiario.example.org'],

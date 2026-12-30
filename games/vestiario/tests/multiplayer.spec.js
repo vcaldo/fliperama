@@ -10,7 +10,8 @@ const test = base.extend({
     const site = await gateway(t, game.address, { delay: 40 })
     await use({
       ...site,
-      async enter(id, first_name) {
+      start: (id, first_name, text) => game.update({ message: { chat: { id, type: 'private' }, from: { id, first_name }, text } }),
+      async enter(id, first_name, expected = 'menu') {
         const context = await browser.newContext({ ...contextOptions, reducedMotion: 'reduce' })
         t.after(() => context.close())
         const page = await context.newPage()
@@ -21,7 +22,7 @@ const test = base.extend({
         page.on('console', message => message.type() === 'error' && /Content.Security/i.test(message.text()) && page.errors.push(message.text()))
         const link = await game.launch({ id, first_name })
         await page.goto(link.href.replace(config.VESTIARIO_ORIGIN, site.url))
-        await screen(page, 'menu')
+        if (expected !== 'any') await screen(page, expected)
         return page
       },
     })
@@ -184,7 +185,7 @@ test('as telas do multiplayer cabem em pé e deitado', async ({ club }) => {
     await ana.setViewportSize({ width, height })
     const fits = async name => {
       await screen(ana, name)
-      await expect.poll(() => ana.evaluate(id => [...document.querySelectorAll(`#${id} .sheet, #${id} .btn, #${id} li`)]
+      await expect.poll(() => ana.evaluate(id => [...document.querySelectorAll(`#${id} .sheet, #${id} .btn, #${id} li, #${id} #room-hint`)]
         .filter(node => node.offsetWidth).filter(node => {
           const { left, top, right, bottom } = node.getBoundingClientRect()
           return left < -1 || top < -1 || right > innerWidth + 1 || bottom > innerHeight + 1
@@ -201,5 +202,119 @@ test('as telas do multiplayer cabem em pé e deitado', async ({ club }) => {
     await fits('create')
     await ana.locator('#create [data-go=rooms]').click()
     await ana.locator('#rooms [data-go=menu]').click()
+  }
+})
+
+test('quem chega por convite entra direto na sala, e uma terceira pessoa assiste', async ({ club }) => {
+  test.setTimeout(120_000)
+  const [ana, caio] = [await club.enter(1, 'Ana'), await club.enter(3, 'Caio')]
+  await lobby(ana)
+  await create(ana)
+  // In a browser the invitation opens Telegram's own page in another tab.
+  await ana.evaluate(() => { window.open = (url, target) => { window.opened = [url, target] } })
+  await ana.locator('#invite').click()
+  const [address, target] = await ana.evaluate(() => window.opened)
+  const share = new URL(address)
+  expect([share.origin + share.pathname, target]).toEqual(['https://t.me/share/url', '_blank'])
+  const link = new URL(share.searchParams.get('url'))
+  expect(link.href).toMatch(/^https:\/\/t\.me\/fliperamatestbot\?start=vestiario-[a-f0-9]{12}$/)
+  expect(share.searchParams.get('text')).toContain('30 segundos')
+  await shot(ana, 'convite')
+  // The menu tells who is waiting.
+  await caio.reload()
+  await screen(caio, 'menu')
+  await expect(caio.locator('#room-hint')).toHaveText('Ana espera um rival!')
+  await shot(caio, 'menu-aviso')
+  // Ana leaves the game to send the message. Beto follows the link before Ana is back.
+  const code = link.searchParams.get('start')
+  await ana.context().close()
+  await club.start(2, 'Beto', '/start ' + code)
+  const beto = await club.enter(2, 'Beto', 'rooms')
+  await expect(beto.locator('#rooms-status')).toContainText('Ana saiu por um instante')
+  const back = await club.enter(1, 'Ana', 'any')
+  await screen(back, 'play')
+  await screen(beto, 'play')
+  await expect(beto.locator('#n1')).toHaveText('Beto')
+
+  await lobby(caio)
+  const live = caio.locator('#room-list li').first()
+  await expect(live).toContainText('Ana x Beto')
+  await shot(caio, 'salas-assistir')
+  await live.getByRole('button', { name: 'Assistir' }).click()
+  await screen(caio, 'play')
+  await expect(caio.locator('#watch-note')).toBeVisible()
+  await expect(caio.locator('#touch')).toBeHidden()
+  const size = caio.viewportSize()
+  await caio.setViewportSize({ width: 390, height: 844 })
+  await expect(caio.locator('#stage')).toHaveAttribute('data-layout', 'portrait')
+  await expect(caio.locator('#touch')).toBeHidden()
+  await screen(caio, 'play')
+  await caio.setViewportSize(size)
+  await back.keyboard.down('ArrowRight')
+  await expect.poll(() => caio.heard.filter(m => m.t === 's').at(-1).w[4][0], { timeout: 15000 }).toBeGreaterThan(700)
+  await shot(caio, 'assistindo')
+  // Leaving the stands does not stop the match.
+  await caio.locator('#pause-btn').click()
+  await expect(caio.locator('#pause-title')).toHaveText('Assistindo')
+  await caio.locator('#quit').click()
+  await screen(caio, 'rooms')
+  await screen(beto, 'play')
+  await caio.getByRole('button', { name: 'Assistir' }).click()
+  await screen(caio, 'play')
+  // Everyone drops and comes back alone, each to their own place.
+  club.cut()
+  for (const page of [back, beto, caio]) await expect(page.locator('#net-note')).toBeHidden({ timeout: 15000 })
+  await expect.poll(() => caio.heard.filter(m => m.t === 'start').length, { timeout: 15000 }).toBe(3)
+  await beto.locator('#pause-btn').click()
+  await beto.locator('#quit').click()
+  await screen(caio, 'result')
+  await expect(caio.locator('#res-title')).toHaveText('Fim de jogo')
+  await expect(caio.locator('#res-rank')).toHaveText('Ana venceu.')
+  await expect(caio.locator('#again')).toBeHidden()
+  await shot(caio, 'fim-plateia')
+  expect([...caio.errors, ...beto.errors, ...back.errors]).toEqual([])
+})
+
+test('nos aplicativos do Telegram o convite não fecha o jogo', async ({ club }) => {
+  const ana = await club.enter(1, 'Ana')
+  await lobby(ana)
+  await create(ana)
+  const sent = agent => ana.evaluate(async userAgent => {
+    const calls = []
+    Object.defineProperty(navigator, 'userAgent', { value: userAgent, configurable: true })
+    window.TelegramWebviewProxy = { postEvent: (...event) => calls.push(event) }
+    document.getElementById('invite').click()
+    return calls
+  }, agent)
+  expect(await sent('Mozilla/5.0 (Linux; Android 16) Mobile')).toEqual([['share_game', '{}']])
+  expect(await sent('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)')).toEqual([['share_game', '{}']])
+  const [[name, data]] = await sent('Mozilla/5.0 (Windows NT 10.0) TDesktop')
+  expect(name).toBe('web_app_open_tg_link')
+  expect(JSON.parse(data).path_full).toMatch(/^\/share\/url\?url=https%3A%2F%2Ft\.me%2F/)
+  // Old WebViews have no clipboard permission. The button still copies or shows the link.
+  await ana.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('negado')) }, configurable: true })
+    document.execCommand = () => { window.copied = document.activeElement.value; return true }
+  })
+  await ana.locator('#copy-invite').click()
+  await expect(ana.locator('#invite-status')).toHaveText('Convite copiado. Cole em uma conversa.')
+  expect(await ana.evaluate(() => window.copied)).toMatch(/sala, partida de 30 segundos\. https:\/\/t\.me\/fliperamatestbot\?start=vestiario-/)
+  await screen(ana, 'waiting')
+})
+
+test('no servidor local, a sala de dev não oferece convite', async ({ page }) => {
+  const cleanup = []
+  const game = await fixture({ after: task => cleanup.unshift(task) }, { FLIPERAMA_DEV: '1' })
+  try {
+    await page.goto(game.address() + mount + '/')
+    await screen(page, 'menu')
+    await lobby(page)
+    await create(page)
+    await expect(page.locator('#invite')).toBeHidden()
+    await expect(page.locator('#copy-invite')).toBeHidden()
+    await page.locator('#cancel-room').click()
+    await screen(page, 'rooms')
+  } finally {
+    for (const task of cleanup) await task()
   }
 })

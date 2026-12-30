@@ -10,7 +10,7 @@ import { Predictor } from './predict.js'
 import { Renderer } from './renderer.js'
 import { ROOM_DURATIONS } from './score-rules.js'
 import { sound } from './sound.js'
-import { openTelegram, reopen } from './telegram.js'
+import { arrival, openTelegram, reopen } from './telegram.js'
 
 const $ = id => document.getElementById(id),
   stage = $('stage')
@@ -61,7 +61,7 @@ function savePrefs() {
 /* ---------- telas ---------- */
 function show(name) {
   stage.dataset.screen = name
-  human.active = name === 'play'
+  human.active = name === 'play' && me !== null
   human.clear()
   if (name === 'menu' || name === 'setup' || name === 'rooms') {
     world = null
@@ -72,7 +72,10 @@ function show(name) {
     hush()
   }
   if (document.activeElement) document.activeElement.blur()
-  if (name === 'menu') rooms.close()
+  if (name === 'menu') {
+    rooms.close()
+    rooms.peek()
+  }
   if (name === 'rooms') rooms.open()
   if (name === 'ranking') refreshRanking()
   /* quem ainda está apertando Espaço para chutar não pode pedir revanche sem querer */
@@ -247,7 +250,8 @@ function enter(characters, names, side) {
   chars = characters
   me = side
   view.me = side
-  view.tag = !!online
+  view.tag = !!online && side !== null
+  stage.classList.toggle('watching', side === null)
   stage.classList.toggle('online', !!online)
   sound.stopVoice()
   view.reset()
@@ -268,8 +272,8 @@ function enter(characters, names, side) {
 function pause() {
   if (stage.dataset.screen === 'play' && world && world.phase !== 'over') {
     if (!online) sound.stopVoice()
-    $('pause-title').textContent = online ? 'O jogo continua!' : 'Pausa'
-    $('quit').textContent = online ? 'Desistir da partida' : 'Sair para o menu'
+    $('pause-title').textContent = me === null ? 'Assistindo' : online ? 'O jogo continua!' : 'Pausa'
+    $('quit').textContent = me === null ? 'Parar de assistir' : online ? 'Desistir da partida' : 'Sair para o menu'
     show('pause')
   }
 }
@@ -293,7 +297,7 @@ function hud() {
     $('e' + i).style.transform = 'scaleX(' + Math.floor(p.energy * 10 + 1e-6) / 10 + ')'
     $('e' + i).parentNode.classList.toggle('full', p.energy >= 1)
   })
-  stage.classList.toggle('super-ready', world.players[me].energy >= 1)
+  stage.classList.toggle('super-ready', me !== null && world.players[me].energy >= 1)
 }
 
 /* ---------- partida online ---------- */
@@ -323,7 +327,12 @@ const rooms = multiplayer({
     sound.whistle('end')
     note('')
     const names = [$('n0').textContent, $('n1').textContent]
-    result(winner < 0 ? 'Empate' : winner === me ? 'Vitória!' : 'Derrota', names, score)
+    result(me === null ? 'Fim de jogo' : winner < 0 ? 'Empate' : winner === me ? 'Vitória!' : 'Derrota', names, score)
+    if (me === null) {
+      $('again').hidden = true
+      $('res-rank').textContent = winner < 0 ? 'A partida terminou empatada.' : names[winner] + ' venceu.'
+      return show('result')
+    }
     const wins = rank && rank.wins + (rank.wins === 1 ? ' vitória' : ' vitórias')
     $('res-rank').textContent =
       rank ? 'Player x Player: ' + rank.position + 'º lugar, ' + wins + '.' : 'Não foi possível salvar no ranking.'
@@ -546,8 +555,12 @@ async function init() {
   buildSetup()
   setupLeaderboard()
   syncSound()
-  await view.load()
+  const [room] = await Promise.all([arrival(), view.load()])
   show('menu')
+  if (room) {
+    rooms.accept(room)
+    show('rooms')
+  }
   requestAnimationFrame(frame)
 }
 

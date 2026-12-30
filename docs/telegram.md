@@ -44,7 +44,7 @@ piruckle - Jogar Piruckle
 tabelinha - Jogar Tabelinha no Telegram com Bobeto e Rotário
 ```
 
-Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
+Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Um link `t.me/fliperamagamesbot?start=<jogo>` equivale ao comando do jogo, e `?start=<jogo>-<detalhe>` entrega o detalhe à entrada que declara `started`, como o convite do [Vestiário](../games/vestiario/docs/telegram.md). Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
 
 O comando `/tabelinha` ou `/tabelinha@fliperamagamesbot` envia o [cartão já cadastrado](https://t.me/fliperamagamesbot?game=tabelinha). **Jogar** abre `https://tabelinha.fliperama.fun/` com o código de quem tocou no botão. O [serviço da Tabelinha](../games/frisbee/README.md) mantém o ID interno `frisbee`. Preserve o `Host` no upstream.
 

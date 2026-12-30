@@ -91,7 +91,12 @@ function commandName(message, username) {
   if (!Number.isSafeInteger(message?.chat?.id) || message.from?.is_bot || typeof message.text !== 'string' ||
       !['private', 'group', 'supergroup'].includes(message.chat.type)) return
   const match = /^\/([a-z0-9_]{1,32})(?:@(\w+))?(?:\s|$)/i.exec(message.text)
-  if (match && (!match[2] || match[2].toLowerCase() === username)) return match[1].toLowerCase()
+  if (!match || (match[2] && match[2].toLowerCase() !== username)) return
+  const name = match[1].toLowerCase()
+  if (name !== 'start') return { name }
+  // Links as t.me/<bot>?start=<jogo>-<detalhe> work as the game's own command.
+  const [, game, detail] = /^\/\S+ ([a-z0-9_]{1,32})(?:-([\w-]{1,48}))?$/.exec(message.text) || []
+  return { name: game, detail }
 }
 
 export function createTelegramBot(config, store, entries, send = fetch, remotes = new Map(), collect) {
@@ -192,7 +197,7 @@ export function createTelegramBot(config, store, entries, send = fetch, remotes 
     if (!Number.isSafeInteger(update_id) || update_id < 0) return json(res, 400, { error: 'Update inválido.' })
     const isQuery = typeof query?.id === 'string' && query.id && typeof query.game_short_name === 'string'
     const collection = !isQuery && message && collect?.(message)
-    const command = !isQuery && commandName(message, config.username)
+    const { name: command, detail } = (!isQuery && commandName(message, config.username)) || {}
     const remote = remotes.get(isQuery ? query.game_short_name : command)
     if (remote) {
       await forward(remote, update)
@@ -200,7 +205,10 @@ export function createTelegramBot(config, store, entries, send = fetch, remotes 
       if (store.claim(update_id)) await answer(query)
     } else {
       const entry = commands.get(command)
-      if (entry && store.claim(update_id)) await sendEntry(entry, message)
+      if (entry && store.claim(update_id)) {
+        if (detail) entry.started?.(message.from, detail)
+        await sendEntry(entry, message)
+      }
     }
     await collection
     json(res, 200, { ok: true })

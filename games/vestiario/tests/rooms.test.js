@@ -5,6 +5,7 @@ import WebSocket from 'ws'
 import { World } from '../public/js/game.js'
 import { fromBits } from '../public/js/net.js'
 import { Predictor } from '../public/js/predict.js'
+import { parseMessage } from '../messages.js'
 import { createRooms } from '../rooms.js'
 import { config, fixture, mount } from './fixture.js'
 
@@ -61,9 +62,9 @@ test('só cabem duas salas, e a lista mostra tempo, dono e personagem', () => {
   beto.send('create', still)
   caio.send('create', still)
   assert.match(caio.last('error').text, /ocupadas/)
-  assert.deepEqual(duda.last('rooms'), { t: 'rooms', yours: null, rooms: [
-    { id: 1, duration: 90, names: ['Ana'], character: 'sanches', state: 'waiting' },
-    { id: 2, duration: 30, names: ['Beto'], character: 'gilson', state: 'waiting' },
+  assert.deepEqual(duda.last('rooms'), { t: 'rooms', yours: null, watching: null, invite: null, rooms: [
+    { id: 1, duration: 90, watchers: 0, names: ['Ana'], character: 'sanches', state: 'waiting' },
+    { id: 2, duration: 30, watchers: 0, names: ['Beto'], character: 'gilson', state: 'waiting' },
   ] })
   assert.ok(!JSON.stringify(duda.inbox).includes('id-'), 'o ID do Telegram não sai do servidor')
   duda.send('join', { room: 1 })
@@ -183,12 +184,131 @@ test('a sala espera o dono voltar do chat, mas não para sempre', () => {
   run(60)
   assert.equal(rooms.size, 1)
   ana.drop()
-  run(61)
+  run(181)
   assert.equal(rooms.size, 0)
   ana.connect().send('create', still)
   run(601)
   assert.equal(rooms.size, 0)
   assert.equal(ana.last('closed').reason, 'idle')
+})
+
+test('quem assiste recebe a partida e o resultado, sem jogar nem ocupar vaga', () => {
+  const { player, run, duel, saved, rooms } = arena()
+  const [ana, beto] = duel()
+  const caio = player('Caio')
+  const [open] = caio.last('rooms').rooms
+  assert.equal(open.state, 'playing')
+  caio.send('watch', { room: open.id })
+  assert.equal(caio.last('start').side, null)
+  assert.equal(ana.last('rooms').rooms[0].watchers, 1)
+  assert.equal(caio.last('rooms').watching, open.id)
+  run(5)
+  assert.deepEqual(caio.last('s'), ana.last('s'))
+  caio.send('i', { k: [[ana.last('s').n + 1, 2]] })
+  caio.send('again')
+  run(1)
+  assert.deepEqual(ana.last('s').b, [0, 0])
+  // Leaving the stands changes nothing on the field.
+  caio.send('leave')
+  assert.equal(ana.last('rooms').rooms[0].watchers, 0)
+  assert.equal(saved.length, 0)
+  const seen = caio.count('s')
+  run(1)
+  assert.equal(caio.count('s'), seen)
+  caio.send('watch', { room: open.id })
+  while (!caio.last('end')) run(1)
+  assert.equal(caio.last('end').rank, null)
+  assert.deepEqual(caio.last('end').score, ana.last('end').score)
+  assert.equal(saved[0].players.length, 2)
+  player('Duda').send('watch', { room: open.id })
+  // A rematch plays for the same audience.
+  ana.send('again')
+  beto.send('again')
+  assert.equal(caio.count('start'), 3)
+  // Players cannot watch, and creating a room leaves the stands.
+  ana.send('watch', { room: open.id })
+  assert.match(ana.last('error').text, /já está em uma sala/)
+  caio.send('create', still)
+  assert.equal(caio.last('rooms').watching, null)
+  assert.equal(rooms.size, 2)
+  ana.drop()
+  beto.drop()
+  const duda = player('Duda')
+  duda.send('watch', { room: open.id })
+  run(16)
+  assert.equal(duda.last('closed').reason, 'gone')
+})
+
+test('a plateia tem limite e quem cai sai dela', () => {
+  const { player, duel, run } = arena()
+  const [ana] = duel()
+  const fans = Array.from({ length: 21 }, (_, i) => player('Fa ' + i))
+  fans.forEach(fan => fan.send('watch', { room: 1 }))
+  assert.equal(ana.last('rooms').rooms[0].watchers, 20)
+  assert.match(fans[20].last('error').text, /cheia/)
+  fans[0].drop()
+  assert.equal(ana.last('rooms').rooms[0].watchers, 19)
+  run(3)
+  assert.equal(ana.last('s').f, 0)
+})
+
+test('o convite acha a sala, só o dono o recebe, e a sala fechada é avisada', () => {
+  const { player, rooms } = arena()
+  const [ana, beto] = ['Ana', 'Beto'].map(player)
+  ana.send('create', still)
+  const { invite } = ana.last('rooms')
+  assert.match(invite, /^[a-f0-9]{12}$/)
+  assert.equal(beto.last('rooms').invite, null)
+  assert.ok(!JSON.stringify(beto.inbox).includes(invite))
+  assert.equal(rooms.codeOf('id-Ana'), invite)
+  assert.deepEqual([rooms.waiting('id-Beto'), rooms.waiting('id-Ana')], [['Ana'], []])
+  beto.send('accept', { code: invite })
+  assert.equal(beto.last('invited').room, 1)
+  ana.send('leave')
+  beto.send('accept', { code: invite })
+  assert.match(beto.last('error').text, /já fechou/)
+})
+
+test('uma partida que falha fecha só a própria sala', () => {
+  const { player, run, duel, rooms, errors } = arena()
+  const [ana] = duel()
+  const [caio, duda] = ['Caio', 'Duda'].map(player)
+  caio.send('create', still)
+  duda.send('join', { room: caio.last('rooms').yours })
+  run(3)
+  // A broken connection object stands for any unexpected failure during the match.
+  let armed = true
+  const link = ana.inbox.push
+  ana.inbox.push = m => { if (armed && m.t === 's') { armed = false; throw new Error('falha') } return link.call(ana.inbox, m) }
+  run(3)
+  assert.equal(errors.length, 1)
+  assert.equal(ana.last('closed').reason, 'error')
+  assert.equal(rooms.size, 1)
+  const { n } = caio.last('s')
+  run(1)
+  assert.ok(caio.last('s').n > n)
+})
+
+test('o formato de cada mensagem é conferido campo a campo', () => {
+  const ok = [
+    { t: 'create', duration: 30, character: 'gilson' }, { t: 'join', room: 1 }, { t: 'watch', room: 1 },
+    { t: 'accept', code: 'a1b2c3d4e5f6' }, { t: 'leave' }, { t: 'again' }, { t: 'i', k: [[0, 0], [12, 31]] }, { t: 'ping', n: 1.5 },
+  ]
+  for (const message of ok) {
+    assert.deepEqual(parseMessage(JSON.stringify(message)), message)
+    assert.equal(parseMessage(JSON.stringify({ ...message, extra: 1 })), undefined)
+    for (const field of Object.keys(message)) {
+      for (const value of [null, true, {}, { valueOf: 1, toString: 1 }, [], [[]]]) {
+        const text = JSON.stringify({ ...message, [field]: value })
+        assert.equal(parseMessage(text), undefined, text)
+      }
+      const { [field]: _, ...missing } = message
+      assert.equal(parseMessage(JSON.stringify(missing)), undefined)
+    }
+  }
+  for (const text of ['', '{', 'null', '7', '"x"', '[]', '{}', '{"t":"constructor"}', '{"t":"__proto__"}', '{"t":["leave"]}',
+    '{"t":"i","k":[[1,2,3]]}', '{"t":"i","k":[[1.5,2]]}', '{"t":"i","k":[[1,32]]}', JSON.stringify({ t: 'i', k: Array(65).fill([1, 1]) }),
+    '{"t":"ping","n":1e999}']) assert.equal(parseMessage(text), undefined, text)
 })
 
 test('abrir em outro aparelho assume o mesmo lugar', () => {
@@ -367,6 +487,78 @@ test('servidor real: exige sessão e origem, salva o duelo e separa os dois rank
   assert.equal((await (await game.request(duels, undefined, ana)).json()).player.wins, 1)
 })
 
+// Regression: this ping used to throw inside the socket's handler and stop the whole process.
+test('mensagem fora do formato fecha só a conexão que a enviou, e a outra partida continua', async t => {
+  const game = await fixture(t)
+  const address = game.address().replace('http', 'ws') + mount + '/api/telegram/rooms'
+  async function enter(id, first_name) {
+    const socket = new WebSocket(address, { headers: { ...await game.login({ id, first_name }), Origin: config.VESTIARIO_ORIGIN } })
+    const me = { socket, state: null, rooms: null, send: m => socket.send(typeof m === 'string' ? m : JSON.stringify(m)) }
+    socket.on('message', data => {
+      const m = JSON.parse(data)
+      if (m.t === 's') me.state = m
+      if (m.t === 'rooms') me.rooms = m
+    })
+    await once(socket, 'open')
+    return me
+  }
+  const until = async ready => { while (!ready()) await new Promise(resolve => setTimeout(resolve, 10)) }
+  const [ana, beto] = [await enter(1, 'Ana'), await enter(2, 'Beto')]
+  ana.send({ t: 'create', duration: 60, character: 'gilson' })
+  await until(() => beto.rooms?.rooms.length)
+  beto.send({ t: 'join', room: beto.rooms.rooms[0].id })
+  await until(() => ana.state?.n > 10)
+  for (const [i, bad] of ['{"t":"ping","n":{"valueOf":1,"toString":1}}', '{"t":{"toString":1}}', '{"t":"i","k":[[{},{}]]}', '{"t":"watch","room":"1"}', 'null'].entries()) {
+    const intruder = await enter(10 + i, 'Intruso')
+    const closed = once(intruder.socket, 'close')
+    intruder.send(bad)
+    assert.equal((await closed)[0], 1008, bad)
+  }
+  const { n } = ana.state
+  await until(() => ana.state.n > n + 20 && beto.state.n > n + 20)
+  assert.equal(ana.state.f, 0)
+  assert.equal((await game.raw('/healthz')).status, 200)
+  // Even who is playing only loses the connection, and can come back to the match.
+  const dropped = once(beto.socket, 'close')
+  beto.send('{"t":"ping","n":{}}')
+  await dropped
+  const back = await enter(2, 'Beto')
+  await until(() => back.state)
+  await until(() => ana.state.f === 0 && ana.state.n > n + 60)
+})
+
+test('o link do convite envia o cartão, e Jogar abre na sala', async t => {
+  const game = await fixture(t)
+  const code = 'a1b2c3d4e5f6'
+  const start = (text, from) => game.update({ message: { chat: { id: from.id, type: 'private' }, from, text } })
+  const beto = { id: 2, first_name: 'Beto' }
+  const arrive = async (cookie, method = 'POST') => game.raw(mount + '/api/telegram/arrival', { method, headers: cookie })
+  const room = async from => (await (await arrive(await game.login(from))).json()).room
+  await start('/start vestiario-' + code, beto)
+  assert.equal(game.calls.at(-1).method, 'sendGame')
+  assert.equal(game.calls.at(-1).params.game_short_name, 'vestiario')
+  // Only for who followed the link, and only once.
+  assert.equal(await room({ id: 3, first_name: 'Caio' }), null)
+  assert.equal(await room(beto), code)
+  assert.equal(await room(beto), null)
+  const sent = game.calls.length
+  for (const text of ['/start', '/start campanha', '/start hugatto-' + code, '/start  vestiario']) await start(text, beto)
+  assert.equal(game.calls.length, sent)
+  await start('/start vestiario-lixo', beto)
+  assert.equal(await room(beto), null)
+  // The page asks once for the room. A later visit to the menu stays there.
+  await start('/start vestiario-' + code, beto)
+  const cookie = await game.login(beto)
+  assert.equal((await arrive({})).status, 401)
+  assert.equal((await arrive(cookie, 'GET')).status, 405)
+  assert.equal((await arrive({ ...cookie, Origin: 'https://outro.example' })).status, 403)
+  assert.deepEqual(await (await arrive(cookie)).json(), { room: code })
+  assert.deepEqual(await (await arrive(cookie)).json(), { room: null })
+  const open = mount + '/api/telegram/rooms'
+  assert.equal((await game.request(open)).status, 401)
+  assert.deepEqual(await (await game.request(open, undefined, await game.login(beto))).json(), { waiting: [] })
+})
+
 test('ranking entre jogadores: vitórias, saldo, gols e nome mais recente', async t => {
   const { mkdtemp, rm } = await import('node:fs/promises')
   const { join } = await import('node:path')
@@ -389,4 +581,19 @@ test('ranking entre jogadores: vitórias, saldo, gols e nome mais recente', asyn
     { name: 'Beto', wins: 0, draws: 1, losses: 2, goals: 3, balance: -3 },
   ])
   assert.equal(sent.player.position, 1)
+})
+
+test('no servidor local, dev abre uma sala sem convite, porque não há bot', async t => {
+  const game = await fixture(t, { FLIPERAMA_DEV: '1' })
+  const address = game.address()
+  const socket = new WebSocket(address.replace('http', 'ws') + mount + '/api/telegram/rooms', { headers: { Origin: address } })
+  const next = async () => JSON.parse((await once(socket, 'message'))[0])
+  assert.equal((await next()).t, 'rooms')
+  socket.send(JSON.stringify({ t: 'create', ...still }))
+  const lobby = await next()
+  assert.equal(lobby.t, 'rooms')
+  assert.equal(lobby.yours, 1)
+  assert.equal(lobby.invite, null)
+  socket.close()
+  assert.deepEqual(game.calls, [])
 })

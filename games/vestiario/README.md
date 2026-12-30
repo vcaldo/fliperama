@@ -20,11 +20,14 @@ Futebol de cabeça contra a máquina, em **Jogar offline**, ou contra outra pess
 **Jogar multiplayer** abre a lista de salas. Quem cria a sala escolhe o personagem e o tempo de partida, de 30 a 120 segundos, e espera. Quem entra joga com o outro personagem, e a partida começa na hora.
 
 - Cabem duas salas ao mesmo tempo em todo o servidor, contando as que estão em jogo. O limite é `MAX_ROOMS`, em [score-rules.js](public/js/score-rules.js). As salas aparecem para qualquer pessoa que abriu o jogo pelo Telegram, de qualquer conversa.
-- Uma sala sem rival fecha em 10 minutos. Se o dono perder a conexão, ela espera 1 minuto.
+- Uma sala sem rival fecha em 10 minutos.
 - Não há pausa. Quem desiste perde, seja qual for o placar. Se a conexão cair, a partida congela e a pessoa tem 15 segundos no total para voltar.
+- **Convidar amigos** abre a escolha de conversa do Telegram. No Android e no iPhone, o aplicativo envia o cartão do jogo sem fechar a partida, e o menu de quem abre avisa que há uma sala esperando. No computador, vai um link que leva direto para a sala. **Copiar convite** copia esse mesmo link em qualquer aparelho.
+- Se quem criou a sala sair para enviar o convite, a vaga fica guardada por 3 minutos. Ao tocar em **Jogar** de novo, a pessoa volta direto para a sala.
+- **Assistir** aparece nas salas em jogo. Cabem 20 pessoas na plateia de cada uma. Quem assiste não ocupa vaga nem entra no ranking.
 - Depois do resultado, os dois podem pedir revanche na mesma sala.
 
-A partida roda no [servidor](rooms.js), a 120 passos por segundo, com a mesma [física](public/js/game.js) do modo offline. Cada aparelho envia só os botões apertados, por WebSocket, em `/games/vestiario/api/telegram/rooms`, com a sessão do Telegram. Para esconder o atraso da rede, a página [adianta a física](public/js/predict.js) e se corrige a cada retrato recebido, 30 por segundo. As salas ficam na memória: reiniciar o container encerra as partidas em andamento sem registrar resultado.
+A partida roda no [servidor](rooms.js), a 120 passos por segundo, com a mesma [física](public/js/game.js) do modo offline. Cada aparelho envia só os botões apertados, por WebSocket, em `/games/vestiario/api/telegram/rooms`, com a sessão do Telegram. Para esconder o atraso da rede, a página [adianta a física](public/js/predict.js) e se corrige a cada retrato recebido, 30 por segundo. O servidor [confere cada mensagem](messages.js) campo a campo e fecha a conexão que enviar algo fora do formato. As salas ficam na memória: reiniciar o container encerra as partidas em andamento sem registrar resultado.
 
 ## Ranking
 

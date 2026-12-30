@@ -32,3 +32,13 @@ export async function openTelegram() {
     clearTimeout(timeout)
   }
 }
+
+// The room of the invitation that led to this opening, or your own when you left it to call someone.
+export async function arrival() {
+  try {
+    const response = await fetch(new URL('telegram/arrival', api), { method: 'POST', signal: AbortSignal.timeout(5000) })
+    return response.ok ? (await response.json()).room : null
+  } catch {
+    return null
+  }
+}

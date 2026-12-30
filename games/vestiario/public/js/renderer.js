@@ -58,7 +58,9 @@ export class Renderer {
       b = world.ball.x
     if (room <= 0) return 0
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
-    const want = clamp(b * 0.65 + world.players[this.me].x * 0.35 - w / 2, 0, room)
+    /* quem assiste acompanha só a bola */
+    const near = this.me === null ? b : world.players[this.me].x
+    const want = clamp(b * 0.65 + near * 0.35 - w / 2, 0, room)
     if (this.cam === null) this.cam = want
     this.cam += (want - this.cam) * (1 - Math.exp(-6 * dt))
     this.cam = clamp(clamp(this.cam, b + 70 - w, b - 70), 0, room)

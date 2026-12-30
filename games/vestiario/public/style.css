@@ -591,6 +591,40 @@ legend,
   white-space: nowrap;
   transform: translateX(-50%);
 }
+[data-go='rooms'] {
+  position: relative;
+}
+#room-hint {
+  position: absolute;
+  top: 8px;
+  left: calc(100% + 18px);
+  padding: 6px 16px 10px;
+  background: var(--gold);
+  color: #17131f;
+  font-size: 28px;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: var(--frame);
+}
+#watch-note {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 2;
+  display: none;
+  margin: 0;
+  padding: 4px 22px 8px;
+  background: var(--red);
+  box-shadow: var(--frame);
+  transform: translateX(-50%);
+}
+.watching[data-screen='play'] #watch-note {
+  display: block;
+}
+/* quem assiste não tem o que apertar, em nenhum formato de tela */
+#stage.watching #touch {
+  display: none !important;
+}
 .online #restart {
   display: none;
 }
@@ -1200,6 +1234,12 @@ kbd {
   }
   #golden {
     top: 196px;
+  }
+  #room-hint {
+    top: -26px;
+    left: 50%;
+    padding: 2px 16px 6px;
+    transform: translateX(-50%);
   }
   #net-note {
     top: calc(var(--hud) + 16px);

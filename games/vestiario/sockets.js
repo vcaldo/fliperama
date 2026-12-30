@@ -1,4 +1,5 @@
 import { WebSocketServer } from 'ws'
+import { parseMessage } from './messages.js'
 
 const FRAME_MS = 1000 / 60
 const HEARTBEAT_MS = 5000
@@ -50,13 +51,15 @@ export function roomSockets({ telegram, rooms }) {
       const time = Math.floor(performance.now() / 1000)
       if (time !== second) [second, received] = [time, 0]
       if (expired?.() || binary || ++received > MAX_MESSAGES) return socket.close(1008)
-      let message
+      const message = parseMessage(data)
+      if (!message) return socket.close(1008)
+      // A failure costs this connection, never the process and the other matches.
       try {
-        message = JSON.parse(data)
+        seat.receive(message)
       } catch {
-        return socket.close(1008)
+        console.error('Falha ao processar uma mensagem do multiplayer do Vestiário.')
+        return socket.close(1011)
       }
-      seat.receive(message)
       if (rooms.size) wake()
     })
     if (rooms.size) wake()
