@@ -1,0 +1,299 @@
+{
+  "referencias": {
+    "00-idle-01.png": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+    "00-idle-02.png": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+    "01-idle-01.png": "122ef67599a74a741c9d0ddcb013031f7feff04256f9f31006238fab2b5a789e",
+    "02-idle-01.png": "d8396d13599e3551ed8950d4c20ff4d73748fbfd554f91bb853116d47e1166bd",
+    "03-idle-01.png": "3f31558c940bdb3fcc3cd5f1b587d3ecfdda9a4288fc5db1831f1f16ce845684",
+    "04-idle-01.png": "7987023771502ed6a8aff4e67e4a630d6154617ce2d84ac80e9a2710ba04c6d7",
+    "05-idle-01.png": "602dd8f55351c81d826d031b518b6fe1dd9ad6cbedf71b7bd89b51a0f02c2f5a",
+    "06-idle-01.png": "1075e943fe11f6819d3d8f1aa7f972e24427339571103cf4b17b6ffc57ed59be"
+  },
+  "arquivos": {
+    "../fafaz-assets/00-idle-01.png": {
+      "sha256": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+      "bytes": 1932704,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/00-idle-02.png": {
+      "sha256": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+      "bytes": 1105404,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/01-idle-01.png": {
+      "sha256": "122ef67599a74a741c9d0ddcb013031f7feff04256f9f31006238fab2b5a789e",
+      "bytes": 1859070,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/02-idle-01.png": {
+      "sha256": "d8396d13599e3551ed8950d4c20ff4d73748fbfd554f91bb853116d47e1166bd",
+      "bytes": 1992870,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/03-idle-01.png": {
+      "sha256": "3f31558c940bdb3fcc3cd5f1b587d3ecfdda9a4288fc5db1831f1f16ce845684",
+      "bytes": 1914829,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/04-idle-01.png": {
+      "sha256": "7987023771502ed6a8aff4e67e4a630d6154617ce2d84ac80e9a2710ba04c6d7",
+      "bytes": 1909689,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/05-idle-01.png": {
+      "sha256": "602dd8f55351c81d826d031b518b6fe1dd9ad6cbedf71b7bd89b51a0f02c2f5a",
+      "bytes": 2239821,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/06-idle-01.png": {
+      "sha256": "1075e943fe11f6819d3d8f1aa7f972e24427339571103cf4b17b6ffc57ed59be",
+      "bytes": 1573864,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-assets/fafaz-codex.md": {
+      "sha256": "a1c276db986f40fa2e70a09403d9673c16c02595b873c034566cda83c0b602d5",
+      "bytes": 13761
+    },
+    "../fafaz-sprites/ferramentas/base.mjs": {
+      "sha256": "817434098ba2b47aeb563a3be646171fc9b8bb09c72ec847d6c42b7dd489f5b7",
+      "bytes": 1166
+    },
+    "../fafaz-sprites/ferramentas/estado.mjs": {
+      "sha256": "466528acfbd61072877fc073a51241ff9831af44668abe55c97301b5aa994191",
+      "bytes": 4811
+    },
+    "../fafaz-sprites/ferramentas/fila/00-idle-03.json": {
+      "sha256": "60d5ba42a64f224babd819d476c978a035d18edaced8f04664150c2c94a3f873",
+      "bytes": 1855
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-01.json": {
+      "sha256": "0602e46b5dafe0a72d784181552f99096957147cca4ae712089a10338375e644",
+      "bytes": 2170
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-02.json": {
+      "sha256": "4f94e6e244a65c3d0e220634167428f4fa924c58fc786f4354aff93c072b2809",
+      "bytes": 2103
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-03.json": {
+      "sha256": "f9b2ea2d278080bd26717ecd66bfa0a9c99a7c9e76ead9ff556d2b5fcb32fca2",
+      "bytes": 2101
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-04.json": {
+      "sha256": "b79f28e72d9dcbd3b53ca6e921a2ef36e3a79f7834ebd04b8cc55fad8eda322a",
+      "bytes": 2679
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-05.json": {
+      "sha256": "4b4e4a9d8870aa724bfa940286040689f3634edce697e84222add123f62b22f3",
+      "bytes": 2686
+    },
+    "../fafaz-sprites/ferramentas/fila/00-run-06.json": {
+      "sha256": "9dd4b6b4fd5c474925977281dfa16336dabb22f883091e6a5b6b4caf1c7dce15",
+      "bytes": 2481
+    },
+    "../fafaz-sprites/ferramentas/painel.mjs": {
+      "sha256": "45cad26af8dd25c591a468b6cc3630a4c3a05003d16531976bf4f24c5e6d84d6",
+      "bytes": 881
+    },
+    "../fafaz-sprites/ferramentas/paleta.mjs": {
+      "sha256": "4807aac1332b9d397706fad23f733f60a0f6cef1a41dbbf64ef55fd70f5a2251",
+      "bytes": 1767
+    },
+    "../fafaz-sprites/ferramentas/png.mjs": {
+      "sha256": "14a1f08f030a0f1e57c7d40182c7d89bcb19799175c063b49aec4f477805e878",
+      "bytes": 3686
+    },
+    "../fafaz-sprites/ferramentas/tmp/painel.png": {
+      "sha256": "1cbcc35a5c6206987f2b164a31aa12ed57dd41828514c4ada8e6493ce3c30910",
+      "bytes": 988063,
+      "dimensoes": [
+        1280,
+        960
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/idle-03-01.png": {
+      "sha256": "a149d8f4ee9f066115b6d25201b0426f1638ffd771f5ea33909ba37bfee557b4",
+      "bytes": 1907369,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-01-01.png": {
+      "sha256": "181ccf9a8fbc791dec54da18255e53e0eff7550a9b641384bfda2cd4faba3f64",
+      "bytes": 1972366,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-02-01.png": {
+      "sha256": "e0036d4e0a0baeb65b7a3e91500874c53f84aa549c6669ea0c3039cdd4271869",
+      "bytes": 2005062,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-03-01.png": {
+      "sha256": "ae1098a595e65c389a6b7b5801caa4e165a7a9a48f0e11a97b4c1625476c5831",
+      "bytes": 1896632,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-04-01.png": {
+      "sha256": "54a26d9a6e92ec007476e0ce64a288cf68b8023ca560c40af96f63ee16af4bc6",
+      "bytes": 1765014,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-05-01.png": {
+      "sha256": "33c8371c140db08ea2bfc2471dc96cfc6a7f08413120f3091a2631c89c66546c",
+      "bytes": 1944859,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/geracoes/00/run-05-02.png": {
+      "sha256": "8e7f4d47e4bd97099712c5ded4ba2c6ed781a7b6fd8d2f426ecb877d80de9927",
+      "bytes": 1826660,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/idle-01.png": {
+      "sha256": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+      "bytes": 1932704,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/idle-02.png": {
+      "sha256": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+      "bytes": 1105404,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/idle-03.png": {
+      "sha256": "3dc305b4cbebb278364c43edb68667729215369ebe5e51f6a1998ab5bc4d9b77",
+      "bytes": 1856723,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/run-01.png": {
+      "sha256": "8e4ff3cbf09326cb1d637f967b58bc58f9cb12f028eecc96a6597dbf731dc3f2",
+      "bytes": 1151003,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/run-02.png": {
+      "sha256": "5e238e6f4e730a91176bd9c4e3c2fa56ee3a8686eb0381cd464648037a75d998",
+      "bytes": 1252446,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/run-03.png": {
+      "sha256": "907e3f62b0864673cda8e9977d5d9f32ee84b5beb1623c483e9525e8bf5918d4",
+      "bytes": 1137342,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/matrizes/00/run-04.png": {
+      "sha256": "95a86353b7b09832b3d4fabc23c112c0aade672171ceadeef3ee049ea87c30bf",
+      "bytes": 969521,
+      "dimensoes": [
+        1024,
+        1536
+      ]
+    },
+    "../fafaz-sprites/progresso.json": {
+      "sha256": "71fccfab263dbd4a4c962608ff189aba8600d53610136abfa535200fdc01af91",
+      "bytes": 53839
+    }
+  },
+  "anterior": {
+    "registro": "../fafaz-sprites/progresso.json",
+    "atualizado": "2026-12-30T22:14:49.912Z",
+    "manifesto": null,
+    "estados": {
+      "matriz conferida": 2,
+      "aguarda conferência da matriz": 5,
+      "pendente": 124,
+      "arte conferida": 1,
+      "em geração": 1
+    },
+    "matrizes": [
+      "../fafaz-sprites/matrizes/00/idle-01.png",
+      "../fafaz-sprites/matrizes/00/idle-02.png",
+      "../fafaz-sprites/matrizes/00/idle-03.png",
+      "../fafaz-sprites/matrizes/00/run-01.png",
+      "../fafaz-sprites/matrizes/00/run-02.png",
+      "../fafaz-sprites/matrizes/00/run-03.png",
+      "../fafaz-sprites/matrizes/00/run-04.png"
+    ],
+    "geracoes": [
+      "../fafaz-sprites/geracoes/00/idle-03-01.png",
+      "../fafaz-sprites/geracoes/00/run-01-01.png",
+      "../fafaz-sprites/geracoes/00/run-02-01.png",
+      "../fafaz-sprites/geracoes/00/run-03-01.png",
+      "../fafaz-sprites/geracoes/00/run-04-01.png",
+      "../fafaz-sprites/geracoes/00/run-05-01.png",
+      "../fafaz-sprites/geracoes/00/run-05-02.png"
+    ],
+    "previa": "../fafaz-sprites/ferramentas/tmp/painel.png",
+    "ultimaArteSelecionada": "../fafaz-sprites/geracoes/00/run-05-02.png",
+    "ultimaMatriz": "../fafaz-sprites/matrizes/00/run-04.png",
+    "ultimoPedido": "../fafaz-sprites/ferramentas/fila/00-run-06.json",
+    "incompletos": [
+      "idle-03 e run-01 a run-04 aguardavam conferência de matriz.",
+      "run-05 teve a segunda arte selecionada, sem matriz. run-06 ficou no pedido, sem PNG.",
+      "124 posições pendentes no registro, incluindo as repetições. Sem folhas ou manifesto."
+    ],
+    "aproveitamento": [
+      "Paleta de pele aferida em 00-idle-01 e registrada em 00-idle-03.",
+      "Ritmo do repouso, ordem das pernas, contatos e oclusão do braço na corrida.",
+      "Biblioteca de PNG, ampliação inteira e gravação atômica. Nenhuma matriz foi reamostrada."
+    ]
+  },
+  "v2Existente": false
+}

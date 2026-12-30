@@ -1,0 +1,22 @@
+* { box-sizing: border-box }
+:root {
+  --papel: #f5f0df;
+  --tinta: #191828;
+  --parcial: #545064;
+  --claro: #c6e8df;
+  --escuro: #353251;
+  --fogo: #ff5434;
+  --sol: #ffce4d;
+  --ciano: #6decd9;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  --titulo: 'Arial Black', 'Segoe UI', sans-serif;
+  --texto: 'Segoe UI', Arial, sans-serif;
+  font-family: var(--texto);
+  color: var(--tinta);
+  background: var(--papel);
+}
+body, figure, h1, h2, p { margin: 0 }
+.marca { display: inline-flex; gap: 16px; align-items: center; color: var(--papel); text-decoration: none }
+.marca svg { display: block; width: 168px; height: 40px; fill: currentColor }
+.rotulo { font: 700 13px/1.2 var(--mono); letter-spacing: .075em; text-transform: uppercase }
+.pixel, canvas { image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated }

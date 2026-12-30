@@ -1,0 +1,4649 @@
+{
+  "etapa": "B",
+  "versao": "V2",
+  "estilo": "B · V2 · pixel art nativa 16 × 24",
+  "inventario": {
+    "referencias": {
+      "00-idle-01.png": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+      "00-idle-02.png": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+      "01-idle-01.png": "122ef67599a74a741c9d0ddcb013031f7feff04256f9f31006238fab2b5a789e",
+      "02-idle-01.png": "d8396d13599e3551ed8950d4c20ff4d73748fbfd554f91bb853116d47e1166bd",
+      "03-idle-01.png": "3f31558c940bdb3fcc3cd5f1b587d3ecfdda9a4288fc5db1831f1f16ce845684",
+      "04-idle-01.png": "7987023771502ed6a8aff4e67e4a630d6154617ce2d84ac80e9a2710ba04c6d7",
+      "05-idle-01.png": "602dd8f55351c81d826d031b518b6fe1dd9ad6cbedf71b7bd89b51a0f02c2f5a",
+      "06-idle-01.png": "1075e943fe11f6819d3d8f1aa7f972e24427339571103cf4b17b6ffc57ed59be"
+    },
+    "arquivos": {
+      "../fafaz-assets/00-idle-01.png": {
+        "sha256": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+        "bytes": 1932704,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/00-idle-02.png": {
+        "sha256": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+        "bytes": 1105404,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/01-idle-01.png": {
+        "sha256": "122ef67599a74a741c9d0ddcb013031f7feff04256f9f31006238fab2b5a789e",
+        "bytes": 1859070,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/02-idle-01.png": {
+        "sha256": "d8396d13599e3551ed8950d4c20ff4d73748fbfd554f91bb853116d47e1166bd",
+        "bytes": 1992870,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/03-idle-01.png": {
+        "sha256": "3f31558c940bdb3fcc3cd5f1b587d3ecfdda9a4288fc5db1831f1f16ce845684",
+        "bytes": 1914829,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/04-idle-01.png": {
+        "sha256": "7987023771502ed6a8aff4e67e4a630d6154617ce2d84ac80e9a2710ba04c6d7",
+        "bytes": 1909689,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/05-idle-01.png": {
+        "sha256": "602dd8f55351c81d826d031b518b6fe1dd9ad6cbedf71b7bd89b51a0f02c2f5a",
+        "bytes": 2239821,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/06-idle-01.png": {
+        "sha256": "1075e943fe11f6819d3d8f1aa7f972e24427339571103cf4b17b6ffc57ed59be",
+        "bytes": 1573864,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-assets/fafaz-codex.md": {
+        "sha256": "a1c276db986f40fa2e70a09403d9673c16c02595b873c034566cda83c0b602d5",
+        "bytes": 13761
+      },
+      "../fafaz-sprites/ferramentas/base.mjs": {
+        "sha256": "817434098ba2b47aeb563a3be646171fc9b8bb09c72ec847d6c42b7dd489f5b7",
+        "bytes": 1166
+      },
+      "../fafaz-sprites/ferramentas/estado.mjs": {
+        "sha256": "466528acfbd61072877fc073a51241ff9831af44668abe55c97301b5aa994191",
+        "bytes": 4811
+      },
+      "../fafaz-sprites/ferramentas/fila/00-idle-03.json": {
+        "sha256": "60d5ba42a64f224babd819d476c978a035d18edaced8f04664150c2c94a3f873",
+        "bytes": 1855
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-01.json": {
+        "sha256": "0602e46b5dafe0a72d784181552f99096957147cca4ae712089a10338375e644",
+        "bytes": 2170
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-02.json": {
+        "sha256": "4f94e6e244a65c3d0e220634167428f4fa924c58fc786f4354aff93c072b2809",
+        "bytes": 2103
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-03.json": {
+        "sha256": "f9b2ea2d278080bd26717ecd66bfa0a9c99a7c9e76ead9ff556d2b5fcb32fca2",
+        "bytes": 2101
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-04.json": {
+        "sha256": "b79f28e72d9dcbd3b53ca6e921a2ef36e3a79f7834ebd04b8cc55fad8eda322a",
+        "bytes": 2679
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-05.json": {
+        "sha256": "4b4e4a9d8870aa724bfa940286040689f3634edce697e84222add123f62b22f3",
+        "bytes": 2686
+      },
+      "../fafaz-sprites/ferramentas/fila/00-run-06.json": {
+        "sha256": "9dd4b6b4fd5c474925977281dfa16336dabb22f883091e6a5b6b4caf1c7dce15",
+        "bytes": 2481
+      },
+      "../fafaz-sprites/ferramentas/painel.mjs": {
+        "sha256": "45cad26af8dd25c591a468b6cc3630a4c3a05003d16531976bf4f24c5e6d84d6",
+        "bytes": 881
+      },
+      "../fafaz-sprites/ferramentas/paleta.mjs": {
+        "sha256": "4807aac1332b9d397706fad23f733f60a0f6cef1a41dbbf64ef55fd70f5a2251",
+        "bytes": 1767
+      },
+      "../fafaz-sprites/ferramentas/png.mjs": {
+        "sha256": "14a1f08f030a0f1e57c7d40182c7d89bcb19799175c063b49aec4f477805e878",
+        "bytes": 3686
+      },
+      "../fafaz-sprites/ferramentas/tmp/painel.png": {
+        "sha256": "1cbcc35a5c6206987f2b164a31aa12ed57dd41828514c4ada8e6493ce3c30910",
+        "bytes": 988063,
+        "dimensoes": [
+          1280,
+          960
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/idle-03-01.png": {
+        "sha256": "a149d8f4ee9f066115b6d25201b0426f1638ffd771f5ea33909ba37bfee557b4",
+        "bytes": 1907369,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-01-01.png": {
+        "sha256": "181ccf9a8fbc791dec54da18255e53e0eff7550a9b641384bfda2cd4faba3f64",
+        "bytes": 1972366,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-02-01.png": {
+        "sha256": "e0036d4e0a0baeb65b7a3e91500874c53f84aa549c6669ea0c3039cdd4271869",
+        "bytes": 2005062,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-03-01.png": {
+        "sha256": "ae1098a595e65c389a6b7b5801caa4e165a7a9a48f0e11a97b4c1625476c5831",
+        "bytes": 1896632,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-04-01.png": {
+        "sha256": "54a26d9a6e92ec007476e0ce64a288cf68b8023ca560c40af96f63ee16af4bc6",
+        "bytes": 1765014,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-05-01.png": {
+        "sha256": "33c8371c140db08ea2bfc2471dc96cfc6a7f08413120f3091a2631c89c66546c",
+        "bytes": 1944859,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/geracoes/00/run-05-02.png": {
+        "sha256": "8e7f4d47e4bd97099712c5ded4ba2c6ed781a7b6fd8d2f426ecb877d80de9927",
+        "bytes": 1826660,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/idle-01.png": {
+        "sha256": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+        "bytes": 1932704,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/idle-02.png": {
+        "sha256": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+        "bytes": 1105404,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/idle-03.png": {
+        "sha256": "3dc305b4cbebb278364c43edb68667729215369ebe5e51f6a1998ab5bc4d9b77",
+        "bytes": 1856723,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/run-01.png": {
+        "sha256": "8e4ff3cbf09326cb1d637f967b58bc58f9cb12f028eecc96a6597dbf731dc3f2",
+        "bytes": 1151003,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/run-02.png": {
+        "sha256": "5e238e6f4e730a91176bd9c4e3c2fa56ee3a8686eb0381cd464648037a75d998",
+        "bytes": 1252446,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/run-03.png": {
+        "sha256": "907e3f62b0864673cda8e9977d5d9f32ee84b5beb1623c483e9525e8bf5918d4",
+        "bytes": 1137342,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/matrizes/00/run-04.png": {
+        "sha256": "95a86353b7b09832b3d4fabc23c112c0aade672171ceadeef3ee049ea87c30bf",
+        "bytes": 969521,
+        "dimensoes": [
+          1024,
+          1536
+        ]
+      },
+      "../fafaz-sprites/progresso.json": {
+        "sha256": "71fccfab263dbd4a4c962608ff189aba8600d53610136abfa535200fdc01af91",
+        "bytes": 53839
+      }
+    },
+    "anterior": {
+      "registro": "../fafaz-sprites/progresso.json",
+      "atualizado": "2026-12-30T22:14:49.912Z",
+      "manifesto": null,
+      "estados": {
+        "matriz conferida": 2,
+        "aguarda conferência da matriz": 5,
+        "pendente": 124,
+        "arte conferida": 1,
+        "em geração": 1
+      },
+      "matrizes": [
+        "../fafaz-sprites/matrizes/00/idle-01.png",
+        "../fafaz-sprites/matrizes/00/idle-02.png",
+        "../fafaz-sprites/matrizes/00/idle-03.png",
+        "../fafaz-sprites/matrizes/00/run-01.png",
+        "../fafaz-sprites/matrizes/00/run-02.png",
+        "../fafaz-sprites/matrizes/00/run-03.png",
+        "../fafaz-sprites/matrizes/00/run-04.png"
+      ],
+      "geracoes": [
+        "../fafaz-sprites/geracoes/00/idle-03-01.png",
+        "../fafaz-sprites/geracoes/00/run-01-01.png",
+        "../fafaz-sprites/geracoes/00/run-02-01.png",
+        "../fafaz-sprites/geracoes/00/run-03-01.png",
+        "../fafaz-sprites/geracoes/00/run-04-01.png",
+        "../fafaz-sprites/geracoes/00/run-05-01.png",
+        "../fafaz-sprites/geracoes/00/run-05-02.png"
+      ],
+      "previa": "../fafaz-sprites/ferramentas/tmp/painel.png",
+      "ultimaArteSelecionada": "../fafaz-sprites/geracoes/00/run-05-02.png",
+      "ultimaMatriz": "../fafaz-sprites/matrizes/00/run-04.png",
+      "ultimoPedido": "../fafaz-sprites/ferramentas/fila/00-run-06.json",
+      "incompletos": [
+        "idle-03 e run-01 a run-04 aguardavam conferência de matriz.",
+        "run-05 teve a segunda arte selecionada, sem matriz. run-06 ficou no pedido, sem PNG.",
+        "124 posições pendentes no registro, incluindo as repetições. Sem folhas ou manifesto."
+      ],
+      "aproveitamento": [
+        "Paleta de pele aferida em 00-idle-01 e registrada em 00-idle-03.",
+        "Ritmo do repouso, ordem das pernas, contatos e oclusão do braço na corrida.",
+        "Biblioteca de PNG, ampliação inteira e gravação atômica. Nenhuma matriz foi reamostrada."
+      ]
+    },
+    "v2Existente": false
+  },
+  "quadros": [
+    {
+      "visual": "00",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/idle-01.png",
+        "quadro": "frames/00/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2ff172a3718860546845e040e85d9993b299a08c275dc5f176729ab121939b0c",
+        "quadro": "de626ff2dbec0058fc8cd6b473af8cb7969431f94f9c9805d1be9c3363cee81c"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/00-idle-02.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/idle-02.png",
+        "quadro": "frames/00/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "c210c07107ebe804d859e01b0f0218e23f866ff741ec2fd8a6b69f9f2ad60836",
+        "quadro": "fbc9337f37d558bf97c0b2aa1a6b398739b793d5d30e82f1b3a4a2308cb96a3e"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/idle-03.png",
+        "quadro": "frames/00/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7eb14de385f1c9e5d038f62e7320a144eae458ba7ede4ff6d4dbbb1651c6b98a",
+        "quadro": "69d4fe438f5c825845ff79b716e9f0731880c8ea6770aada13c7dafb1e838580"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/idle-04.png",
+        "quadro": "frames/00/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2ff172a3718860546845e040e85d9993b299a08c275dc5f176729ab121939b0c",
+        "quadro": "de626ff2dbec0058fc8cd6b473af8cb7969431f94f9c9805d1be9c3363cee81c"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-01.png",
+        "quadro": "frames/00/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "6e0e8d9757a3806cdee980e014e869b9b8e4cffa4a83368327f3f5a9b141fbb3",
+        "quadro": "535978019abccb2f095858e93e67ac557352ba9bd7aa16c7ea11642f32fb32df"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-02.png",
+        "quadro": "frames/00/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "1cddd4afc110a2e38ff1e3d9cac0f152abe4bce600c08e5becd45adda4ddb4bd",
+        "quadro": "9e0498751fec0831f0e82b2bb65bd09e7423598a3fd643bef116cd99c746bb79"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-03.png",
+        "quadro": "frames/00/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2b0e1b70d848f7245bc848a7ea888586a434e9a61d9d4173b99055c3273bfc89",
+        "quadro": "254051ecbbf80a767d264c75e5eaa08999e7b812eb12bd9dad22159b8aac12ef"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-04.png",
+        "quadro": "frames/00/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "bb39018ba1375dfff04e59866eadef9ae2a8d18a5777fd4a52b4091dcf438b23",
+        "quadro": "cba0ae7e997f4978cf26ae716da88c5e7362ca0a519214b946326c63557ed79f"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-05.png",
+        "quadro": "frames/00/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3b6553c6272ef5a5105271ad0aa520fe1635bf18825ec429b22ced9b671b8200",
+        "quadro": "9546970a51bb4917ccdc8fd1c735462c8c4c069e39e22111a1521dcadee10d65"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/run-06.png",
+        "quadro": "frames/00/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "54b6f71b2ff098227b4fd0cd45c8cf113efb5cfb57564a449e46ed6fc0cbfcd2",
+        "quadro": "b8a101cde10d7c91a8c308f7f3606639c884af37d217e5e1f8fd476c88120d4e"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/jump.png",
+        "quadro": "frames/00/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "208f6862c8edda9e8de4043eeda9b7ffd55aa4365f7ea6a03def6f2315f3a535",
+        "quadro": "11dcc91e5af5e8b0fb5f5e4a9db8d6857a3ef6f4ce2e0a223b6b9c50dfbe871d"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/fall.png",
+        "quadro": "frames/00/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "c270b1d679c85c73b2d76bf9ed4da9c40a705a31cfa68deed74b94dc7e4f4c86",
+        "quadro": "8bc7a8da535c77ea32888de6677dc241263986553c109e2b90cf6c555437a7eb"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/hurt.png",
+        "quadro": "frames/00/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f0fb439b43b57d521e0a0b8a16e4b7ff8f3bba5851319d8c2aa7012a5fa524ad",
+        "quadro": "fd50a08a5be89c92664ce1c2e18000a62722fd8acbffecf54bb03cdb244be0e5"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/celebrate-01.png",
+        "quadro": "frames/00/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "192d3e7a0ffd10d9ecc54f8e9d8960ac963afa6036788145cbe3279acbe15b4f",
+        "quadro": "1390b0bf8bd4382450c80f628685e43b4cc0ed94f3f1212bcf31577f8db0644e"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/celebrate-02.png",
+        "quadro": "frames/00/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "ace41f2680bbe6674bddbc37eaa6cf7a39ba9ca8a8035b9695a0e491d0105f11",
+        "quadro": "f94cae4428f2ac01857b8cee997132a3b718f454e1fe4d94c3ad9a49fed3e532"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/skid.png",
+        "quadro": "frames/00/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3d47d99ff85b0b4d4b64369650bf4747ae27ff94faf5374394fd46c260873223",
+        "quadro": "e8437f5924a3e7f6c28064b981cbe51faedd1d4f144c0e29df36f6d4269d6a0a"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/land.png",
+        "quadro": "frames/00/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "80114b22052f730b02ddbda56e0d1a72403f327f4cf9769ecc5f8f6e7b157e4b",
+        "quadro": "237449bb5cc45673cd3b36f7b36094f46b20cd4608b2ccea1495fca3a6edb8f6"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/celebrate-03.png",
+        "quadro": "frames/00/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "07c141759dc94c7e176e752f25af4ab88a2f982cb8438f170405598ef4358543",
+        "quadro": "74d6ddae432ec999a58246dcfbc3a56f5bdf60d6be794280966f3ff224037081"
+      }
+    },
+    {
+      "visual": "00",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/00-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/00/celebrate-04.png",
+        "quadro": "frames/00/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "A ponte escura separa as duas lentes de fogo. A gola preta e a diagonal grafite se destacam da camisa clara. Meiões e tênis brancos distinguem a base.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "daf19a8c77833353bca515ed5515486d723d399a2305dfe16e1a6bd3f4ca5226",
+        "quadro": "f7b4e04369c84d0b466d69dfbf8566df2838f9714e3ed909917697451ca049df"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/idle-01.png",
+        "quadro": "frames/01/idle-01.png",
+        "peca": "pecas/skirt/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0e1bff4bd9f368739cc2ea36d2147a6f5ba3fb1fce3f903fe4ffbfd29f2828b0",
+        "quadro": "7da72dddb3a27c757d3a50f24566b62afcdf663434bd9a50784dd96b5a5c1b92",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/idle-02.png",
+        "quadro": "frames/01/idle-02.png",
+        "peca": "pecas/skirt/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7c66b1624ea78abe99d9a0dab05d526a8b80f4554eaa64de7f6aaee1322e8ef3",
+        "quadro": "129b9a3aa193b03cd8dbb121047c429a3297288e705172df51c97644c4fcf323",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/idle-03.png",
+        "quadro": "frames/01/idle-03.png",
+        "peca": "pecas/skirt/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3d724626b87b18e4c56813fc2ca3970bf1533e56f7b2a70f4dea152bea00207a",
+        "quadro": "4d0644c351b5c04c715e1233d0f8b17910080536c3782720ac74a15e08ffced4",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/01-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/idle-04.png",
+        "quadro": "frames/01/idle-04.png",
+        "peca": "pecas/skirt/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0e1bff4bd9f368739cc2ea36d2147a6f5ba3fb1fce3f903fe4ffbfd29f2828b0",
+        "quadro": "7da72dddb3a27c757d3a50f24566b62afcdf663434bd9a50784dd96b5a5c1b92",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-01.png",
+        "quadro": "frames/01/run-01.png",
+        "peca": "pecas/skirt/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "b87f6ba6e70449d67e84a7504cd2af2e08ac5e11c1472de16dbd332f7914b178",
+        "quadro": "6b27b15f9f74135534e1dcadc5db6df784747c0f17e213b467eecf9a1404e339",
+        "peca": "b892bb9e2f4f5934cb1bcbbc3d189f6e9481fdc31a09dfc711ec19ed431be13c"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-02.png",
+        "quadro": "frames/01/run-02.png",
+        "peca": "pecas/skirt/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "a46ce163cab78099d66e4e334439379fafe762911534c3201bfa0f760291dedd",
+        "quadro": "ff56874458551f7d6b32fc36e04310d768bb713de2060af3aaea2f0bb321f0ed",
+        "peca": "c7e9609e0869d80d0071158504eefdbfe27a67f05046b491dc7c91618021307a"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-03.png",
+        "quadro": "frames/01/run-03.png",
+        "peca": "pecas/skirt/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2d241fbd69d44deee594f1fcc6844c613d042b2753df14f697ccf5a022726ff7",
+        "quadro": "c507b3b44ab9fdf78300482f3fddb8e9da075df4f4e1a63ce00c004afe74da7a",
+        "peca": "16ab919e3789b571953f8e39afe0cd3713aef525b17add6a4de8b1f00c61a833"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-04.png",
+        "quadro": "frames/01/run-04.png",
+        "peca": "pecas/skirt/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "b184bd468332374faed4f9b7e35cf4e37b96b7e54399da003b3e8a458dacbd72",
+        "quadro": "da42eedd6c6b53466c362450b9bea26e19f4fa346701ed4608b841ff31401b6d",
+        "peca": "a87742172418a90735d5da2639c4a1d86e7e61911a0791391d1101b32fc0940c"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-05.png",
+        "quadro": "frames/01/run-05.png",
+        "peca": "pecas/skirt/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "a1a915a6ded450763c90b327a82fce6cdde90be64f5d6160bc2f70bbb5400815",
+        "quadro": "741e7ee61246ea48a520d58ddc85892850e327f12e5cd971ece6a3387302abff",
+        "peca": "bc48919b8f6c29b57fdd919887fd913454bf8d9b5ce7909cebadf6f43817493f"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/run-06.png",
+        "quadro": "frames/01/run-06.png",
+        "peca": "pecas/skirt/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f8d66e694ff0e613850835558cf616928723bd14e803f699d440eb72870ddfbf",
+        "quadro": "0bc3cf6eb3bcb1d586c0ae0be4416800a19b01cb02543fe77714c8b0b32a9555",
+        "peca": "1927219c6a90138a8b28571070c279f2edaea475b84ac538a5a91f89e182c6ee"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/jump.png",
+        "quadro": "frames/01/jump.png",
+        "peca": "pecas/skirt/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "cdb5c17f453d9299186e117612e2cd7ab9a45dfdf0c1b676858288599e62582b",
+        "quadro": "7d71af19eae9bb3d337d3d65844d44ac626d6974cf83f873dc4222f7204808d6",
+        "peca": "1b302a885139e54ed828b96eaae64b53f3bad06bb0842a53a714f1d99a2dab54"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/fall.png",
+        "quadro": "frames/01/fall.png",
+        "peca": "pecas/skirt/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "231bb7b4cf31d0492d33a3a0a08e36e853cd80f9ec95ac9dae2d427defca40e9",
+        "quadro": "b003c951afb4680b32f7071e91150d65c1e39db5296c801976f19b6dfc53ecc0",
+        "peca": "07004069cb36a0a600d9cda785f5f8609f555820e3aca45db5598bee012e6af8"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/hurt.png",
+        "quadro": "frames/01/hurt.png",
+        "peca": "pecas/skirt/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e5ba5c398e2689e288d0de73c8fbd7fbd13e6509ef268f5dc798ced5615c6f87",
+        "quadro": "6b7e607cf54b4dc75ca467188874ba6a6e34d041dcdb1671bbce01c123720318",
+        "peca": "faa4845162810eaf6b7305a8da658bf6bedd8581293a09d89367f4934050bd97"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/celebrate-01.png",
+        "quadro": "frames/01/celebrate-01.png",
+        "peca": "pecas/skirt/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "dde8bff195e07a97b57222615cfaaa2f156c7f0b0c23af36417ce704663bd2fe",
+        "quadro": "730f44cc0f0ef5da88f3ae153603a2efe96b5bfd845d489bbe455e97458a47ed",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/celebrate-02.png",
+        "quadro": "frames/01/celebrate-02.png",
+        "peca": "pecas/skirt/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "bf7cd0904900074936212e778946c3a67c94c222cb79fa7715a2e8ee5392101f",
+        "quadro": "a578811a6212f20a7dc081196819730b6a7ad5103a177b0710b2bfed34650a30",
+        "peca": "75aee6e19f9b0d62488b246266f343e458a65a62a18572d0bcaab62dff756c29"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/skid.png",
+        "quadro": "frames/01/skid.png",
+        "peca": "pecas/skirt/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "15cec612cf9149edcef2db8cba0594f20ede1d3fff6fffd81f70f870b07243f8",
+        "quadro": "4472eedd487a4d42e7eb40bd292a7cf73c2bdb22f61ffa951d7f204bb0cf50c1",
+        "peca": "566dbc2b246cc1656b10c8502d398ce497ca99610381f6680b3f5745eafb4234"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/land.png",
+        "quadro": "frames/01/land.png",
+        "peca": "pecas/skirt/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fe011a8405f607869cd4638ab8e7f722b17ec1b6730c6c94e69586e008f89aac",
+        "quadro": "11a9024191d6218312d2de113a533045f9264dd5c6711f17e5e913df10d04d07",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/celebrate-03.png",
+        "quadro": "frames/01/celebrate-03.png",
+        "peca": "pecas/skirt/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7795997fbf88c800e3300279b0193debd8c02e51392cdec2ed00f99547c0e808",
+        "quadro": "78fa1895a049b54b865a25cb08d7dd78f889515b3c0d23ebcdc5f8e06d396089",
+        "peca": "1b302a885139e54ed828b96eaae64b53f3bad06bb0842a53a714f1d99a2dab54"
+      }
+    },
+    {
+      "visual": "01",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/01-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/01/celebrate-04.png",
+        "quadro": "frames/01/celebrate-04.png",
+        "peca": "pecas/skirt/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "O coturno substitui tênis e meia em toda a passada, com o cadarço azul junto à barra. As canelas continuam à mostra.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f7ad3775c213328c8b7e68efb6feb14a4d0202d97092c6055fd0a3bf8644a631",
+        "quadro": "c9a554ff59fe7316de58f93323a5b8fb6dce134a23e2a34b9efab7c27a590d19",
+        "peca": "1f6a6f98470a84411faa441941e3890894f346ddae27f7c346417d36a71e7dd4"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/idle-01.png",
+        "quadro": "frames/02/idle-01.png",
+        "peca": "pecas/bodice/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "b77aa10d930cc575d4334e1fef22dd5b3f57dd294f310a38ea607b814aa14bd7",
+        "quadro": "63ad524b46b5281a584f969449e4eb55f66cb3766a1efd90d99deefa12c9d962",
+        "peca": "73f9297e11ce8b9b2c77aa28c2bbf81ad5b4b3257b8f24530733991588477ad0"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/idle-02.png",
+        "quadro": "frames/02/idle-02.png",
+        "peca": "pecas/bodice/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "baf2a8ab0a0898a7479e5ea3e394fd9ddcbd89897c3f352dde2eb865f861ad98",
+        "quadro": "d7f322408f735f796269207ae8f2cf6bc632f82c11f7f92e7e253a111130bf98",
+        "peca": "73f9297e11ce8b9b2c77aa28c2bbf81ad5b4b3257b8f24530733991588477ad0"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/idle-03.png",
+        "quadro": "frames/02/idle-03.png",
+        "peca": "pecas/bodice/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3ba3d7a6d64c4dcbbc741ad56c89ea1f877795df30fdf4a5c9f4e6308b155a11",
+        "quadro": "f2f0342b86c69a611c23ca0d7db0d95671f0aa0fc9795d155cc34178c9868a3b",
+        "peca": "73f9297e11ce8b9b2c77aa28c2bbf81ad5b4b3257b8f24530733991588477ad0"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/02-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/idle-04.png",
+        "quadro": "frames/02/idle-04.png",
+        "peca": "pecas/bodice/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "b77aa10d930cc575d4334e1fef22dd5b3f57dd294f310a38ea607b814aa14bd7",
+        "quadro": "63ad524b46b5281a584f969449e4eb55f66cb3766a1efd90d99deefa12c9d962",
+        "peca": "73f9297e11ce8b9b2c77aa28c2bbf81ad5b4b3257b8f24530733991588477ad0"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-01.png",
+        "quadro": "frames/02/run-01.png",
+        "peca": "pecas/bodice/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2d46239245822b085fb38145aa22047e4d664641f7e0441e0772ac63a4d260d9",
+        "quadro": "5006a34c3444582385385f8c49057b35bae9df4adad3276acb963627e84ae337",
+        "peca": "0ac565a7396481710075ffd8ffe7438b32310dc3d2007e0116e3aae8cd119139"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-02.png",
+        "quadro": "frames/02/run-02.png",
+        "peca": "pecas/bodice/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0622c4c99c48b481e6c6b8f1dfc8896e55dfcf0b281ecc346c5ac780d50928f3",
+        "quadro": "5db505cc54b1da0630478519ac0598f0ce9db970d1ebcf9739ae03cc940878a4",
+        "peca": "6bb941508595422060209ecb7d558e9c16eee924efb47079a447cdb8a7cd7641"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-03.png",
+        "quadro": "frames/02/run-03.png",
+        "peca": "pecas/bodice/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0d5904be79519b76477c4411fb780d12317f87eaa4832c209cb9e88f10df35ef",
+        "quadro": "753392abca8b9ed43f36ae9597b9177a45bb67ed6eec49e74fd918370eff381c",
+        "peca": "18cf70009b59cf7d96d960c28ca1d6159aed85a1741174c606dd8cb36013c156"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-04.png",
+        "quadro": "frames/02/run-04.png",
+        "peca": "pecas/bodice/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "cbd9f97022f5289a40c06f4f8fbc42d44fc2902433891f93a716db6bac538eb3",
+        "quadro": "9cab11bc0a62ccbf03937d0f2e18c0be0803bf67736e7701e99e1e7d85d87abb",
+        "peca": "87af2098f21c0494a84a7db39babd9b9d98cfcc1cae8967c37c267c475600967"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-05.png",
+        "quadro": "frames/02/run-05.png",
+        "peca": "pecas/bodice/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "18b0f230b85db5d5d59f0b1bab550a9e18f3785df70e43f28a0a60887fadbfe1",
+        "quadro": "4c4beda8478892d69fc96d182a9bc7b4a5793d6a443db441fdc7103aea923bff",
+        "peca": "9918481dc09511ce89a8e469335ea3f9fb790748f9bd630a7f49659b55944ed8"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/run-06.png",
+        "quadro": "frames/02/run-06.png",
+        "peca": "pecas/bodice/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3fff85e5e653c98680193a76e8dbecee7e360899a80d63ffe457a82e18253df1",
+        "quadro": "a411b7fed7788a7ae01852eb6d42f68427281009d250caeeecd493b195b977f0",
+        "peca": "8e3d67d4e0554839f0f08c67cedc440b4cd1577cc305030ab409e7380c05b9bc"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/jump.png",
+        "quadro": "frames/02/jump.png",
+        "peca": "pecas/bodice/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "208ede7618f6a9cb13078d9c3fba557ce89c5af01dbdc474d3af0c215c733225",
+        "quadro": "9593496e471f2377bab94e09a04a189c3f9cbde2a3279edd234ebb2458385582",
+        "peca": "8b5c69f447668b413716d3dbdebc5e554abe2d6c80dc48309d68032e0a80ce0c"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/fall.png",
+        "quadro": "frames/02/fall.png",
+        "peca": "pecas/bodice/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "1dcba7cf2b033ebdf9a697c208008d3e8a54db8119ef9f3c02453fdeaf162a3a",
+        "quadro": "bdfb8444893b8297f22dcbe75fae47be794e739c4c072752bbe84165cebbeaa3",
+        "peca": "d15d33bb9b51f920ba56f6acfee25bdc3c51fe6f3bc39d550dd7d5b60eb25ea1"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/hurt.png",
+        "quadro": "frames/02/hurt.png",
+        "peca": "pecas/bodice/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2ea22c3f4425eef9319bc306339d1f280238ea816c58db1e4fd5582b62de3e3c",
+        "quadro": "f21f5d8e21c3ad189b79ce2d2c6affaead5f4b7d2df726c528d66a1486ecb755",
+        "peca": "97720f266c21f1b1c4f061f80d7d02e1f6f9cd418d5b964ef8d1a55d9f4178db"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/celebrate-01.png",
+        "quadro": "frames/02/celebrate-01.png",
+        "peca": "pecas/bodice/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "9b0980dafb6caae607a281b0e02eadb4dfad6aafd46c599d8c30d85611ee13b9",
+        "quadro": "70ff96916c2cec314bf6834598bbeeee570d1ae125ee9377e34a8a3720ae4521",
+        "peca": "73f9297e11ce8b9b2c77aa28c2bbf81ad5b4b3257b8f24530733991588477ad0"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/celebrate-02.png",
+        "quadro": "frames/02/celebrate-02.png",
+        "peca": "pecas/bodice/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "ee6432faf17e51dcd0fe999262be800bd82c674ab12a6e7e0db8252bdb03f106",
+        "quadro": "1693f6ce6ca118f8135c0ced73013d2c2436730fe1cf9397ee343eef09f1861b",
+        "peca": "e5f42682188c164ecdd06bc11bbc03daeeac7fe139940b6eb98df93e5e44305c"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/skid.png",
+        "quadro": "frames/02/skid.png",
+        "peca": "pecas/bodice/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f7365897403cc22416f690b4a4a208d27b5c190b463ea5455fc332db3be07fed",
+        "quadro": "18b4b0e5e5eb0bbbb9118de95f88f809ea291189e90056eac0f75f6bb5b739e0",
+        "peca": "a506938159fe785523bc7ac08e20eee118cc34cd7b0298f881dffc84a8002c4d"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/land.png",
+        "quadro": "frames/02/land.png",
+        "peca": "pecas/bodice/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "9f205437e82bccca83daf8be13bd3d7c7ec4c520eeb03ac3e23220dd569a61ad",
+        "quadro": "99f391d48ce812634a8776c4dabd1ecb5faabbe955af4874fb4b209f5d246397",
+        "peca": "fa9fe1271b51bc7d968e98e179911ed923acb8f8b2df9f7a41ea313e3016fceb"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/celebrate-03.png",
+        "quadro": "frames/02/celebrate-03.png",
+        "peca": "pecas/bodice/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "dd1cd4b374097472aba17dd8e90c79514e8953bb9a3b4a558ec94ea92bbef38c",
+        "quadro": "1fb2633c763694e4fcc8500d861263bdcc72951a5f9e3f5f5a497d8189346313",
+        "peca": "f5948a4c0eedef9a5b026b0060f5da34b1a4904f8fe2bf4dd7a3743b549cf8a5"
+      }
+    },
+    {
+      "visual": "02",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/02-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/02/celebrate-04.png",
+        "quadro": "frames/02/celebrate-04.png",
+        "peca": "pecas/bodice/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "O jeans cobre a bermuda e as canelas. A corrente fica no quadril e passa por trás do braço.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f830266fe9dbc5c01f611609eeb873c4a37ec47132a9ee432d4f309db685ddf7",
+        "quadro": "e4e52e85e2053dc42e0c51f5e03454a753ab55e3650eada7ea29d3400cd6930a",
+        "peca": "8857319ac37c226e2ed8e2d7c630688f24b102c691531c5e1881282ce24c0f87"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/idle-01.png",
+        "quadro": "frames/03/idle-01.png",
+        "peca": "pecas/necklace/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "6da543c8bc12f595e18b2440253789a0046ef3b29a259f0998caef9f549492e1",
+        "quadro": "02bf46d85a3738b69104c2458ed0a6a4612e47fbec24cbb4dbb52f2673f525b5",
+        "peca": "b71d6d6d70caa3d8437e849be3aa780dacffd7a99f00866a92be73ddbb21982d"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/idle-02.png",
+        "quadro": "frames/03/idle-02.png",
+        "peca": "pecas/necklace/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "65ab3d453e887aa1e37664b2f29a0f1551bb0f1a08f0f55b4d38a2cc4c3610f6",
+        "quadro": "a434279d46b05d4bf7d66b9c7fc57f0297bc01821c6618b8616a6a265d6b3903",
+        "peca": "e5024cf2ac38c64138caa8d0618a4e6a153ea112088ce9f769a1719f2efe93f0"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/idle-03.png",
+        "quadro": "frames/03/idle-03.png",
+        "peca": "pecas/necklace/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fa73fbdc0d8054959f111a7be4bd67ffeb9524ef4cc95f1fa233e288555b847d",
+        "quadro": "227e9883171f4880e820d811f824315e16afe60ac88044f3cb633bbcaf8b7847",
+        "peca": "e5024cf2ac38c64138caa8d0618a4e6a153ea112088ce9f769a1719f2efe93f0"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/03-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/idle-04.png",
+        "quadro": "frames/03/idle-04.png",
+        "peca": "pecas/necklace/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "6da543c8bc12f595e18b2440253789a0046ef3b29a259f0998caef9f549492e1",
+        "quadro": "02bf46d85a3738b69104c2458ed0a6a4612e47fbec24cbb4dbb52f2673f525b5",
+        "peca": "b71d6d6d70caa3d8437e849be3aa780dacffd7a99f00866a92be73ddbb21982d"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-01.png",
+        "quadro": "frames/03/run-01.png",
+        "peca": "pecas/necklace/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "d9281d9a9dc537fa8042416354030752e69138e22d70cfe8ec87da7de19ed9d3",
+        "quadro": "be1bce61b49205c79f39a9b67edeec1e3b80586095cde761897418d9c12edb32",
+        "peca": "4bd1de8e59edfa5e9c967a461c2e430bd092375d31934de8f0baa8cc797586a0"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-02.png",
+        "quadro": "frames/03/run-02.png",
+        "peca": "pecas/necklace/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "39d080e38043a7dbd4f0ba180b317399c64970fd61d05a7c5661585edda39bfc",
+        "quadro": "5cc8c2a011b1a1b24dc829507d4c5fa887c3167ea2e091d67d73c67ccae7de03",
+        "peca": "e2895da9aedbb042273e3862c367f252a231d86e960c57b3dac811ef09498c94"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-03.png",
+        "quadro": "frames/03/run-03.png",
+        "peca": "pecas/necklace/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "6b8e6ea6a92e61fff7ec25e72c04a71294bca2ea0f1f468f36b89a0c1ca33b21",
+        "quadro": "87952b01a23f37a83fc65da643ffea2a489749983d990ea7e38ef1aadda47706",
+        "peca": "9e26da580b48e356da830c27887d7cf04bd81b5345254bcbae606aa192bb5290"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-04.png",
+        "quadro": "frames/03/run-04.png",
+        "peca": "pecas/necklace/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "a63707343121241dbcf025a749cb8be6591543793165036f402a860522aebccb",
+        "quadro": "6dd5e8f1612316b8cc8d51462a72db28646bb89d99bcc965bc8ba3bebec91eeb",
+        "peca": "7a43c1b08abf76c241d45558df0eb2b2ea9f38163699d53de7addaf79de8bda6"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-05.png",
+        "quadro": "frames/03/run-05.png",
+        "peca": "pecas/necklace/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e003b07aa4e792da9b2d3faafeab64ea97caf43ee5f9fc618c6263e1894e6754",
+        "quadro": "d60fb8bb76585d179284d92f582ede5c8cc70fc18ee467ff820bfae0b8331afc",
+        "peca": "b198363bcd7f45d5f2e52d87b496126023591598276a1ac2ec2810e4d991062f"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/run-06.png",
+        "quadro": "frames/03/run-06.png",
+        "peca": "pecas/necklace/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "1a8ad5325d9368e711541942ea4a77ae64d5dc7ea9eb4b0c8774f34b7a0a656d",
+        "quadro": "b2b480835801b952fcdbfe2c784afe62e1e95bb337cd93bbb069b6b477eed9b9",
+        "peca": "49ba9b4c8b19480cc358c4e7ad507a4e4f3bccd3426162efa41adcd77fc39ef4"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/jump.png",
+        "quadro": "frames/03/jump.png",
+        "peca": "pecas/necklace/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "ec453381c8c0e7657f5536017d5db2cd644059b2cb5a872693d963d88f5903f5",
+        "quadro": "f39f88a07e422196a1fc2d58951db6ce5a5514fd1f609517384d87d8e6f42c48",
+        "peca": "9ac5fdb9161b40b7fd9fcd7c0885a6b36071f0c6d90d18839d4a33dbc0960f53"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/fall.png",
+        "quadro": "frames/03/fall.png",
+        "peca": "pecas/necklace/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4f09cdaae220af7d971eb35dc20b867a59228e1bbfe05a388a6b3a1cec880622",
+        "quadro": "5c1299d63abd59a507aa89c33ff00570a5ef9075443165f5ab8067cbb1f16cdf",
+        "peca": "354885a3aaaf985d38bf958381df752c417b88424ea5651d8c776d13b306ea28"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/hurt.png",
+        "quadro": "frames/03/hurt.png",
+        "peca": "pecas/necklace/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4dd0be9479673652139d7a31525c0eb2212a55a40318c1fc7bd02ebab9377d5f",
+        "quadro": "f795ca9f8dc7baf1f76d8c61fa43b54fb06360bf0f6e364f775282ad3a851268",
+        "peca": "7d28f7ebb01fe6bd2ab4c6e731f6ebd59be04a98ab28f25d478943c8e34ba1a2"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/celebrate-01.png",
+        "quadro": "frames/03/celebrate-01.png",
+        "peca": "pecas/necklace/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "04139a07dba61ec6feb033b4006782399857960819b10682d50e76f38ea99291",
+        "quadro": "16d23c7d8861367b423d32c089a36b83001c64c881262338cf9eccab4b59fb22",
+        "peca": "f8d1d61932f7177a15e0591d9ae39b6b7f7e738fc44182fc265f959b25847667"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/celebrate-02.png",
+        "quadro": "frames/03/celebrate-02.png",
+        "peca": "pecas/necklace/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "636d80b58ee0e0698f36d80d57133f75234ba13f278a9f0776ce06c8c202d268",
+        "quadro": "40aaf8e7ad99b78be9b5a04899dcd7b4549a7ba9fac2aed1dbfa51f3f2145229",
+        "peca": "619f6b9c0493ab7e117eb851c4fac91f9b29d1c347bbf675ce909744519caf29"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/skid.png",
+        "quadro": "frames/03/skid.png",
+        "peca": "pecas/necklace/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "eb282b557458e2188e351f0925620ac2bae66235a2566ca84084e69d1175fc53",
+        "quadro": "c75ed049db30296693d96323a40d7addd82806589f334a993bc8174e80d82159",
+        "peca": "818c0e16b4df1a50fa15f99ee9aba2315064cf459c2355d0250d2bf186375428"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/land.png",
+        "quadro": "frames/03/land.png",
+        "peca": "pecas/necklace/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0e160b620352389756df9afb3a6be7a91bd7a7d5ecb29c4065cde964bfa765ad",
+        "quadro": "69c7fa49ef528fc5e49e726b5c212f72a32edeb7ac76121bbd6100796879d701",
+        "peca": "16edd5054d11564703b8942d1c08989f835adb23036ff2df43aadef9247821da"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/celebrate-03.png",
+        "quadro": "frames/03/celebrate-03.png",
+        "peca": "pecas/necklace/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "20b433ce4bf17118c7fe816e40718cdd3a251ebfbfebf0f570afaea445142efe",
+        "quadro": "7528914eb600331fb0493b28dd41d356ca7ad978c4f28ba8ef982d23462728ed",
+        "peca": "f588b0c5fbbb6102e9dc374f27ed4cd6f62a165ed28e4c65d1cbc8bf5299b408"
+      }
+    },
+    {
+      "visual": "03",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/03-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/03/celebrate-04.png",
+        "quadro": "frames/03/celebrate-04.png",
+        "peca": "pecas/necklace/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "A estampa prateada abre as asas no peito. O antebraço a cobre parcialmente ao cruzar o tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "28215e2b4afe55af163bae2fa22f157246ee6382aa07744ff3160de51e9377c3",
+        "quadro": "4cea6c183144ba4c9545b524d8534105347eb64cc061de653f087a56f5430e12",
+        "peca": "dd0f59ff845333541f2929c77d86a6e03481c5c6751d7ef7e78af31e59e0d9e4"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/idle-01.png",
+        "quadro": "frames/04/idle-01.png",
+        "peca": "pecas/crown/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4d240cdfeef00d89746ef56886fc91f2fa8ef433300481089ceced1ce07c1cc5",
+        "quadro": "cb9e38e8fbca70b73933f3c2e644b25f6dc9a625d768276d2beb8c4003f7b4c0",
+        "peca": "e37cfaf64dbac97457a7f97dad0213842d5fe254070f271b1de91154c4206142"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/idle-02.png",
+        "quadro": "frames/04/idle-02.png",
+        "peca": "pecas/crown/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "8ad19050c09507e9119eeb3141139abf788f9d4b73c54a82f352793e903f2da3",
+        "quadro": "1c353c138b440479b3bb479b5e04cad2aa91a981fff367cd4b1c85f140ce3c4b",
+        "peca": "1a913a456c87ef342ec0e9213937dbbdc414d7d97c12eff0da1a7f219f1aad8f"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/idle-03.png",
+        "quadro": "frames/04/idle-03.png",
+        "peca": "pecas/crown/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "d452c64f185f3041a269d6edc552010318070e64700a2c24f6a560dc168e6f3e",
+        "quadro": "3fac930d37a2153952bcb1fa4ab6eb5c505f54cffd16e4bcdcffa236a479bf26",
+        "peca": "1a913a456c87ef342ec0e9213937dbbdc414d7d97c12eff0da1a7f219f1aad8f"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/04-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/idle-04.png",
+        "quadro": "frames/04/idle-04.png",
+        "peca": "pecas/crown/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4d240cdfeef00d89746ef56886fc91f2fa8ef433300481089ceced1ce07c1cc5",
+        "quadro": "cb9e38e8fbca70b73933f3c2e644b25f6dc9a625d768276d2beb8c4003f7b4c0",
+        "peca": "e37cfaf64dbac97457a7f97dad0213842d5fe254070f271b1de91154c4206142"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-01.png",
+        "quadro": "frames/04/run-01.png",
+        "peca": "pecas/crown/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "d4a069a21cc253dd1858e73deec83c85caf1de42f1f5df94c7c839f62eb81ca6",
+        "quadro": "e712e550cc2a7581a3c421ab0c38ba2f11ae6f8b18e3fa67232ef7356d4b0403",
+        "peca": "b1ede44c9648348240846508fe60a6e92e0bf75ad90ec1572c22c9d5acbd2519"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-02.png",
+        "quadro": "frames/04/run-02.png",
+        "peca": "pecas/crown/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "51b5caae5c16aec665859f43dfa3e1121d1f990b771ebb18501e7b25b3658e47",
+        "quadro": "4edb3a7052d0d31e0c705c789b9cdaf806ff21991f62645fa2a36b1f2841f4a4",
+        "peca": "3d7e1448011302835994330c56555ce6b937a4a340c8b992a2dada8ab78430ef"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-03.png",
+        "quadro": "frames/04/run-03.png",
+        "peca": "pecas/crown/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "ee8bdc23111bbe239bec579f0eaec3dce478d3c20a3a2efbf7a8b2688a319560",
+        "quadro": "211d8c7d4aa204cb4580423a94e02197d1b4be647a80fcf7b5bbb835d0cc0ae6",
+        "peca": "bcdf6429e50ca0442b9794d91f6c00d104d60eef1c1efdd5b8d9a199263e11c2"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-04.png",
+        "quadro": "frames/04/run-04.png",
+        "peca": "pecas/crown/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7a9e882089971c55612d2d74005fe05f8bcbdeb26b892617e1cb1c67ee203c43",
+        "quadro": "90945a793c1a062109d90e1cb2cf5cc58987e79057a655240570fc9e7bea9eea",
+        "peca": "7ead5f90c378b33782c45863191ef3ae3ad074130ee3db01bb2b69880161be3e"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-05.png",
+        "quadro": "frames/04/run-05.png",
+        "peca": "pecas/crown/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "f9275ec17ce308e7f1beed032ca56d7c8c0c8ed58f7f0957a7185a212e740a7f",
+        "quadro": "ef326e283cfdc5aceddd7b08819c5f5afde20495dfc334d5f9e77926fa9013f9",
+        "peca": "304a3ca7884eeff131b627dc8548a9d8907a1864db2d56aa11dda8a5cc681455"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/run-06.png",
+        "quadro": "frames/04/run-06.png",
+        "peca": "pecas/crown/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4d92ea358b5539a009e3176ccccc46759ed359fa631641f782c0cb0bac921f26",
+        "quadro": "72532eea1fbb179862395c6ceb6f289719e1b954e97b15156f294767fc5ef35a",
+        "peca": "2961587eb3478f7179c599f273d8afcd4c1ae042fc0257f7fe1e9e1bddea17d1"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/jump.png",
+        "quadro": "frames/04/jump.png",
+        "peca": "pecas/crown/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7c671b2d330e7c86a56eab2f7ae5508d8775925cca6103154d5205eaf7d86250",
+        "quadro": "ec2507b3787795b101dd76d5d62fd7fd8f0c0144b684991b45b37f1fed0ceaf4",
+        "peca": "b278b331dac157d365428982c3438c16131457a34fd6b4ea738a80c1d8c8157e"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/fall.png",
+        "quadro": "frames/04/fall.png",
+        "peca": "pecas/crown/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "3ff1352cf878453c9761a5fc3e702fd36bd9b8d20fa6fcb771e0f83b704e213d",
+        "quadro": "cda1ce4b8fc287aea66284c1a03214d094b74bde130df5a89093a19f52a5c4ce",
+        "peca": "9176ad03d7f8cc842ee4274d92f110d0234d131c53cb23f4c2f6f61847e7e1d7"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/hurt.png",
+        "quadro": "frames/04/hurt.png",
+        "peca": "pecas/crown/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "203c06339465e2cdfc019b22e45d109a4eefd8d1a00682813a931b84b4243a29",
+        "quadro": "6aa33c7cfe9fedb63fcf4f2c74aab27232199fb656a227fd86bb9f9e8e6fa0a8",
+        "peca": "c6e1adf0a6456d5a69b6803034c664af7d9a48274395c56eb26ec43737bd09eb"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/celebrate-01.png",
+        "quadro": "frames/04/celebrate-01.png",
+        "peca": "pecas/crown/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "edddb0cc04ce06f2882d13a509f2cd6eec1143a029a07140886b64e40d87ea46",
+        "quadro": "dcc07ae2114efdf27b2960bc150a2b3e7393ee78f33c2f739fae09dbd4caff89",
+        "peca": "a86e783202dfdaa78a33cf650a4815772691839b2cd267ae9879dc016e7371db"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/celebrate-02.png",
+        "quadro": "frames/04/celebrate-02.png",
+        "peca": "pecas/crown/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "9705553c5a4e63cff88fc19bc8b393c8b340bc4d210ba76ca464566d339c2d17",
+        "quadro": "c149d28e1dfd2b530b7c1253ecb4ef706e487bf17b5e92e6c3f47aba067f27cb",
+        "peca": "0b86e7fb6d6399130cfebc7bad855ef70c018291a734417a0b2642e460e11208"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/skid.png",
+        "quadro": "frames/04/skid.png",
+        "peca": "pecas/crown/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "321b8980c2ffebbce86582fbd88d108052182ab052f324c304e65dd2889a1fb5",
+        "quadro": "3dee0e418e99edffa81a376e3d201c7f922854b6fc1191c909b1eff09a7b88f3",
+        "peca": "dd7af760fa66c32a4e419f8f5d8cee5690b3939958614449b6a06263bbd846ed"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/land.png",
+        "quadro": "frames/04/land.png",
+        "peca": "pecas/crown/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "61707d4c23a639bf99b88e8a6da118ac9e0c29f1e4f98b5c8a2414ff673501b2",
+        "quadro": "2bac3709b6acb5cae79f81b69597e78bcf9372352413daa91793ff2295ad695c",
+        "peca": "1008f77f59aecc7109b4209d07bd5d7a6b9daa20c6590d6fbe164a7576788c8b"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/celebrate-03.png",
+        "quadro": "frames/04/celebrate-03.png",
+        "peca": "pecas/crown/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "728c0e5acb18e4e95e02287f7a711446575fe01cbb3bca8c3a3d70b0bc090938",
+        "quadro": "792d6ee4c704e903d14c99fce1901173d6fd08ec2c098c2ab88e1af86501fd98",
+        "peca": "5375f15863912b2a9b640112e17b9bc853f3db5636966a755e5f061d7b4cd235"
+      }
+    },
+    {
+      "visual": "04",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/04-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/04/celebrate-04.png",
+        "quadro": "frames/04/celebrate-04.png",
+        "peca": "pecas/crown/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "Faixa vinho acima da armação, pontas acompanham o gesto. Os dois pulsos ganham tachas junto com a faixa.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "63ffc1e234eaa9a957bc4c344173b183673a7ffd7ce7c3e0dc744a1a9cac8b5e",
+        "quadro": "00951b4de10d8db34ace201e9d87cccecdcae68a1d4ea9255294df0336a3b349",
+        "peca": "f9588cae1a368dea153c06159857974227e7ae50616abf75f2941cc2db1c87ac"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/idle-01.png",
+        "quadro": "frames/05/idle-01.png",
+        "peca": "pecas/cape/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e419167be14aedb01b49151b78f42306f540938c9760f87942b6862fa0491524",
+        "quadro": "ff94ec52c0f851e8dd3de287b1f4e601447785565f6200b9a1e3a31c46367644",
+        "peca": "cbb29519108b95b053d94d5df04e448755cc16abe63387abb3666e42ca01e106"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/idle-02.png",
+        "quadro": "frames/05/idle-02.png",
+        "peca": "pecas/cape/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "39efe68dbba037e287cf3a629ff19b663c9e05e1e50592acd3dcd1bd31b5ddd2",
+        "quadro": "452901f7b3a81ca14767e04b6ee93896b43b53f6731e566bb0be3978eb37cbb5",
+        "peca": "fe34b02fd0fc16daf6c4fc5c81165e7a2306ec93881fec8a6b764b1e3fde0995"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/idle-03.png",
+        "quadro": "frames/05/idle-03.png",
+        "peca": "pecas/cape/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4249983db0eb2b0e1c5f1d76f079ab93f63e3a48c19367d4573e8388b1fcfb5a",
+        "quadro": "3ebd89cc529c4b66450242c6cff5b132dfdedc81f5b610d2cbff997991a9cfb5",
+        "peca": "fe34b02fd0fc16daf6c4fc5c81165e7a2306ec93881fec8a6b764b1e3fde0995"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/05-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/idle-04.png",
+        "quadro": "frames/05/idle-04.png",
+        "peca": "pecas/cape/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e419167be14aedb01b49151b78f42306f540938c9760f87942b6862fa0491524",
+        "quadro": "ff94ec52c0f851e8dd3de287b1f4e601447785565f6200b9a1e3a31c46367644",
+        "peca": "cbb29519108b95b053d94d5df04e448755cc16abe63387abb3666e42ca01e106"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-01.png",
+        "quadro": "frames/05/run-01.png",
+        "peca": "pecas/cape/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "bec80ba5ba55cbea2382de087649f9c301a63d2c3c25735693dc50aa64b51795",
+        "quadro": "27bbbf6f251f673542757c4c954a2abf0d9178f2e5524b2450bfb9daf9ab28cc",
+        "peca": "5955a82ea8fd945f2e69b121e9330e862462143a8e8b6320678af23d9e0b068e"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-02.png",
+        "quadro": "frames/05/run-02.png",
+        "peca": "pecas/cape/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "ed36d88a5e8fd9b06db918d499f9d3bd16443233958ca66faea77f99b157fe21",
+        "quadro": "efe5c2f75a2bfece59bbd4ce4dd2342b86b11276984ffa9b054168636a3d5ff8",
+        "peca": "6bbdb0a5bd2c73aac8daea0158fba1397e4876493b0be7d5cd42fdfb650ef1a9"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-03.png",
+        "quadro": "frames/05/run-03.png",
+        "peca": "pecas/cape/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "64c8592c2f73d8990f899af058774be46be41d5adc15cc43a0da420ca4ff68e3",
+        "quadro": "e8e6714597ba123fd5227b8c3617bf999f049a633c8abc56245bb29df1417267",
+        "peca": "86418e20e44cc05544a06236b89236d424400ce4e1f491fd2354a88f895c9506"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-04.png",
+        "quadro": "frames/05/run-04.png",
+        "peca": "pecas/cape/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "92ecc89b55512f9c0a7591df5bd2c9307cdac7887292bf49c209a8fc3ec80e84",
+        "quadro": "a0f2c9cc39cc87b9d204a709414c2170c836238069223cfc7656dcf71799582b",
+        "peca": "7a2a49ed7ebdadde4acb62df980ce7bd8eeced4964efa7d750b052ec3b821e1b"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-05.png",
+        "quadro": "frames/05/run-05.png",
+        "peca": "pecas/cape/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4f6b559a7b5cee0c3dca566dccc2f5b296c887e1a97262483ab25dcf0087dfec",
+        "quadro": "8c606f536eac39e8a8d9963a7c7717627dde18fe7a542ee4b5618300330c4f02",
+        "peca": "fb29ec5ba4e37428f6ef92be5de9c38f264ab3cff5ef8261b7f83c695572800c"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/run-06.png",
+        "quadro": "frames/05/run-06.png",
+        "peca": "pecas/cape/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fd34d9ebaa1895237fe85075b5daaf2e41e72743643d4d3fc1833d6c630750a6",
+        "quadro": "6fde96772796573eefbbbadf233fbdd5beec647c8c036cf2039d6d58502f6e58",
+        "peca": "c309d2e368aea4d8954484468b93bd0a59c120e2372c20f4cd028975a1334d20"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/jump.png",
+        "quadro": "frames/05/jump.png",
+        "peca": "pecas/cape/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "b09a170846106c8c6c601bdbe0461296b4a52de90811fc96e3027d2d353a306d",
+        "quadro": "99b3de6b2a9c365dd65709024339365a904b59392b6569f91cbc26b78b4b952b",
+        "peca": "2dcf73575214a781af5ca2537ad92410fa55f3c593e86cc715db95e0bdd707f9"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/fall.png",
+        "quadro": "frames/05/fall.png",
+        "peca": "pecas/cape/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "8a6620577f04b98da97f6b9a4e40940840758c7aa2f64f51d0d7da3461548780",
+        "quadro": "d99b260407f8ebb08d936f0c3fdda6a3d9514127f0184c077d89025ee32abf1b",
+        "peca": "8cad926e2edab4c63c3c532caba4db49fa955f38f3ab03b39ec9aa472a18ccf4"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/hurt.png",
+        "quadro": "frames/05/hurt.png",
+        "peca": "pecas/cape/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "8d01c9187f731807a6e59b261fe16fc124f8fe34111373f4454a0ea9010fc0e4",
+        "quadro": "951cff4ac246a0ea39fcaae76e5a63cb7103da42bd5910c4eb1dac18c6dff9e5",
+        "peca": "e068c50308628468e9ec8badf031c78de99ed87857fb8bce729b946b17f759a9"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/celebrate-01.png",
+        "quadro": "frames/05/celebrate-01.png",
+        "peca": "pecas/cape/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0711e66801cd1688d7aecd008245f792bd48cdeb968c18e2402e56e847daf5b4",
+        "quadro": "11216fa74a57eedc434a1f4d72790a2adb530f5990d6b3917de512316abd7973",
+        "peca": "cc2af11e9fa09b76c394feb9edb38b21473ae5d40aa6eea200d2bc98bfa43ba9"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/celebrate-02.png",
+        "quadro": "frames/05/celebrate-02.png",
+        "peca": "pecas/cape/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "01ca6852cd0f6bd7cd343c9a6c254c13a2cbfb7eebdfcb268b817b90e566b39e",
+        "quadro": "dc3e99106e9165eb13d24f70d433a9414a8d9eb2f7d82c3e0162df5c02e8c96e",
+        "peca": "c78fb5698d88a1c1547fa27aa3387227ca694574767781c4c5c24ad281eb3706"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/skid.png",
+        "quadro": "frames/05/skid.png",
+        "peca": "pecas/cape/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fb032538a8f8d3b9c2afceed78d127f9b695e7e4145307b4e18295dcb11994af",
+        "quadro": "842c8d09cd0bf38dbc0b5c03bb7ea1874cd8d5103f5acb2b1a90820e71bfd77a",
+        "peca": "14b88a960f408603cb0dac3e882f557763fa1de2633f544fd3b0b3a7c26eef2c"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/land.png",
+        "quadro": "frames/05/land.png",
+        "peca": "pecas/cape/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4b7ffab483225e674b9ff73c7625418afb55fb5700678adac6200a97db8efb89",
+        "quadro": "8ea2e26e3072a51c91567e0ab92dc3d8e7e2cc24378d7775dffad622ebfde894",
+        "peca": "88dfbecc958f171e758e7e1b0f2fc8427f0ae127515f8004b3e9910e64f1c3bd"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/celebrate-03.png",
+        "quadro": "frames/05/celebrate-03.png",
+        "peca": "pecas/cape/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "c050f2dd99cf79b116e23ffce930340547f16415136e0844e2441433c0608c63",
+        "quadro": "b8dcb921ffd804e33079ca27d1951649fadd765fcc6a34710441291cfd808961",
+        "peca": "c78fb5698d88a1c1547fa27aa3387227ca694574767781c4c5c24ad281eb3706"
+      }
+    },
+    {
+      "visual": "05",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/05-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/05/celebrate-04.png",
+        "quadro": "frames/05/celebrate-04.png",
+        "peca": "pecas/cape/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "encaixe": "Sobreposição exata nos dois sentidos.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "As bordas do colete enquadram o morcego. A asa azul fica perto do brinco e acompanha a torção do tronco.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e4f606ff0da8b9b2eb16dcfb46ac3ff4e13c7d9fbc1001927e9ac32aa97a2d96",
+        "quadro": "d5a585fe4ae0b6c39e0f21b4d6e99ebc1e54718ddc4fb1dd05e1080dd740e87e",
+        "peca": "a83b3eaef13f96b06a1aa155c5218e200e3570de86c6da8a6158b2b96059f686"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 0,
+      "pose": "idle-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-01",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/idle-01.png",
+        "quadro": "frames/06/idle-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Pernas separadas, solas no apoio e expressão confiante.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fbda5f5d0e2ba95aec4e9df973f2cdcaf4faf2467e5e81fcd1a9811b9e629e46",
+        "quadro": "d8d9ecd7a96c30167bdeca6fac02e26cc4fea573a34a9787c40efcc3eaaca21d"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 1,
+      "pose": "idle-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-02",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/idle-02.png",
+        "quadro": "frames/06/idle-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "A cabeça sobe um pixel nativo na inspiração. Os pés ficam imóveis.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "262d651b9bb8b222e1f03ddedc8ed2350f778da5b43235175553af9d6fca6309",
+        "quadro": "cf24436eb95a13d40e268c23b8ace71115d1ea935f2b56c990e44aa118054b96"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 2,
+      "pose": "idle-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-03",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/idle-03.png",
+        "quadro": "frames/06/idle-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Brilho na lente próxima ou piscada do Irmão. A base permanece fixa.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "de00a709d742aaf8a37888c828d85836284839b20932ff6191bc2cfcbb1f7cbe",
+        "quadro": "53384bd3906fbbeff54947ed060751f73a1a4fc4b4fc59fb846fdcb9791b1ac5"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 3,
+      "pose": "idle-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#idle-04",
+        "referencia": "../fafaz-assets/06-idle-01.png",
+        "retorno": "idle-01"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/idle-04.png",
+        "quadro": "frames/06/idle-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Retorno exato à primeira posição, sem deslocamento.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "fbda5f5d0e2ba95aec4e9df973f2cdcaf4faf2467e5e81fcd1a9811b9e629e46",
+        "quadro": "d8d9ecd7a96c30167bdeca6fac02e26cc4fea573a34a9787c40efcc3eaaca21d"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 4,
+      "pose": "run-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-01",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-01.png",
+        "quadro": "frames/06/run-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Contato da perna próxima, braço oposto à frente e pé de trás alto.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "61ef0545ff5ccd471f3dc739967efa2f40553078d597efd4cdd450de79f0aa74",
+        "quadro": "520bbac189a616b5954c13b5a06f9bddc4733607611028ebfb8f15eabd13868c"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 5,
+      "pose": "run-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-02",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-02.png",
+        "quadro": "frames/06/run-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Apoio sob o quadril. Cabeça e tronco descem juntos.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "793cb01c2b2dcd349eb66a6acc88d1c3d14fe179583ee886f9ef23c27cb39744",
+        "quadro": "c70e49fce07bfa2e02f6269a6f5e4d75e3e19d3a9b1b9ac76bc205b2097d6e9c"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 6,
+      "pose": "run-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-03",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-03.png",
+        "quadro": "frames/06/run-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Passagem com as duas solas fora do chão e joelho distante avançando.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "7e1d1141d3f58d1d9b516c04cb65e9984ab35a3fa1a7b96aecf7cc1ded64784f",
+        "quadro": "f4f58f15edb05672a9e1a0231af2ba792d217d77b680d3d17ef448119f9b4360"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 7,
+      "pose": "run-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-04",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-04.png",
+        "quadro": "frames/06/run-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Contato da perna distante. O antebraço próximo cruza a roupa nos visuais 00 a 05.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "8cc26d5de0de6081f993e175d933d29fb8e1a33e2a4a599ffca73d95716bf626",
+        "quadro": "6e403ce9da1c5af3a25680db693ef095e6aa4b8ff39d736db8439684393114dd"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 8,
+      "pose": "run-05",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-05",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-05.png",
+        "quadro": "frames/06/run-05.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Apoio invertido com o mesmo nível de quadril do primeiro apoio.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "0eaaffa0a44b55a8d6bf16d2778f153d5989bab24d7d1f4fc7b72b9e03e38ed0",
+        "quadro": "e6bb3fd70bc3d4763649f42ae82111dd483243afb7321e985208a6a921dbbbce"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 9,
+      "pose": "run-06",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#run-06",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/run-06.png",
+        "quadro": "frames/06/run-06.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Passagem inversa que prepara o contato do quadro 4. A cabeça conserva a altura.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "e0a14f9bbda3be79d98d9ce863254afb165ac9ef44b1036e9905f706e7f24dbb",
+        "quadro": "bf68b3744eb1039391f504946d4db7069268680795ade64900993ce1cd659965"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 10,
+      "pose": "jump",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#jump",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/jump.png",
+        "quadro": "frames/06/jump.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Joelhos recolhidos e mão livre alta, sem cortar tênis ou dedos.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2998024715677ed4ce244cff953c1db8456779b655776708a3de549c4cda1c83",
+        "quadro": "64ecf0e915e1a7853060bf7dc6cd2ea70257286cbef9cad6690c5be73fe453b8"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 11,
+      "pose": "fall",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#fall",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/fall.png",
+        "quadro": "frames/06/fall.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Pernas estendidas, braços de equilíbrio e gravata projetada na queda.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "a746a5be47bc5b3a1dd730593387e6941cba292b10366fbe6d843d31ecbc48ea",
+        "quadro": "e46cefd30328ec05231f369984b64cffb984fa63b69db3994c45b48b646bd4de"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 12,
+      "pose": "hurt",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#hurt",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/hurt.png",
+        "quadro": "frames/06/hurt.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Cabeça recuada diante do impacto, ombros erguidos e boca aberta.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "16ee34f24ed1faacebec9a8e939ed5764c6752f01d8411b0102cb7e7c6dc9b0d",
+        "quadro": "8024b5a821df0a7e3a7c137772da4394577b2c9c5788ca37a7c2cb427a1b346d"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 13,
+      "pose": "celebrate-01",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-01",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/celebrate-01.png",
+        "quadro": "frames/06/celebrate-01.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Sorriso e mãos que se erguem. No terno, a mão próxima fica na Bíblia.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "180906848a5b02feb2dc6d8f911151f5e885902288e4026a1d4b10d8278b50f1",
+        "quadro": "c2d23a62455e760a84504f597ac830228798dc20c19b7afe56b0421ee77c522a"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 14,
+      "pose": "celebrate-02",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-02",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/celebrate-02.png",
+        "quadro": "frames/06/celebrate-02.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Os pés deixam o chão. As pontas da bandana recolhem atrás do punho.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "9ebe258145b159616c2b05451d930124a9914137c32d9780e6ece7efef3f28b3",
+        "quadro": "0848ed6e62d58fb407646d3fd76756a623d1d61636448ca663490d9732563f31"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 15,
+      "pose": "skid",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#skid",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/skid.png",
+        "quadro": "frames/06/skid.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "O pé da frente freia, com a cabeça atrás do eixo do quadril.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "4286a23ceea3ad47cb988d5bcb8537e133fc7cee960d375692d5097f6e6dd69f",
+        "quadro": "3b271a75ae7b49f0f68537717efa1ee82982454a59d658a3ce978368b568c608"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 16,
+      "pose": "land",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#land",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/land.png",
+        "quadro": "frames/06/land.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Joelhos dobrados e quadril baixo. As solas voltam ao apoio sem esticar a célula.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "abe8c604f22e094a98858e3b37ad634e4d08714aa03778b1ee6732a7232e1f32",
+        "quadro": "110e03a3a73080d15fa332840da24eb8d93994bebf225561cfe135b6dbbe234d"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 17,
+      "pose": "celebrate-03",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-03",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/celebrate-03.png",
+        "quadro": "frames/06/celebrate-03.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Ápice do pulinho. Contorno livre entre mão e bandana. Só o braço livre do Irmão se ergue.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "aa04d892edffa8d84458625b4e7e1f2ebb8a4181321fcdf05e64ff62b79929ec",
+        "quadro": "ce501dfabd537a260fad8e94be387967b44ea1adffa035ea35fad1dc7ec2fdb7"
+      }
+    },
+    {
+      "visual": "06",
+      "indice": 18,
+      "pose": "celebrate-04",
+      "estado": "validado",
+      "origem": {
+        "fonte": "src/desenho.mjs",
+        "pose": "src/poses.mjs#celebrate-04",
+        "referencia": "../fafaz-assets/06-idle-01.png"
+      },
+      "arquivos": {
+        "nativo": "nativos/06/celebrate-04.png",
+        "quadro": "frames/06/celebrate-04.png"
+      },
+      "revisao": {
+        "tecnica": "PNG RGBA8 e alfa binário. Matriz e ampliação 4× idênticas.",
+        "visual": {
+          "pose": "Solas de volta ao chão, sorriso e braços descendo. O Irmão fecha os olhos.",
+          "figurino": "Olhos livres, cabelo de lado, terno marinho e sapatos pretos. A Bíblia se move com o peito. A cruz, o corte dourado e o marcador permanecem à vista. A gravata se inclina com o gesto.",
+          "sentidos": [
+            "direita",
+            "esquerda"
+          ]
+        }
+      },
+      "sha256": {
+        "nativo": "2f05aa3e0fcde4ce78180aa2263027b86a9e2f3c448da24ccd360719a0f0fdeb",
+        "quadro": "8d1f28f84db92353c4f6b0db62563e03413f54736330cc20e35be918dcd0d804"
+      }
+    }
+  ],
+  "atualizado": "2026-12-30T23:19:53.271Z",
+  "resumo": {
+    "combinacoes": 133,
+    "validados": 133,
+    "pendentes": 0
+  },
+  "proximaAcao": "Nenhuma pendência da etapa B. Rever em preview/index.html.",
+  "folhas": {
+    "sheets/visuais/00.png": "bb3c0d2e9be8dc5e550133fca0664edc2b8eebe1a0f2022fddce29654aa4174d",
+    "sheets/visuais/01.png": "8dbe6e532ce7b2f1c64859533cbafdde9b525bd25b7136118d491ad84eee0fcb",
+    "sheets/visuais/02.png": "cf521f50fba1f8fa27956609c9b407617f07b6e96024bc08e3d8b301d99cd3f5",
+    "sheets/visuais/03.png": "b0524593dfc59140c417489324e40e39b084e3469f4cf5a9a2d0ed7e77b8ff43",
+    "sheets/visuais/04.png": "2f0e2835283d98f2e97b92e194f79e8b20c6704cc2f28c29d9f6b0b62c35692a",
+    "sheets/visuais/05.png": "3d95a5181154d0dcf28a683085c07ee6186bec19eb125c30528defd4f12ce49c",
+    "sheets/visuais/06.png": "4e9b58c4b174cfeb920813193c2736458d034eb9139b7bb6b9978b0ade7e9f57",
+    "sheets/camadas/skirt.png": "18a64db756213aca0f3715e00047bed9ef713006ada015d7f6e998adc49e0d40",
+    "sheets/camadas/bodice.png": "241704346077d26dbad1aa1df4f2028a4940bf8d8201cb94ae5391aaaa378522",
+    "sheets/camadas/necklace.png": "b84e496a86e9a04b94927085b822f38e503f4befd9e5ff94417d7a1c374b00d7",
+    "sheets/camadas/crown.png": "7f4b93085f8d252efeedc4e2a76309bed372219f6f6f34e5c977ff24072cbbd4",
+    "sheets/camadas/cape.png": "a75680ff40632d937a8e8250e487e36de3efc431b9b19ee53e83ea92612210f4"
+  },
+  "conferenciaFinal": {
+    "estado": "Etapa B validada",
+    "manifesto": "4a0036ba1c5d88fb677500f0cd147f3bb0d1dea5f845698f87d1f902f4cb8c7c",
+    "leitura": {
+      "arquivo": "revisao/leitura.json",
+      "sha256": "074448c6370616b1b92b3ec9f95dc7bf83c28b8ac2ae77fcf490e8d7efa68b89",
+      "metodo": "Leitura de cinco poses a 64 × 96 e 128 × 192 com as oito referências. Inspeção dos desenhos ampliados, dos ciclos, dos painéis nos dois sentidos e das trocas do visual 03 ao 06."
+    },
+    "arte": {
+      "combinacoes": 133,
+      "pecas": 95,
+      "folhas": 12,
+      "reservadasTransparentes": 60
+    },
+    "previa": {
+      "arquivo": "preview/index.html",
+      "ensaio": "revisao/navegadores.json",
+      "motores": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "comparacoesPorMotor": 532,
+      "trocasPorMotor": 48,
+      "downloadsPorMotor": 4,
+      "ciclos": [
+        "idle",
+        "run",
+        "celebrate"
+      ]
+    },
+    "jogador": {
+      "ensaio": "revisao/jogador.json",
+      "escopo": "Cena virtual isolada. Jogador, controles, física, animações e carregador originais. Catálogo em memória somente com Fafaz. Sem som, fases ou progressão.",
+      "comparacoesRGBA": 532,
+      "trajetos": 14,
+      "estadosPorSentido": 8
+    },
+    "pendencias": []
+  }
+}

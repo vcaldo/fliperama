@@ -1,0 +1,240 @@
+:root {
+  --papel: #f7f3e7;
+  --painel: #fffdf6;
+  --linha: #d6d3ca;
+  --fonte: #5b5766;
+}
+body { min-width: 290px }
+.limite { width: min(1380px, calc(100% - clamp(32px, 7vw, 104px))); margin-inline: auto }
+[hidden], .simbolos { display: none !important }
+button, input, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button, a, .colisao, input { cursor: pointer }
+button, a { transition: background-color .12s, color .12s }
+button { appearance: none; background: none; border: 0; padding: 0 }
+button:disabled { opacity: .38; cursor: default }
+a { text-underline-offset: .25em }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #3374ec; outline-offset: 3px; z-index: 4 }
+button svg, a:not(.marca) svg { width: 20px; height: 20px; fill: currentColor; display: block }
+.inverter { transform: scaleX(-1) }
+.topo { background: var(--tinta); color: var(--papel) }
+.topo .limite, nav, nav a, .ferramentas, .ajustes, .botoes, .transporte, .reprodutor, #sequencia,
+.dados-pose, #animacoes, #visuais button, .cores, #fundos, .colisao, .ajuda, .titulo, .links, .links a, footer { display: flex; align-items: center }
+.topo .limite { min-height: 74px; gap: 16px }
+.topo h1 { font-size: 19px; line-height: 1.65; font-weight: 650; letter-spacing: -.025em; border-left: 1px solid #696678; padding-left: 21px }
+.versao { padding: 4px 7px; color: var(--ciano); background: #2a3845; line-height: 1 }
+nav { margin-left: auto; gap: 25px; font-size: 14px; font-weight: 650 }
+nav a { text-decoration: none; gap: 8px }
+nav .prova svg, .links a svg { width: 14px; height: 14px }
+.prova:hover { color: var(--ciano) }
+.baixar { background: var(--sol); color: var(--tinta); font-weight: 750; padding: 10px 16px; border-radius: 4px; box-shadow: inset 0 -3px #d39728 }
+.baixar:hover { background: #ffdd79 }
+.bancada { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(282px, 24vw, 335px); gap: 22px; align-items: stretch }
+.bloco { border: 2px solid var(--tinta); border-radius: 7px; background: var(--painel); box-shadow: 0 4px var(--tinta); min-width: 0 }
+.estudio { display: flex; flex-direction: column }
+.ferramentas { padding: 11px 14px; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+.botoes { gap: 2px }
+.botoes button, .escala output { min-width: 34px; min-height: 34px; display: grid; place-items: center; border-radius: 4px; font-size: 14px; font-weight: 680 }
+.botoes button[aria-pressed=true] { background: var(--tinta); color: var(--papel) }
+.botoes button:hover:not([aria-pressed=true], :disabled), .reprodutor button:hover:not(:disabled) { background: #e8e4d8 }
+.botoes.modos button { padding: 0 13px }
+.ajustes { gap: 12px }
+.escala { padding-left: 12px; border-left: 1px solid var(--linha) }
+.escala output { font: 700 16px/1 var(--mono) }
+.escala svg { width: 16px }
+#palco {
+  --piso: 38px;
+  position: relative; isolation:isolate; display: grid; flex: 1;
+  background-color: var(--claro); border-block: 2px solid var(--tinta);
+  min-height: max(clamp(354px, 46vh, 550px), calc(60px + var(--altura, 288px)));
+}
+#palco[data-fundo="escuro"], #palco[data-fundo="noite"] { background: var(--escuro) }
+.quadriculado, #palco[data-fundo="grade"] {
+  background: repeating-conic-gradient(#dbd8d1 0% 25%, #eeece5 0% 50%) 0 0/24px 24px
+}
+#vila { position: absolute; inset: 0; z-index: -1 }
+#palco { overflow: hidden }
+#personagens { display: flex; align-items: stretch; justify-content: space-evenly; position: relative }
+#personagens figure { display: grid; grid-template-rows: 1fr var(--piso); justify-items: center; align-items: end; flex: 1; position: relative }
+#personagens figure + figure { border-left: 1px solid #12102133 }
+.sprite { position: relative; width: var(--largura); height: var(--altura) }
+.sprite canvas { display: block; width: 100%; height: 100% }
+#personagens figcaption {
+  height: var(--piso); color: white; width: 100%; display: grid; place-items: center; font: 700 13px/1 var(--mono);
+  text-align: center; text-transform: uppercase; letter-spacing: .06em; padding-inline: 5px;
+  background: var(--tinta)
+}
+#palco:is([data-fundo="dia"],[data-fundo="noite"]) figcaption { background: #191828b8; padding-top: 6px }
+#personagens figcaption.atual { color: var(--sol) }
+#palco.guias figure::before {
+  content: ''; position:absolute; inset: 0 50% var(--piso) auto; border-right: 1px dashed #e83838; box-shadow: 1px 0 #ffffff66
+}
+.guias .sprite::after {
+  content:''; position:absolute; left:18.75%; right:18.75%; top:2.083333%; bottom:2.083333%;
+  outline: 2px solid #fb3529; box-shadow: 0 0 0 3px #ffffff90;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), red calc(50% - 1px) calc(50% + 1px), transparent 0) center/100% 14px no-repeat,
+              linear-gradient(transparent calc(50% - 1px), red calc(50% - 1px) calc(50% + 1px), transparent 0) center/14px 100% no-repeat
+}
+.transporte { justify-content: space-between; gap: 12px; padding: 14px 18px }
+.reprodutor { gap: 4px }
+.reprodutor button { width: 36px; height: 40px; display: grid; place-items: center; border-radius: 4px }
+.reprodutor #play { width: 48px; height: 44px; background: var(--fogo); border: 2px solid var(--tinta); box-shadow: 0 2px var(--tinta) }
+.reprodutor #play:hover:not(:disabled) { background: #ff785e }
+#play svg { width: 22px; height: 22px }
+#play:active:not(:disabled) { transform: translateY(2px); box-shadow: none }
+#sequencia { gap: 5px; justify-content: center; flex: 1 }
+#sequencia button {
+  position:relative; font: 700 14px/1 var(--mono); background: var(--papel); border: 1px solid #d6d2c7;
+  min-height: 34px; border-radius: 3px; flex: 1 1 0; max-width: 54px;
+}
+#sequencia [aria-current=true] { background: var(--sol); border-color: var(--tinta); box-shadow: inset 0 -3px #d99a2a }
+#sequencia button:hover { border-color: var(--tinta) }
+.dados-pose { flex-direction: column; min-width: 126px; align-items: flex-end; gap: 4px }
+#pose { font: 700 16px/1.1 var(--mono) }
+#velocidade { color: var(--fonte); font-size: 12px; white-space: nowrap }
+#animacoes { padding: 0 12px; min-height: 54px; gap: 1px; border-top: 1px solid var(--linha); justify-content: space-between }
+#animacoes button { padding: 0 9px; font-weight: 650; font-size: 14px; min-height: 54px; position: relative; color: var(--fonte) }
+#animacoes [aria-pressed=true], #animacoes button:hover { color: var(--tinta); background: #fff3dc }
+#animacoes [aria-pressed=true]::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: var(--fogo) }
+.figurino { display: flex; flex-direction: column }
+.figurino h2 { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding-inline: 18px; min-height: 56px; font: 800 20px var(--texto); letter-spacing: -.035em }
+#selecao { color: var(--fonte); font-weight: 600 }
+#visuais { flex: 1; display: grid; grid-template-rows: repeat(7, 1fr) }
+#visuais button {
+  position: relative; gap: 12px; padding: 3px 14px; font-size: 15px; font-weight: 650; border-top: 1px solid var(--linha);
+  text-align: left; min-height: 54px; letter-spacing: -.015em
+}
+#visuais button:hover { background: var(--papel) }
+#visuais button[aria-pressed=true] { background: var(--sol); border-color: var(--tinta); box-shadow: 0 1px var(--tinta); z-index: 1 }
+#visuais button:focus-visible { outline-offset: -3px }
+#visuais .codigo { font: 700 13px/1 var(--mono); color: var(--fonte) }
+#visuais img { width: 32px; height: 48px; flex-shrink: 0 }
+#visuais svg { margin-left: auto; width: 18px; height: 18px; flex-shrink: 0 }
+#visuais [aria-pressed=false] svg { visibility: hidden }
+.ambiente { padding: 12px 18px 14px; background: var(--papel); border-top: 1px solid var(--tinta); border-radius: 0 0 6px 6px }
+.cores, .colisao { min-height: 35px }
+.cores { justify-content: space-between; gap: 12px }
+#fundos { gap: 9px }
+#fundos button { width: 28px; height: 28px; border: 1px solid var(--tinta); border-radius: 3px }
+#fundos [aria-pressed=true], #fundos button:hover { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta) }
+#fundos [data-valor=dia] { background: linear-gradient(#81d9ed 50%, #f5ce80 50% 70%, #d07c5f 70%) }
+#fundos [data-valor=noite] { background: linear-gradient(#252344 50%, #796099 50% 70%, #534570 70%) }
+#fundos [data-valor=claro] { background: var(--claro) }
+#fundos [data-valor=escuro] { background: var(--escuro) }
+#fundos [data-valor=grade] { background: repeating-conic-gradient(#bcb9b3 0% 25%, #fff 0% 50%) 0 0/12px 12px }
+.colisao { margin-top: 7px; gap: 10px }
+.colisao span + span { font: 13px var(--mono); color: var(--fonte) }
+.colisao input { margin: 0 0 0 auto; appearance: none; width: 42px; height: 23px; border-radius: 4px; background: #d7d4ca; border: 2px solid var(--tinta) }
+.colisao input::after { display: block; margin: 3px; content:''; width: 13px; height: 13px; background: var(--tinta) }
+.colisao input:checked { background: var(--ciano) }
+.colisao input:checked::after { margin-left: 22px }
+.ajuda { margin: 20px 0 30px; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--fonte) }
+.ajuda b, kbd { font-family: var(--mono); color:var(--tinta) }
+.ajuda i { margin-inline: 8px }
+kbd { border: 1px solid #c8c3b9; border-bottom-width: 2px; padding: 2px 6px; border-radius: 4px; background: var(--painel); font-size: 13px }
+kbd:not(:first-child) { margin-left: 9px }
+.detalhes { border-top: 2px solid var(--tinta) }
+.titulo { justify-content: space-between; margin-block: 20px 16px; gap: 12px }
+.titulo h2, .montagem h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.04em }
+.mesa { display: grid; grid-template-columns: minmax(350px, 512px) minmax(300px, 1fr); gap: clamp(24px, 4vw, 60px) }
+.mapa { position: relative; outline: 1px solid var(--tinta); width: 100%; aspect-ratio: 16/9 }
+#folha { display: block; width: 100%; height: auto }
+#indices { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(3, 1fr) }
+#indices button { box-shadow: inset 0 0 0 1px #19182829; display: grid; place-items: start; font: 700 12px/1.1 var(--mono) }
+#indices button[aria-current=true], #indices button:hover:not(:disabled) { outline: 3px solid var(--fogo); outline-offset: -2px; z-index: 1 }
+#indices button:focus-visible { outline: 3px solid #3374ec; outline-offset: -2px }
+#indices span { padding: 1px 3px; background: #fffdf6e0 }
+.mesa p { color: var(--fonte); margin-top: 12px; font-size: 14px; line-height: 1.45 }
+.montagem h3 { font-size: 22px }
+#pilha { margin-block: 20px; display: flex; flex-wrap: wrap; gap: 10px }
+#pilha a { text-align: center; text-decoration: none; white-space: nowrap; font: 700 12px var(--mono) }
+#pilha canvas { display: block; margin-bottom: 5px; border: 1px solid #b2afa6; box-sizing: content-box }
+#pilha a:hover canvas { border-color: var(--fogo) }
+.links { gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 650 }
+.links a { gap: 4px }
+footer { margin-top: 36px; padding: 18px 0 30px; color: var(--fonte); border-top: 1px solid #c7c3b9; justify-content: space-between }
+footer, .arquivos { flex-wrap: wrap; gap: 18px 26px }
+.arquivos { display: flex }
+#erro { padding: 16px; color: #962218 }
+@media (max-width: 1130px) {
+  .limite { width:calc(100% - 40px) }
+  .bancada { gap: 15px }
+  .botoes.modos button { padding: 0 9px }
+  #animacoes { padding: 0 5px }
+  #animacoes button { font-size: 13px; padding: 0 6px }
+  .dados-pose { min-width: 112px }
+  #visuais button { font-size: 14px; gap: 9px; padding-inline: 10px }
+}
+@media (max-width: 980px) {
+  .bancada { grid-template-columns: minmax(0,1fr); margin-top: 16px }
+  .figurino h2 { min-height: 43px }
+  #visuais { grid-template-columns: repeat(7, minmax(0,1fr)); grid-template-rows: auto }
+  #visuais button { display: flex; flex-direction: column; justify-content: flex-start; padding: 6px 4px; gap: 5px; text-align: center; font-size: 12px }
+  #visuais button svg { display: none }
+  #visuais .codigo { position: absolute; left: 7px; top: 8px; font-size: 11px }
+  .ambiente { display: flex; align-items: center; justify-content: space-between; padding-block: 8px; flex-wrap: wrap }
+  .colisao { margin: 0 }
+  .topo .limite { gap: 12px; min-height: 62px }
+  .topo h1 { font-size: 16px; padding-left: 12px }
+  nav { gap: 15px }
+  .marca svg { width: 136px }
+  .mesa { grid-template-columns: minmax(0,512px) minmax(220px,1fr) }
+  #palco { min-height: max(310px, calc(58px + var(--altura, 288px))) }
+}
+@media (max-width: 740px) {
+  .limite { width: calc(100% - 24px) }
+  .topo h1, .versao { display: none }
+  .mesa { grid-template-columns: minmax(0, 512px); justify-content: center }
+  .montagem { grid-row: 1 }
+  #animacoes { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 }
+  #animacoes button { min-height: 38px; font-size: 13px }
+  .ferramentas { padding: 8px }
+  .botoes button { font-size: 13px }
+  .botoes.modos button { padding-inline: 8px }
+  .ajustes { gap: 6px }
+  .escala { padding-left: 6px }
+  .transporte { padding: 8px 10px }
+  #visuais { grid-template-columns: repeat(4, 1fr) }
+  #visuais button { font-size: 12px; justify-content: center }
+  #visuais button:nth-child(5) { grid-column: span 2 }
+  .ajuda span:last-child { display: none }
+  .ajuda i { margin-inline: 2px }
+  .ajuda { font-size: 12px }
+  .titulo .rotulo, footer.rotulo { font-size: 11px }
+}
+@media (max-width: 550px) {
+  .arquivos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100% }
+  .marca svg { width: 106px; height: 30px }
+  nav { font-size: 12px; gap: 12px }
+  nav .baixar { padding: 9px; gap: 4px }
+  .baixar svg { width: 15px; height: 15px }
+  nav .prova svg { display:none }
+  .bancada { margin-top: 12px }
+  .topo .limite { min-height: 54px; gap: 5px }
+  .modos { width: 100% }
+  .modos button { flex: 1; white-space: nowrap }
+  .ajustes { width: 100%; justify-content: space-between }
+  .escala { border: none }
+  .botoes button { min-height: 32px }
+  .ferramentas { gap: 4px; padding: 6px }
+  .transporte { flex-wrap: wrap; gap: 7px }
+  #sequencia { order: 3; min-width: 100% }
+  #sequencia button { max-width: none; min-height: 28px }
+  #sequencia:has(:only-child) { display:none }
+  #animacoes button { font-size: 12px; padding: 0 2px }
+  #palco { min-height: max(236px, calc(56px + var(--altura, 192px))) }
+  #personagens figcaption { font-size: 10px; padding-inline: 2px; letter-spacing: 0 }
+  #visuais .codigo { top: 6px; left: 5px }
+  #visuais button { padding: 5px 2px; letter-spacing:-.02em }
+  .cores, .colisao { width: 100% }
+  .colisao { margin-top: 5px }
+  .titulo h2 { font-size: 19px }
+}
+@media (max-width: 360px) {
+  .marca svg { width: 86px }
+  nav { gap: 8px }
+  .botoes.modos button { padding-inline: 4px; font-size: 12px }
+  .ajuda { line-height: 1.8 }
+  #visuais .codigo { font-size: 10px }
+  .titulo { flex-wrap: wrap }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }

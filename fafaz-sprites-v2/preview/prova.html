@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>Fafaz · Prova de leitura</title>
+  <link rel="stylesheet" href="identidade.css">
+  <style>
+    body { width:1280px; height:720px; margin:auto; background:var(--papel) }
+    header, .linha, .originais { display:grid; align-items:center; padding: 0 36px }
+    header { grid-template-columns: 196px 1fr auto; height:76px; background:var(--tinta); color:var(--papel) }
+    header h1 { font:800 22px/1 var(--texto); letter-spacing:-.02em; border-left:1px solid #676273; padding-left:24px }
+    header .rotulo { color:var(--ciano) }
+    .linha { grid-template-columns:168px repeat(5, 1fr); height:116px; text-align:center }
+    .linha > div:first-child, .originais > div { text-align:left }
+    .linha > div:first-child b, .originais b { display:block; font-size:17px; margin-bottom:5px }
+    .linha img { margin:auto }
+    .nomes { height:46px; font-size:15px; font-weight:700 }
+    .nomes em { color:#b63322; font-style:normal; padding-right:8px; font-family:var(--mono) }
+    .claro { background:var(--claro) }
+    .noite { color:var(--papel); background:var(--escuro) }
+    .zoom { height:210px }
+    .originais { height:156px; grid-template-columns:168px repeat(8, 1fr); background:#dedbcf; border-top:2px solid var(--tinta) }
+    .originais a { text-decoration:none; text-align:center; color:var(--tinta); font:700 12px var(--mono) }
+    .originais img { display:block; height:112px; margin:0 auto 6px }
+    /* Excluir, só na miniatura, as manchas nos cantos da referência do colete. */
+    img[alt$="05-idle-01"] { clip-path:polygon(27% 0,68% 0,72% 20%,82% 45%,83% 100%,18% 100%,16% 45%,25% 20%) }
+    a:focus-visible { outline:3px solid var(--fogo) }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="marca" href="index.html" aria-label="Fafaz · Abrir animações"></a>
+    <h1>Prova de leitura</h1>
+    <span class="rotulo">Etapa B &nbsp; / &nbsp; V2 &nbsp; · &nbsp; Grade 16 × 24</span>
+  </header>
+  <div class="linha nomes">
+    <div class="rotulo">Visual &nbsp; / &nbsp; Pose</div>
+    <div><em>00</em>Repouso</div><div><em>00</em>Corrida</div><div><em>00</em>Salto</div>
+    <div><em>05</em>Metaleiro</div><div><em>06</em>Irmão Fafaz</div>
+  </div>
+  <div class="linha claro"><div><b>Fundo claro</b><span class="rotulo">64 × 96 · 1×</span></div></div>
+  <div class="linha noite"><div><b>Fundo escuro</b><span class="rotulo">64 × 96 · 1×</span></div></div>
+  <div class="linha zoom"><div><b>Ampliação</b><span class="rotulo">128 × 192 · 2×</span></div></div>
+  <div class="originais"><div><b>Referências</b><span class="rotulo">Originais HD</span></div></div>
+  <script src="marca.js"></script>
+  <script>
+    for (const linha of document.querySelectorAll('.linha:not(.nomes)')) {
+      for (const pose of ['00/idle-01', '00/run-01', '00/jump', '05/idle-01', '06/idle-01']) {
+        const img = new Image()
+        img.src = '../frames/' + pose + '.png'
+        img.className = 'pixel'
+        img.width = linha.classList.contains('zoom') ? 128 : 64
+        img.alt = pose
+        linha.append(img)
+      }
+    }
+    let semOriginais = false
+    function usarPrancha() {
+      if (semOriginais) return
+      semOriginais = true
+      location.replace('prova-inicial.png')
+    }
+    for (const visual of ['00', '00', '01', '02', '03', '04', '05', '06'].entries()) {
+      const pose = visual[0] === 1 ? '02' : '01'
+      const id = visual[1] + '-idle-' + pose
+      const a = document.createElement('a')
+      a.href = '../../fafaz-assets/' + id + '.png'
+      const img = new Image()
+      img.onerror = usarPrancha
+      img.src = a.href
+      img.alt = 'Referência ' + id
+      a.append(img, id)
+      document.querySelector('.originais').append(a)
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fafaz · Originais e figurinos</title>
+  <link rel="stylesheet" href="identidade.css">
+  <style>
+    header { height:76px; background:var(--tinta); color:var(--papel) }
+    header > div { max-width:1280px; margin:auto; height:100%; display:flex; align-items:center; gap:26px; padding:0 32px }
+    h1 { font:800 22px/1.1 var(--texto); letter-spacing:-.03em; border-left:1px solid #676273; padding-left:24px }
+    header .rotulo { color:var(--ciano); margin-left:auto }
+    main { max-width:1280px; margin:auto; display:grid; grid-template-columns:repeat(4,1fr) }
+    figure { height:322px; position:relative; display:grid; grid-template-rows:51px 240px 31px; border-bottom:1px solid #19182833 }
+    figure:nth-child(even) { background:#c6e8df }
+    figure:nth-child(n+5) { background:#c6e8df }
+    figure:nth-child(even):nth-child(n+5) { background:var(--papel) }
+    figure:target { box-shadow:inset 0 0 0 4px var(--fogo) }
+    h2 { display:flex; gap:12px; align-items:center; margin:0; justify-content:center; font:750 19px/1 var(--texto); letter-spacing:-.025em }
+    h2 b { font:700 15px var(--mono); color:#a73125 }
+    .par, figcaption { display:grid; grid-template-columns:1fr 1fr; justify-items:center; align-items:end; padding:0 8px }
+    .par a { display:block; line-height:0 }
+    .par img { display:block }
+    .hd { height:234px; width:156px }
+    #ref-05-idle-01 .hd { clip-path:polygon(29% 0,65% 0,65% 18%,70% 22%,72% 40%,80% 51%,80% 61%,69% 63%,65% 83%,70% 91%,81% 94%,81% 100%,21% 100%,21% 90%,25% 75%,28% 62%,18% 59%,18% 40%,24% 22%,30% 19%) }
+    .pixel { width:128px; height:192px; margin-bottom:2px }
+    figcaption { color:var(--parcial); font:700 12px var(--mono); align-items:center; margin-bottom:6px }
+    a:focus-visible { outline:3px solid var(--fogo) }
+    @media (max-width:1239px) { main { grid-template-columns:repeat(2,1fr); max-width:820px } }
+    @media (max-width:800px) { header .rotulo { display:none } }
+    @media (max-width:620px) {
+      main { grid-template-columns:100%; max-width:410px }
+      header { height:60px }
+      .marca svg { width:108px }
+      header > div { padding:0 12px; gap:12px }
+      h1 { font-size:16px; padding-left:12px }
+      figure:nth-child(n+5) { background:var(--papel) }
+      figure:nth-child(even):nth-child(n+5) { background:var(--claro) }
+    }
+  </style>
+</head>
+<body>
+  <header><div>
+    <a class="marca" href="index.html" aria-label="Fafaz · Abrir animações"></a>
+    <h1>Originais e figurinos</h1>
+    <span class="rotulo">8 referências &nbsp; / &nbsp; 7 visuais &nbsp; / &nbsp; V2</span>
+  </div></header>
+  <main></main>
+  <noscript><a href="referencias.png">Ver as oito referências</a></noscript>
+  <script src="marca.js"></script>
+  <script>
+    const nomes = ['Baile', 'Inspiração', 'Coturnos', 'Jeans e corrente', 'Morcego',
+      'Bandana e munhequeiras', 'Metaleiro', 'Irmão Fafaz']
+    const itens = ['00', '00', '01', '02', '03', '04', '05', '06']
+    let semOriginais = false
+    function usarPrancha() {
+      if (semOriginais) return
+      semOriginais = true
+      location.replace('referencias.png')
+    }
+    for (const [j, visual] of itens.entries()) {
+      const pose = j === 1 ? 'idle-02' : 'idle-01'
+      const id = visual + '-' + pose
+      const arquivo = '../../fafaz-assets/' + id + '.png'
+      const figura = document.createElement('figure')
+      figura.id = 'ref-' + id
+      figura.innerHTML = '<h2><b>' + visual + '</b>' + nomes[j] + '</h2>' +
+        '<div class="par"><a title="Abrir ilustração original" href="' + arquivo + '">' +
+        '<img class="hd" alt="Original ' + id + '"></a>' +
+        '<a title="Abrir quadro de jogo" href="../frames/' + visual + '/' + pose + '.png">' +
+        '<img class="pixel" alt="Sprite ' + id + '" src="../frames/' + visual + '/' + pose + '.png"></a></div>' +
+        '<figcaption><span>' + id + '</span><span>64 × 96 · 2×</span></figcaption>'
+      const original = figura.querySelector('.hd')
+      // O pacote distribuível contém a prancha pronta e dispensa a pasta HD.
+      original.onerror = usarPrancha
+      original.src = arquivo
+      document.querySelector('main').append(figura)
+    }
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'nearest' })
+  </script>
+</body>
+</html>
