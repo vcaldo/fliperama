@@ -21,6 +21,10 @@ Ao acertar, você ganha um ponto pelo acerto e um por tentativa que sobrou. A de
 4. O Telegram abre `https://piruckle.fliperama.fun/games/piruckle/telegram#code=…`. O cliente remove o fragmento do histórico e troca o código por um cookie `HttpOnly`, `Secure` e `SameSite=Strict` com duração de 12 horas. Só os hashes ficam no `telegram.sqlite` do serviço.
 5. O servidor exige a sessão para abrir a partida, enviar palpites e consultar o ranking. O endereço sem código ou cookie orienta a voltar ao Telegram. Reabra pelo botão para retomar depois que a sessão expirar.
 
+## Desenvolvimento local
+
+Na raiz, rode `make dev-up`. Confira [a saúde](http://127.0.0.1:8182/healthz) e abra [a entrada do Piruckle](http://127.0.0.1:8182/games/piruckle/telegram). Sem sessão, a página orienta a voltar ao Telegram. Use `make dev-logs SERVICE=piruckle` para o diagnóstico. Para validar a sessão e o desafio diário com dados fictícios, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+
 ## Configuração
 
 Use o [`.env.example`](../../.env.example) e mantenha os valores reais no `.env` privado. O container do jogo não recebe o token do bot nem o segredo do webhook.

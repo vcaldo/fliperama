@@ -20,6 +20,8 @@ No celular, segure uma direção e use o outro dedo para erguer o braço ou merg
 
 ## Desenvolvimento
 
+Na raiz, rode `make dev-up` e abra [Tabelinha no Docker](http://127.0.0.1:8184/games/frisbee/). Para diagnosticar, confira [a saúde](http://127.0.0.1:8184/healthz) e `make dev-logs SERVICE=tabelinha`. Para validar o envio de recordes com sessão, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+
 Na raiz do Fliperama, execute `npm ci` e `npm start`. Abra [a partida local](http://127.0.0.1:4173/games/frisbee/). Em produção o [Caddy](../../Caddyfile.fliperama) encaminha `tabelinha.fliperama.fun` ao serviço `tabelinha:8080` preservando `Host`. O identificador interno continua sendo `frisbee`. Veja os guias do [bot](../../docs/telegram.md) e de [publicação](../../docs/publicacao.md).
 
 - O [módulo do jogo](index.js) usa o armazenamento de sessões do Fliperama. O cliente troca o código de uso único do fragmento por um cookie de sessão e limpa a URL. O código vence em 90 segundos e a sessão dura 12 horas.

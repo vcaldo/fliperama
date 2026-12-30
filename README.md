@@ -21,6 +21,34 @@ Copie o [prompt para criar um jogo no Fliperama](docs/prompt-novo-jogo.md) e pre
 
 ## Executar localmente
 
+### Bot e todos os jogos com Docker
+
+Instale GNU Make e Docker com Buildx e Compose com suporte a `--wait`. Confira com `docker context show` que o Docker é local. Na raiz do projeto, rode `make dev-up`. O comando usa [compose.yaml](compose.yaml) e [compose.override.yaml](compose.override.yaml) com [.env.example](.env.example). Não é preciso criar `.env` nem configurar o Telegram. Variáveis exportadas no terminal têm precedência, então deixe credenciais reais fora desse ambiente.
+
+| Comando | O que faz |
+| --- | --- |
+| `make dev-up` | Constrói e sobe todos os serviços em segundo plano e aguarda os testes de saúde. Repita após alterar o código. |
+| `make dev-status` | Mostra estado, saúde e portas, inclusive de contêineres parados. |
+| `make dev-logs` | Acompanha todos os logs. Use Ctrl+C para sair. |
+| `make dev-logs SERVICE=piruckle` | Acompanha só o serviço indicado pelo nome no Compose. |
+| `make dev-down` | Remove os contêineres e a rede local. Preserva o volume de cada serviço para a próxima execução. |
+
+As portas escutam apenas em `127.0.0.1`. Cada serviço responde a `GET /healthz` com HTTP 200 e `{"ok":true}`. Se uma porta estiver ocupada, defina a variável correspondente no terminal, por exemplo `make dev-up PIRUCKLE_PORT=9182`. Confira a porta publicada com `make dev-status`.
+
+| Serviço | Endereço padrão | O que verificar |
+| --- | --- | --- |
+| `bot` | [Saúde do bot](http://127.0.0.1:8180/healthz) | O servidor funciona com o webhook desativado sem credenciais. |
+| `hugatto` | [Hugatto](http://127.0.0.1:8181/games/hugatto/) | Jogue e consulte o placar web. |
+| `piruckle` | [Entrada do Piruckle](http://127.0.0.1:8182/games/piruckle/telegram) | Sem sessão, a página orienta a voltar ao Telegram. A imagem inclui Hunspell e os dois dicionários. |
+| `vestiario` | [Um Dia no Vestiário](http://127.0.0.1:8183/games/vestiario/) | Sem sessão, aparece o convite para o Telegram. Para jogar com sessão simulada, veja a [prévia](games/vestiario/README.md#desenvolver). |
+| `tabelinha` | [Tabelinha](http://127.0.0.1:8184/games/frisbee/) | Jogue e consulte o ranking. O envio de recordes exige sessão. |
+
+Para validar as sessões, siga os pré-requisitos do [ensaio local isolado](docs/publicacao.md#ensaio-local-isolado) e rode `node tests/compose/run.js` na raiz. Ele usa portas e volumes temporários e uma [Bot API simulada](tests/compose/mock.mjs) para testar o comando, o toque em **Jogar**, a página de destino e a troca do código por cookie em cada jogo. Não há contato com o Telegram real.
+
+Antes de atualizar uma instalação existente, siga a [migração](docs/publicacao.md#inventário-e-destino). Mudar só o nome do projeto não isola os volumes nomeados.
+
+### Servidor web com Node.js
+
 Use Node.js 20.10 ou superior e npm.
 
 ```sh
@@ -30,15 +58,7 @@ npm start
 
 Abra [Hugatto no servidor local](http://127.0.0.1:4173/games/hugatto/). O servidor escuta em `127.0.0.1:4173` por padrão. Use `HOST` e `PORT` para configurar a escuta e `FLIPERAMA_DATA_DIR` para mudar o diretório de dados, cujo padrão é `data/`. O jogo web pode rodar sem credenciais do Telegram. Para configurar o bot, siga o [guia do Telegram](docs/telegram.md).
 
-O Compose da raiz reúne `bot` (8180), `hugatto` (8181), `piruckle` (8182), `vestiario` (8183) e `tabelinha` (8184). As portas locais escutam apenas em loopback. Cada serviço tem seu próprio volume. Antes de atualizar uma instalação existente, siga a [migração](docs/publicacao.md#inventário-e-destino). Para testar sem tocar nos dados existentes, siga o [ensaio local isolado](docs/publicacao.md#ensaio-local-isolado).
-
-```sh
-docker compose up -d --build --wait
-```
-
-Abra [Hugatto](http://127.0.0.1:8181/games/hugatto/) ou [Tabelinha](http://127.0.0.1:8184/games/frisbee/) no Docker local. A Tabelinha também funciona [com npm start](http://127.0.0.1:4173/games/frisbee/). Para registrar um recorde, entre pelo cartão do Telegram.
-
-O Compose também constrói a imagem Alpine do Piruckle com o Hunspell e seus dois dicionários. A porta local `8182` serve para diagnóstico. A partida exige o botão do Telegram e uma sessão HTTPS. Veja a [configuração e a carga inicial do Piruckle](games/piruckle/README.md).
+Também é possível jogar [Tabelinha](http://127.0.0.1:4173/games/frisbee/) no mesmo servidor.
 
 ## Releases e deploy
 
@@ -61,7 +81,7 @@ Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks 
 
 ## Testes
 
-Instale GNU Make para os testes dos comandos de produção, que simulam o Terraform.
+Instale GNU Make para os testes dos comandos locais e de produção. Confira os pré-requisitos do [ensaio isolado](docs/publicacao.md#ensaio-local-isolado) para a suíte Docker.
 
 ```sh
 npm test

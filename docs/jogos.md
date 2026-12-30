@@ -28,6 +28,49 @@ Para a imagem compartilhada, confira se o [filtro do build](../.dockerignore) in
 
 O objeto retornado por `create` implementa `handle(req, res, path, prefix)` e, se necessário, `close()` para liberar recursos. Dentro de `handle`, a raiz do jogo é `/` e uma API como `/api/scores` pertence ao jogo. O [servidor de arquivos](../server/static.js) serve arquivos de uma raiz pública indicada pelo módulo. Guarde dados persistentes em um subdiretório próprio de `dataDir`, fora da raiz pública. O Hugatto tem [aliases e caminhos de dados legados](publicacao.md#inventário-e-destino).
 
+## Verificar o serviço local
+
+O [Makefile](../Makefile) executa `make dev-up` com todos os serviços de [compose.yaml](../compose.yaml) e [compose.override.yaml](../compose.override.yaml). Mantenha o jogo fora de perfis opcionais. Por exemplo, para `meu-jogo`, confira se a porta `8185` está livre no host e no override. Adicione estas entradas às seções existentes.
+
+```yaml
+# compose.yaml
+services:
+  meu-jogo:
+    <<: *service
+    environment:
+      <<: *telegram
+      FLIPERAMA_SERVICE: meu-jogo
+      MEU_JOGO_ORIGIN: ${MEU_JOGO_ORIGIN:-https://meu-jogo.fliperama.fun}
+    volumes: [meu-jogo:/data]
+volumes:
+  meu-jogo:
+    name: ${MEU_JOGO_DATA_VOLUME:-fliperama_meu_jogo}
+```
+
+```yaml
+# compose.override.yaml
+services:
+  meu-jogo:
+    ports:
+      - "127.0.0.1:${MEU_JOGO_PORT:-8185}:8080"
+```
+
+Registre `MEU_JOGO_DATA_VOLUME=fliperama_meu_jogo` em [.env.example](../.env.example). O ensaio usa `MEU_JOGO_PORT=0` para alocar uma porta aleatória e substitui `MEU_JOGO_DATA_VOLUME` por um nome exclusivo. Trocar só o nome do projeto mantém o volume original.
+
+Execute estes comandos na raiz do repositório com o Docker local e sem credenciais reais.
+
+```sh
+make dev-up
+make dev-status
+curl -fsS http://127.0.0.1:8185/healthz
+curl -fsS http://127.0.0.1:8185/games/meu-jogo/
+make dev-logs SERVICE=meu-jogo
+```
+
+Confira `healthy`, a porta em loopback, HTTP 200 com `{"ok":true}` e o HTML do jogo certo. Ajuste o caminho se a entrada for restrita, como `/games/piruckle/telegram`. Saia dos logs com Ctrl+C e rode `make dev-down`. Documente no README da raiz e no do jogo o endereço local, a resposta esperada sem sessão e como validar a partida com a Bot API simulada.
+
+No [ensaio isolado](publicacao.md#ensaio-local-isolado), cubra também a rota local do jogo em `verifyDev`. Rode `node tests/compose/run.js` e confirme que os dados reaparecem após `make dev-down` e a recriação dos serviços.
+
 ## Integrar ao CI e ao deploy
 
 O [CI](../.github/workflows/ci.yml) e a [release manual](../.github/workflows/release.yml) usam os serviços com `build` no Compose da raiz. A chave do serviço determina o caminho no GHCR e a entrada em `manifest.json`. Por exemplo, a pasta `games/frisbee/` corresponde ao serviço `tabelinha` e à imagem `ghcr.io/vcaldo/fliperama/tabelinha`. Reutilize [a descoberta de serviços](../tools/images.mjs) e [a seleção de release pelo Terraform](../infra/terraform/dns/release.mjs). Evite listas paralelas de imagens e workflows por jogo.

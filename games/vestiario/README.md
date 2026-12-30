@@ -45,7 +45,9 @@ npm ci
 npm run start:vestiario
 ```
 
-A [página local](http://127.0.0.1:4175/games/vestiario/) mostra só o convite para o Telegram, porque a partida exige uma sessão aberta pelo bot. Para jogar no computador sem o Telegram, inclusive o multiplayer com duas janelas, rode `npm run preview:vestiario` e abra os dois endereços que ele mostra. Os testes de navegador simulam essa sessão e percorrem o jogo inteiro. Com Docker, rode `docker compose up -d --build --wait` na raiz do projeto e use a [porta 8183](http://127.0.0.1:8183/games/vestiario/).
+A [página local](http://127.0.0.1:4175/games/vestiario/) mostra só o convite para o Telegram, porque a partida exige uma sessão aberta pelo bot. Para jogar no computador sem o Telegram, inclusive o multiplayer com duas janelas, rode `npm run preview:vestiario` e abra os dois endereços que ele mostra. Os testes de navegador simulam essa sessão e percorrem o jogo inteiro.
+
+Com Docker, rode `make dev-up` na raiz e abra [o convite do Vestiário](http://127.0.0.1:8183/games/vestiario/). Confira [a saúde](http://127.0.0.1:8183/healthz) e `make dev-logs SERVICE=vestiario`. Para validar a sessão e o ranking, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
 
 | Arquivo | Responsabilidade |
 | --- | --- |

@@ -49,6 +49,8 @@ Se a conexão falhar, você pode tentar enviar novamente na tela de resultado ou
 
 ## Desenvolver
 
+Na raiz, rode `make dev-up` e abra [Hugatto no Docker](http://127.0.0.1:8181/games/hugatto/). Jogue e envie uma pontuação pelo navegador. Confira [a saúde](http://127.0.0.1:8181/healthz) e `make dev-logs SERVICE=hugatto`. Para validar também a sessão do Telegram, rode `node tests/compose/run.js` com a [Bot API simulada](../../docs/publicacao.md#ensaio-local-isolado).
+
 Siga a [configuração local do Fliperama](../../README.md#executar-localmente) e abra [o jogo](http://127.0.0.1:4173/games/hugatto/). O [módulo do Hugatto](index.js) serve a interface e o [placar](leaderboard.js). O primeiro acesso à API do placar cria `scores.sqlite` no diretório de dados. Use `HUGATTO_DATA_DIR` para configurar um diretório próprio para o placar quando rodar pelo Node.
 
 O lançamento no Telegram usa a Gaming Platform. A configuração do jogo, as sessões e o checklist manual estão no [guia do Hugatto no Telegram](docs/telegram.md).
