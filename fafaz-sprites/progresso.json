@@ -1,0 +1,1673 @@
+{
+  "etapa": "B",
+  "gerador": "$imagegen integrado",
+  "originais": {
+    "00-idle-01.png": "ae5358f982d59c452ae84cf7f0ef79b804d7bd83663dfc8843d0a2278794422a",
+    "00-idle-02.png": "60d9c7a8c838649f26d2d5905ba311fa1a8545acca3ede6f2b77db9e303c8147",
+    "01-idle-01.png": "122ef67599a74a741c9d0ddcb013031f7feff04256f9f31006238fab2b5a789e",
+    "02-idle-01.png": "d8396d13599e3551ed8950d4c20ff4d73748fbfd554f91bb853116d47e1166bd",
+    "03-idle-01.png": "3f31558c940bdb3fcc3cd5f1b587d3ecfdda9a4288fc5db1831f1f16ce845684",
+    "04-idle-01.png": "7987023771502ed6a8aff4e67e4a630d6154617ce2d84ac80e9a2710ba04c6d7",
+    "05-idle-01.png": "602dd8f55351c81d826d031b518b6fe1dd9ad6cbedf71b7bd89b51a0f02c2f5a",
+    "06-idle-01.png": "1075e943fe11f6819d3d8f1aa7f972e24427339571103cf4b17b6ffc57ed59be"
+  },
+  "quadros": [
+    {
+      "visual": "00",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/00-idle-01.png",
+      "estado": "matriz conferida",
+      "arquivos": {
+        "matriz": "matrizes/00/idle-01.png"
+      },
+      "revisao": {
+        "matriz": "Referência aprovada. Rosto, camisa, mãos e solas completos."
+      },
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "idle-02",
+      "origem": "../fafaz-assets/00-idle-02.png",
+      "estado": "matriz conferida",
+      "arquivos": {
+        "matriz": "matrizes/00/idle-02.png"
+      },
+      "revisao": {
+        "matriz": "Inspiração sutil, ombros sobem, pés no lugar. Referência aprovada."
+      },
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "idle-03",
+      "origem": "imagegen • geracoes/00/idle-03-01.png",
+      "estado": "aguarda conferência da matriz",
+      "arquivos": {
+        "arte": "geracoes/00/idle-03-01.png",
+        "matriz": "matrizes/00/idle-03.png"
+      },
+      "revisao": {
+        "arte": "Inclinação curta do queixo, novo brilho dourado no meio da lente, brinco e expressão preservados. Repouso fecha com idle-01."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nEdit the first image as minimally as possible to draw the next resting pose. Image 2 is the adjacent inhale frame only for matching. KEEP the entire body below the neck exactly fixed to image 1 including printed jersey, hands, legs, feet in same pixel positions and scale. The only change is the HEAD making a subtle confident nod, chin tilts down a few degrees and a small bright warm gold glint slides to the upper middle of the visible red lens. Keep frames intact, mouth relaxed, rightward gaze. Tiny breathing movement, shoulders relaxing. Same camera and crop.",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-assets/00-idle-02.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:08:32.470Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:09:08.996Z",
+          "arquivo": "geracoes/00/idle-03-01.png",
+          "sha256": "a149d8f4ee9f066115b6d25201b0426f1638ffd771f5ea33909ba37bfee557b4"
+        }
+      ],
+      "paleta": {
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "alvo": {
+          "n": 120124,
+          "sombra": [
+            171,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            176,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        },
+        "antes": {
+          "n": 118346,
+          "sombra": [
+            168,
+            108,
+            93
+          ],
+          "meio": [
+            236,
+            170,
+            146
+          ],
+          "luz": [
+            253,
+            192,
+            166
+          ]
+        },
+        "depois": {
+          "n": 118221,
+          "sombra": [
+            170,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            175,
+            154
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        }
+      },
+      "shaMatriz": "3dc305b4cbebb278364c43edb68667729215369ebe5e51f6a1998ab5bc4d9b77"
+    },
+    {
+      "visual": "00",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "00/idle-01.png"
+    },
+    {
+      "visual": "00",
+      "pose": "run-01",
+      "origem": "imagegen • geracoes/00/run-01-01.png",
+      "estado": "aguarda conferência da matriz",
+      "arquivos": {
+        "arte": "geracoes/00/run-01-01.png",
+        "matriz": "matrizes/00/run-01.png"
+      },
+      "revisao": {
+        "arte": "Calcanhar próximo à frente, braço próximo atrás. Boa separação da passada, solas e molas completas, rosto e padrões da camisa legíveis."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nDraw a NEW full-body action pose in the SAME arcade pixel style. RUN, first heel CONTACT. Sprinting to screen right, slightly forward lean, athletic opposing arm drive. His RIGHT leg (NEAR camera, originates on screen LEFT at shorts side stripe, in foreground) reaches FORWARD across in front of other leg towards screen RIGHT with heel just touching down and toes tilted up. His far leg extends BACK to the LEFT with rear heel lifted. His RIGHT arm (nearest the viewer, prominent on screen LEFT with visible circular graphic sleeve) swings BACK, elbow thrust out behind to screen LEFT with hand curled near hip. Far arm pumps forward to screen right, fist at chest level. Show a clearly readable side-on running stride, legs spread apart, torso still slightly open. Fit entire stride inside portrait, ankle springs visible, shoes clear of edges, no cropping. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:09:23.707Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:09:59.130Z",
+          "arquivo": "geracoes/00/run-01-01.png",
+          "sha256": "181ccf9a8fbc791dec54da18255e53e0eff7550a9b641384bfda2cd4faba3f64"
+        }
+      ],
+      "paleta": {
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "alvo": {
+          "n": 120124,
+          "sombra": [
+            171,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            176,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        },
+        "antes": {
+          "n": 130093,
+          "sombra": [
+            158,
+            89,
+            68
+          ],
+          "meio": [
+            237,
+            157,
+            122
+          ],
+          "luz": [
+            253,
+            190,
+            152
+          ]
+        },
+        "depois": {
+          "n": 132266,
+          "sombra": [
+            166,
+            108,
+            93
+          ],
+          "meio": [
+            237,
+            175,
+            154
+          ],
+          "luz": [
+            252,
+            198,
+            175
+          ]
+        }
+      },
+      "shaMatriz": "8e4ff3cbf09326cb1d637f967b58bc58f9cb12f028eecc96a6597dbf731dc3f2"
+    },
+    {
+      "visual": "00",
+      "pose": "run-02",
+      "origem": "imagegen • geracoes/00/run-02-01.png",
+      "estado": "aguarda conferência da matriz",
+      "arquivos": {
+        "arte": "geracoes/00/run-02-01.png",
+        "matriz": "matrizes/00/run-02.png"
+      },
+      "revisao": {
+        "arte": "Apoio no pé próximo sob o quadril e calcanhar distante alto. Punhos mais baixos, estampa e óculos preservados."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. RUNNING SUPPORT frame just AFTER image 2. Bring the near leg (the one with white stripe) BACK UNDER the body with BENT knee absorbing weight. Its foot is FLAT UNDER THE HIPS, toes to the right, shin almost vertical. Drop hips, lower body, lean chest forward. FAR foot curls high up behind him to the LEFT with rear leg bent sharply at the knee, heel up toward buttocks. Close stride, not split. NEAR elbow starting to come down at side with hand at waist and far fist moving down from chest. Clearly DIFFERENT leg silhouette from image 2. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-01-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:10:20.372Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:10:56.756Z",
+          "arquivo": "geracoes/00/run-02-01.png",
+          "sha256": "e0036d4e0a0baeb65b7a3e91500874c53f84aa549c6669ea0c3039cdd4271869"
+        }
+      ],
+      "paleta": {
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "alvo": {
+          "n": 120124,
+          "sombra": [
+            171,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            176,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        },
+        "antes": {
+          "n": 147381,
+          "sombra": [
+            159,
+            89,
+            69
+          ],
+          "meio": [
+            232,
+            145,
+            109
+          ],
+          "luz": [
+            251,
+            182,
+            143
+          ]
+        },
+        "depois": {
+          "n": 147916,
+          "sombra": [
+            170,
+            110,
+            95
+          ],
+          "meio": [
+            236,
+            175,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        }
+      },
+      "shaMatriz": "5e238e6f4e730a91176bd9c4e3c2fa56ee3a8686eb0381cd464648037a75d998"
+    },
+    {
+      "visual": "00",
+      "pose": "run-03",
+      "origem": "imagegen • geracoes/00/run-03-01.png",
+      "estado": "aguarda conferência da matriz",
+      "arquivos": {
+        "arte": "geracoes/00/run-03-01.png",
+        "matriz": "matrizes/00/run-03.png"
+      },
+      "revisao": {
+        "arte": "Perna próxima estende atrás, joelho distante alto, braço passa sobre o peito e as duas solas deixam o chão. Exige calibração da paleta em comum com run-01 e run-02."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. RUNNING TAKEOFF just AFTER image 2. NEAR LEG with white stripe now extends diagonally BACK behind him toward bottom LEFT, toe of that shoe just lifted off. The FAR knee is bent and drives UP AND FORWARD, to RIGHT past hip, thigh nearly horizontal, foot under knee. BOTH shoes airborne. NEAR ARM (screen left shoulder) now swings FORWARD, its bent forearm crosses IN FRONT of the printed shirt, fist to screen right of his solar plexus. FAR arm swings BACK behind torso, largely occluded. Running side-on to right, forceful forward lean. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-02-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:11:08.540Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:11:48.395Z",
+          "arquivo": "geracoes/00/run-03-01.png",
+          "sha256": "ae1098a595e65c389a6b7b5801caa4e165a7a9a48f0e11a97b4c1625476c5831"
+        }
+      ],
+      "paleta": {
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "alvo": {
+          "n": 120124,
+          "sombra": [
+            171,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            176,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        },
+        "antes": {
+          "n": 144663,
+          "sombra": [
+            160,
+            93,
+            71
+          ],
+          "meio": [
+            238,
+            152,
+            111
+          ],
+          "luz": [
+            253,
+            192,
+            151
+          ]
+        },
+        "depois": {
+          "n": 143006,
+          "sombra": [
+            172,
+            112,
+            96
+          ],
+          "meio": [
+            237,
+            177,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            177
+          ]
+        }
+      },
+      "shaMatriz": "907e3f62b0864673cda8e9977d5d9f32ee84b5beb1623c483e9525e8bf5918d4"
+    },
+    {
+      "visual": "00",
+      "pose": "run-04",
+      "origem": "imagegen • geracoes/00/run-04-01.png",
+      "estado": "aguarda conferência da matriz",
+      "arquivos": {
+        "arte": "geracoes/00/run-04-01.png",
+        "matriz": "matrizes/00/run-04.png"
+      },
+      "revisao": {
+        "arte": "Contato oposto, lado da faixa branca atrás. Antebraço próximo cobre a estampa sem atravessá-la. Ambas as solas livres."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nCOLOR LOCK to Image 1 exclusively: exact PALE rosy peach skin as Image 1. Diffuse midtones RGB (237,176,155), pale lit areas (252,199,176), cool pink shadows (170,112,98). Soft neutral daylight. Avoid tanned, orange, red, bronze, saturated, or yellow skin, avoid purple tints in greys. The clothing is neutral cool pearl-grey and blue-black like the source. Same lean physique, no added bulk, no exaggeration.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. RUN, OPPOSITE HEEL CONTACT to image 2. Switch which leg & arm are in front compared with image 2, keep facing right. NEAR leg with white stripe extends BACK to LEFT with rear heel lifted. FAR leg emerges from behind shorts and extends forward to screen right heel just touching down and toes tilted up. NEAR arm (screen LEFT shoulder) is strongly pumping FORWARD in front, elbow bent, FOREARM CROSSES AND OBSCURES chest logo, fist raised at chest level to screen right. Far arm thrown BACK mostly hidden by body. Strong forward lean, wide long running stride. Image 3 is just before this frame in time, keep its arm and leg direction but extend the stride. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-01-01.png",
+            "fafaz-sprites/geracoes/00/run-03-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:12:18.306Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:13:00.490Z",
+          "arquivo": "geracoes/00/run-04-01.png",
+          "sha256": "54a26d9a6e92ec007476e0ce64a288cf68b8023ca560c40af96f63ee16af4bc6"
+        }
+      ],
+      "paleta": {
+        "referencia": "../fafaz-assets/00-idle-01.png",
+        "alvo": {
+          "n": 120124,
+          "sombra": [
+            171,
+            113,
+            99
+          ],
+          "meio": [
+            237,
+            176,
+            155
+          ],
+          "luz": [
+            252,
+            199,
+            176
+          ]
+        },
+        "antes": {
+          "n": 118221,
+          "sombra": [
+            161,
+            100,
+            82
+          ],
+          "meio": [
+            236,
+            159,
+            126
+          ],
+          "luz": [
+            252,
+            190,
+            156
+          ]
+        },
+        "depois": {
+          "n": 118682,
+          "sombra": [
+            169,
+            112,
+            98
+          ],
+          "meio": [
+            237,
+            176,
+            154
+          ],
+          "luz": [
+            252,
+            198,
+            175
+          ]
+        }
+      },
+      "shaMatriz": "95a86353b7b09832b3d4fabc23c112c0aade672171ceadeef3ee049ea87c30bf"
+    },
+    {
+      "visual": "00",
+      "pose": "run-05",
+      "origem": "imagegen • geracoes/00/run-05-02.png",
+      "estado": "arte conferida",
+      "arquivos": {
+        "arte": "geracoes/00/run-05-02.png"
+      },
+      "revisao": {
+        "arte": "Segunda versão tem apoio distante, joelho próximo recolhido e cotovelo à frente, sem inversão."
+      },
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nCOLOR LOCK to Image 1 exclusively: exact PALE rosy peach skin as Image 1. Diffuse midtones RGB (237,176,155), pale lit areas (252,199,176), cool pink shadows (170,112,98). Soft neutral daylight. Avoid tanned, orange, red, bronze, saturated, or yellow skin, avoid purple tints in greys. The clothing is neutral cool pearl-grey and blue-black like the source. Same lean physique, no added bulk, no exaggeration.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. RUNNING SUPPORT, just AFTER image 2. Drop hips, absorb weight on bent FAR leg, its shoe FLAT on ground UNDER hips with knee bent forward, shin vertical. NEAR leg with white side stripe curls up BACK toward LEFT, heel lifted high behind buttocks, knee coming under hip. NEAR ARM (screen left shoulder) still flexed forward with forearm crossing the FRONT of chest, fist now descending to stomach level. Far arm swings down behind him. Very clearly BENT legs and close stride, not split. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-04-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:13:09.775Z",
+          "resultado": "rejeitada",
+          "fim": "2026-12-30T22:13:58.094Z",
+          "arquivo": "geracoes/00/run-05-01.png",
+          "sha256": "33c8371c140db08ea2bfc2471dc96cfc6a7f08413120f3091a2631c89c66546c",
+          "motivo": "A passada voltou ao lado do run-02 e o braço próximo ficou atrás. Refazer por edição localizada no contato oposto."
+        },
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nCOLOR LOCK to Image 1 exclusively: exact PALE rosy peach skin as Image 1. Diffuse midtones RGB (237,176,155), pale lit areas (252,199,176), cool pink shadows (170,112,98). Soft neutral daylight. Avoid tanned, orange, red, bronze, saturated, or yellow skin, avoid purple tints in greys. The clothing is neutral cool pearl-grey and blue-black like the source. Same lean physique, no added bulk, no exaggeration.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. Edit image 2 to produce the very next frame of running to the right. Image 1 is the master palette and identity only. KEEP the entire upper body of image 2 intact with the same side view, FOREGROUND bent forearm still IN FRONT OF CHEST obscuring the graffiti. Keep every detail of this chest-crossing pose as is. Change only legs to land on the ball of the foot. The back leg on the LEFT (white stripe shorts) now curls up with heel close to buttock and knee pointing DOWN. Bend the supporting leg on the RIGHT so its shoe is now flat under the body. The bent leg on the LEFT must be in FRONT of and partially hide the other thigh. Keep the stripe over LEFT thigh. Hips slightly drop. Shift fist down a little. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-04-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:13:58.773Z",
+          "resultado": "selecionada",
+          "fim": "2026-12-30T22:14:35.405Z",
+          "arquivo": "geracoes/00/run-05-02.png",
+          "sha256": "8e7f4d47e4bd97099712c5ded4ba2c6ed781a7b6fd8d2f426ecb877d80de9927"
+        }
+      ]
+    },
+    {
+      "visual": "00",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "em geração",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [
+        {
+          "prompt": "Use case: identity-preserve. Single finished 1024x1536 portrait 2:3 transparent PNG, one full-body hand-pixelled sprite of the same ADULT Fafaz from the Brazilian arcade reference. Image 1 is the original model and costume. Exactly preserve his face, skin, short black side-swept fade, stubble, single gold stud, black wraparound Juliet with ruby red and gold mirrored lenses, shoulders and adult proportions. Match the precise illustrated pixel clusters, fine black stair-step outlines, contact shadows, lighting from upper left and rich colors. Match the loose white-grey V-neck várzea jersey exactly, concentric round sleeve motifs, graffiti lightning chest graphic, monochrome hillside houses, gold red blue shield near right hem; black shorts with white piping, white ribbed socks, white spring heel sneakers. Facing screen RIGHT, slight 3/4 chest towards viewer. Preserve the entire silhouette, all fingers, elbows, hair and shoe edges inside the image. True transparent alpha everywhere outside the figure, including between limbs. No backdrop, glow, ground, shadow on floor, text additions, frame, speed marks, grid or other objects.\nCOLOR LOCK to Image 1 exclusively: exact PALE rosy peach skin as Image 1. Diffuse midtones RGB (237,176,155), pale lit areas (252,199,176), cool pink shadows (170,112,98). Soft neutral daylight. Avoid tanned, orange, red, bronze, saturated, or yellow skin, avoid purple tints in greys. The clothing is neutral cool pearl-grey and blue-black like the source. Same lean physique, no added bulk, no exaggeration.\nDraw a NEW full-body action pose in the SAME arcade pixel style. Other image(s) are adjacent poses from the animation, as reference for size, head, clothes and continuity ONLY. Do not copy their exact pose. RUNNING TAKEOFF after image 2 and leading into image 3. NEAR thigh with white stripe drives HIGH and FORWARD to screen RIGHT past hip, nearly horizontal. Its knee bent, foot under knee. FAR LEG extends diagonally BACK toward bottom LEFT, toe just lifted, BOTH feet airborne. NEAR arm now sweeps BACK with elbow behind him on LEFT, fist at waist. FAR arm swings forward. The jersey hem billows on the trailing side. Forceful forward lean, strong high knee drive. Keep him dynamic yet anatomically correct. Hands empty. ",
+          "referencias": [
+            "fafaz-assets/00-idle-01.png",
+            "fafaz-sprites/geracoes/00/run-05-02.png",
+            "fafaz-sprites/matrizes/00/run-01.png"
+          ],
+          "transparent_background": true,
+          "inicio": "2026-12-30T22:14:49.911Z",
+          "resultado": "em geração"
+        }
+      ]
+    },
+    {
+      "visual": "00",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "00",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/01-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "01/idle-01.png"
+    },
+    {
+      "visual": "01",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "01",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/02-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "02/idle-01.png"
+    },
+    {
+      "visual": "02",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "02",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/03-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "03/idle-01.png"
+    },
+    {
+      "visual": "03",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "03",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/04-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "04/idle-01.png"
+    },
+    {
+      "visual": "04",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "04",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/05-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "05/idle-01.png"
+    },
+    {
+      "visual": "05",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "05",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "idle-01",
+      "origem": "../fafaz-assets/06-idle-01.png",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "idle-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "idle-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "idle-04",
+      "origem": "repetição",
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": [],
+      "apontaPara": "06/idle-01.png"
+    },
+    {
+      "visual": "06",
+      "pose": "run-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "run-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "run-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "run-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "run-05",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "run-06",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "jump",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "fall",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "skid",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "land",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "hurt",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "celebrate-01",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "celebrate-02",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "celebrate-03",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    },
+    {
+      "visual": "06",
+      "pose": "celebrate-04",
+      "origem": null,
+      "estado": "pendente",
+      "arquivos": {},
+      "revisao": {},
+      "tentativas": []
+    }
+  ],
+  "atualizado": "2026-12-30T22:14:49.912Z",
+  "resumo": {
+    "combinacoes": 133,
+    "porEstado": {
+      "matriz conferida": 2,
+      "aguarda conferência da matriz": 5,
+      "pendente": 124,
+      "arte conferida": 1,
+      "em geração": 1
+    },
+    "matrizes": 7,
+    "geracoesSelecionadas": 5,
+    "referenciasUsadas": 2,
+    "repeticoesValidadas": 0,
+    "tentativas": 8
+  }
+}
