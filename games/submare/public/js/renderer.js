@@ -164,7 +164,6 @@ function burst(g, effect, age, vert, k, quiet) {
 
 const toX = x => x * 6
 const toY = y => WATER + (y - SURFACE - 5.5) * 4.12
-const sharkColors = [0, 1, 2, 3, 4, 1, 0, 3]
 
 export function renderer(canvas, reef) {
   const g = canvas.getContext('2d', { alpha: false })
@@ -220,8 +219,9 @@ export function renderer(canvas, reef) {
       for (const u of [210, 480, 750]) arrow(g, u, surface + 23 * k + bob * 3, -1, '#9dffbd', k)
     }
 
+    const enemies = art.enemies(s.level)
     for (const lane of s.lanes) {
-      const frames = lane.armed ? art.hunter : art.sharks[sharkColors[s.level % 8]]
+      const frames = lane.armed ? enemies.hunter : enemies.shark
       const phase = time * (lane.armed ? 3.8 : 1.64) + lane.base / 24
       const v = toY(lane.base + (lane.armed ? 5.5 : 3.5 + sharkOffset(time * HZ))) * vert
       for (let slot = 0; slot < 3; slot++) {

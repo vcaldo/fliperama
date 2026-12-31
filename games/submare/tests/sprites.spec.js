@@ -37,3 +37,25 @@ for (const sheet of sheets) {
     expect(matches).toEqual(Array(sheet.count).fill(true))
   })
 }
+
+test('o submarino inimigo acompanha as cores do tubarão por todo o ciclo de níveis', async ({ page }) => {
+  await page.goto(mount)
+  const levels = await page.evaluate(async () => {
+    const { sprites } = await import('./js/sprites.js')
+    const { enemies } = sprites()
+    function color(frame, x, y) {
+      const [r, g, b] = frame.getContext('2d').getImageData(x * 3, y * 3, 1, 1).data
+      return (r << 16) | (g << 8) | b
+    }
+    return Array.from({ length: 9 }, (_, level) => {
+      const { shark, hunter } = enemies(level)
+      return {
+        shark: color(shark[0], 38, 12),
+        hunter: color(hunter[0], 40, 18),
+        frames: new Set(hunter.map(frame => frame.toDataURL())).size,
+      }
+    })
+  })
+  const cycle = [0x5adc9d, 0xfee678, 0xff84c7, 0xff8b67, 0x48c88b, 0xfee678, 0x5adc9d, 0xff8b67, 0x5adc9d]
+  expect(levels).toEqual(cycle.map(color => ({ shark: color, hunter: color, frames: 12 })))
+})

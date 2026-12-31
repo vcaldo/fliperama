@@ -106,7 +106,8 @@ function submarine(phase) {
   })
 }
 
-const sharkColors = [
+const enemyCycle = [0, 1, 2, 3, 4, 1, 0, 3]
+const enemyColors = [
   ['#157b71', '#5adc9d'], ['#b58934', '#fee678'], ['#ae358a', '#ff84c7'],
   ['#c0413e', '#ff8b67'], ['#158065', '#48c88b'],
 ]
@@ -140,30 +141,57 @@ function shark(phase, palette) {
   })
 }
 
-function hunter(phase) {
-  return tile(52, 27, ({ box, line, ellipse, fin }) => {
-    const violet = '#9840d4'
-    const tip = Math.sin(phase) * 5
-    line('#fab7fe', 3, 13 - tip, 4, 13 + tip, 2)
-    box(navy, 4, 12, 11, 4)
-    for (const sign of [-1, 1]) {
-      fin(violet, 9, 14, 8, 14 + sign * 11, 14)
-      fin('#ff5788', 10, 14, 8, 14 + sign * 10, 8)
+// Attack submarine facing right. T and C share the shark palette.
+const attackHull = [
+  '.............................................I.........................',
+  '.............................................I...W.....................',
+  '.........................................H...I...H.....................',
+  '.........................................H...H...H.....................',
+  '.........................................I...H...H.....................',
+  '.........................................I...H...H.....................',
+  '........................................HIIIIIIIIH.....................',
+  '........................................MDHHHHHHHCC....................',
+  '........................................MDTTTTTTCCC....................',
+  '........................................MDTTTTDKKKK....................',
+  '........................................MDTTTTDRRSK....................',
+  '......IIID..........................HHHHHIIIIIHHHHHHHH.................',
+  '......CTTD...........................DDDDDDDDDDDDDDDKK.................',
+  '......CTTD............................KKKKKKKDDDTTC....................',
+  '......CTTDD.............................MDDTTTTTTTC...HHHH.............',
+  '......CTTDD...........HHHHHHHHHHHHHHHHTMMTTTTTTTTTTIIIIIWII............',
+  '......CTTDD......CIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCWWWWIIC.......',
+  '......CTTDD..IIIIIIICCCCCCCCCCCCCCTCCCCCCCCCCCCCCCCTCCCCCCCCTCCIIICTC..',
+  '......DDDDICCTTTCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCMTCCCCCCCMTTTTCCTCT.',
+  'IIHHHMDDICTTTTTTTTTTTTTTTTTTTTTTTTMTTTTTTTTTTTTTTTTMTTTTTTTTMTDDDDDDTTM',
+  'GGGHHHHHHHHHHHMMTTTDDTDDTDDTDDTTTTMTTTTTTTTTTTTTTTTMHHHHHHTTMTKRRSKMMMM',
+  'GGGDDDDDDDDDDDDDDMMMMMMMMMMMMMMMMMDMMMMMMMMMMMMMMMMDKKKKKKKMDMDDDDDDDDD',
+  'MMDDKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDKRRSKDDDM',
+  '......DDDDDDDDDDDDDDDDMMMMMMMMMTTTTTTTTTTTTTMMMMMMMDMMMMMMMMDDKKKKKDDD.',
+  '......DTDDD....KKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDKKKKKKKKDK...',
+  '......DTDD..........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........',
+  '......DTDD...................KKKKKKKKKKKKKKKKKKKKKKKKKKKKK.............',
+  '......DTDD.............................................................',
+  '......DTDD.............................................................',
+]
+
+function hunter(phase, [top, flank]) {
+  const colors = {
+    I: ice, C: flank, T: top, K: ink, W: white, G: gold, R: red, S: sun,
+    D: '#21283f', H: '#506581', M: '#364563',
+  }
+  return tile(76, 32, ({ box, line }) => {
+    for (let blade = 0; blade < 3; blade++) {
+      const a = phase + blade * Math.PI * 2 / 3
+      const tip = 21 + Math.sin(a) * 5
+      const x = 3 + 1.4 * Math.cos(a)
+      line(amber, 3, 21, x, tip, 2)
+      line(blade === 0 ? white : Math.cos(a) > 0 ? sun : gold, 3, 21, x, tip)
     }
-    box(navy, 23, 4, 12, 7)
-    box('#e984ff', 24, 4, 10)
-    box(red, 28, 2, 3, 2)
-    ellipse('#32135d', 29, 14, 18, 8)
-    ellipse(violet, 29, 12, 18, 6)
-    box('#f69cff', 20, 7, 18)
-    box(ink, 32, 10, 15, 6)
-    box(red, 35, 11, 12, 3)
-    box(sun, 38, 11, 8)
-    for (let x = 19; x < 30; x += 4) line(ink, x, 11, x - 1, 14, 2)
-    box(navy, 32, 17, 16, 4)
-    box('#fa9bc2', 32, 17, 17)
-    box(ink, 46, 17, 2, 4)
-    box(red, 48, 18, 1, 2)
+    attackHull.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== '.') box(colors[row[x]], x + 3, y + 1)
+      }
+    })
   })
 }
 
@@ -388,10 +416,14 @@ function ship(phase) {
 
 export function sprites() {
   const sequence = (make, length) => Array.from({ length }, (_, i) => make(Math.PI * 2 * i / length))
+  const enemies = enemyColors.map(colors => ({
+    shark: sequence(phase => shark(phase, colors), 20),
+    hunter: sequence(phase => hunter(phase, colors), 12),
+  }))
   return {
     sub: sequence(submarine, 12),
     divers: Object.keys(diverKits).map(id => sequence(phase => diver(phase, id), 20)),
-    sharks: sharkColors.map(colors => sequence(phase => shark(phase, colors), 20)),
-    hunter: sequence(hunter, 12), boat: sequence(ship, 12),
+    enemies: level => enemies[enemyCycle[level % enemyCycle.length]],
+    boat: sequence(ship, 12),
   }
 }

@@ -15,6 +15,10 @@ A identidade visual foi criada para este projeto com o gerador de imagens do Cha
 | [Demonstração GIF](demo.gif) | 640 × 360, 25 quadros por segundo, 11,8 s, repetição infinita. |
 | [Demonstração MP4](demo.mp4) | H.264, 960 × 540, 60 quadros por segundo, 11,8 s, sem áudio. |
 
+## Submarino inimigo
+
+O casco de 76 × 32 pixels tem proa arredondada, torre com mastros e planos laterais, leme na popa e hélice de três pás. Os 12 quadros da hélice são preparados na abertura. O submarino inimigo e o tubarão usam a mesma dupla de cores a cada nível. A sequência de oito níveis passa por verde-água, dourado, rosa, coral, verde, dourado, verde-água e coral. No nível 9 o ciclo recomeça. O Jota Pê continua amarelo.
+
 ## Efeitos sonoros
 
 Os [nove efeitos do jogo](../public/sounds/) foram recodificados a **30% da amplitude original**. Após a decodificação, a amplitude RMS de cada efeito ficou entre 29,86% e 30,05% da original. Cada um manteve a mesma quantidade de amostras. O MP4 e o GIF do cartão ficam sem som.
