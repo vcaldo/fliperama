@@ -59,3 +59,23 @@ test('o submarino inimigo acompanha as cores do tubarão por todo o ciclo de ní
   const cycle = [0x5adc9d, 0xfee678, 0xff84c7, 0xff8b67, 0x48c88b, 0xfee678, 0x5adc9d, 0xff8b67, 0x5adc9d]
   expect(levels).toEqual(cycle.map(color => ({ shark: color, hunter: color, frames: 12 })))
 })
+
+test('o radar do navio gira em 12 quadros sem deslocar o casco na superfície', async ({ page }) => {
+  await page.goto(mount)
+  const result = await page.evaluate(async () => {
+    const { sprites } = await import('./js/sprites.js')
+    const { boat } = sprites()
+    const radars = new Set()
+    const reference = boat[0].getContext('2d').getImageData(0, 8 * 3, boat[0].width, boat[0].height - 8 * 3)
+    for (const frame of boat) {
+      const g = frame.getContext('2d')
+      // The beacon, rotating antenna and their outline occupy the top eight rows.
+      const radar = g.getImageData(0, 0, frame.width, 8 * 3)
+      const hull = g.getImageData(0, 8 * 3, frame.width, frame.height - 8 * 3)
+      radars.add(radar.data.join(','))
+      if (!hull.data.every((byte, i) => byte === reference.data[i])) return false
+    }
+    return { frames: boat.length, radars: radars.size }
+  })
+  expect(result).toEqual({ frames: 12, radars: 12 })
+})

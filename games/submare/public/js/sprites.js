@@ -376,41 +376,69 @@ function pennant(box, id, x, y, phase) {
   }
 }
 
+// Surface cruiser facing right. The radar turns above the bridge.
+const cruiserColors = {
+  K: ink, D: '#1e3155', N: '#344869', S: '#546e90', M: '#7997b5', L: '#b3d1e2',
+  H: '#def4ff', W: white, I: ice, R: red, V: wine, O: '#f77648', Y: sun,
+}
+const cruiser = [
+  '.................................................................................................',
+  '.................................................H...............................................',
+  '.................................................H...............................................',
+  '.................................................H...............................................',
+  '.................................................H...............................................',
+  '............................................L....H...............................................',
+  '............................................L....H...M...........................................',
+  '............................................S...HLH..S...........................................',
+  '............................................H..SMLL..S...........................................',
+  '..........................................HLHMMLHHHHLLHHH........................................',
+  '.........................................DNNN..NNML..SNSDD.......................................',
+  '......................R......................SSDMSLL.M...........................................',
+  '......................H..I...................SNLMLHHH............................................',
+  '....................LLLMMH......IIHHH......WLLLLWWLLLLHH.........................................',
+  '....................DSSSDH.....KKKKKK......DDDDLLLLMHHHH.........................................',
+  '......................NSM......MNNSMM.......NHHHLLHHHHHLH........................................',
+  '.....................SMMMH.....NNNNSM......SMMMLNMMMMLLLSN.......................................',
+  '...................HHHWMMMMS...SLMHHL....HHHHHHHLLLLLHHHHHHH.....................................',
+  '.....................SHMNH....NSSSSML...DMSDDDDDDKKKKKKKKKK....WH................................',
+  '....................NMN.MMH...NDSDSML.HLLLSMMNNNNIKIIKIIKII...WLLM...............................',
+  '...H................SHHHHLM..NNDSDSML.MMMSSMMLLLLLLLLLLLHHHH..HMMN......HHHH.....................',
+  'RRRY.........LLH...SSSDNMMML.NNSSSMMMMMNSSNNDDDMSSSMMMLLLH.....NM......MLLLLH.......HH...........',
+  'VRRHSS.HHHHHMLLLH..NNDDNSSLHMDDLHMSHLHMHMLMLSSNNNNSMLDKDKDK...SMMN....SMMMLLLM..HHHHNN...........',
+  '...H.......DNSSSMLLLLLLLLLDNNDHDNNHLDNNLNDNNNDDNNNSMDSDDSSHMLMMMSL....DSSMMMLLHHNNNN.............',
+  '...H........DDDDMMMNNNNSSSSSSSMMKSMMKNMMMMDDDNNNHSMMMSSSSSMHHMSSMMS...NDDSSSSNNNN................',
+  '...H...LLM....SSSSKDSSSKDSSSKDNKSKNKSSNDDDKKKNSSMSMSSDDMMLLLHNNNDDS...DSSSSHMM.....LM....HH..LLLH',
+  '...HSSSSSSSSSLLLDDDDLLLDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDNNDDDS.NNNNNNNNNNNMLSSSMMMLLHHHHHHHH',
+  '.LLLLLLLLMSSHHMMLLHHHHLLMMMMMMMMMMMMMMMMMMMLLLMMMMMMMMMMMMMMMMMMMOOOOOOOOOOLMMMMHLLLLLLHHHHHHHHHH',
+  '.NNDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDNNNNNNNNNNNNNSSSSSSSLL.',
+  '.MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMLLLLLLLLMMLLLLLLLLLLMMMMMMMMMMMLLLLLMMMMMMMMMMMMMMMMMMMMMMMSDDSS.',
+  '.SSSSNNSNNNKKNNKNNNNKNNNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSHSSHHHSHHHSSSSSMMMMMSDDKN..',
+  '.SSSSNNNNNNNDNNNDNNNDNNNDNNNDNNNDSSSDSSSDSSSDSSSDDSSDSDDDSKSDNSSSSSSSHHSSHSSSHSHSSSSMMMMMDDKNS...',
+  '..SSSSSNNNNNNNNNNNNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHSSHHHSHSHSSSMMMMMMNSMS....',
+  '..SSSSSSNNNNNNNNSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSHSSSSHSHSHSSSSSSSSSSSS.....',
+  '...NNNNNNNDDDDDDDDDDDDDDDDDDDDNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNHHHNHHHNHHHSSSSSSSSSNN......',
+  '...NNNNNDNNNNDDDDDDDDDDDDDDDDDDDDDDNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNMMSMSSSSSSSSNN.......',
+  '....NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNDDDDDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSNNNNNNNNNNNNNNN........',
+  '....DDDDDKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKDDDDDDDDDDKKD..........',
+  '....VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV...........',
+  '.....RRRRRRRRRRRVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVRRRRRRRRRRR............',
+]
+
 function ship(phase) {
-  return tile(101, 43, ({ box, line, ellipse, fin }) => {
-    // Bridge, radio mast and fluttering pennant.
-    box(navy, 47, 3, 2, 23)
-    box(white, 47, 3, 1, 16)
-    box(ink, 42, 11, 13)
-    for (let i = 0; i < 13; i++) {
-      const y = 4 + Math.sin(phase - i * 0.4)
-      box(i > 6 ? '#ff7d32' : red, 49 + i, y, 1, 6)
-      box(sun, 49 + i, y)
-    }
-    box(navy, 27, 18, 48, 11)
-    box(white, 30, 15, 36, 14)
-    box(red, 28, 14, 40, 2)
-    box(ice, 33, 17, 30, 6)
-    for (let x = 34; x <= 60; x += 7) {
-      box(navy, x, 17, 5, 5)
-      line(blue, x + 1, 21, x + 4, 18)
-    }
-    box(ice, 31, 24, 39, 3)
-    line(navy, 80, 14, 90, 29, 2)
-    line(navy, 20, 23, 12, 27)
-    box(navy, 16, 24, 69, 5)
-    box(white, 6, 26, 88, 6)
-    for (let i = 0; i < 9; i++) {
-      box(i > 6 ? wine : red, 7 + i, 30 + i, 86 - i * 2)
-    }
-    box(white, 12, 33, 77, 2)
-    box(navy, 19, 38, 63, 2)
-    for (const x of [19, 24, 72, 77, 82]) box(ink, x, 28, 2, 2)
-    ellipse(ink, 50, 30, 6, 6)
-    ellipse(white, 50, 30, 5, 5)
-    box(red, 45, 29, 11, 3)
-    box(red, 49, 25, 3, 11)
-    ellipse(navy, 50, 30, 2, 2)
+  return tile(101, 43, ({ box }) => {
+    cruiser.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== '.') box(cruiserColors[row[x]], x + 2, y + 1)
+      }
+    })
+    const offset = Math.round(5 * Math.cos(phase))
+    const width = Math.abs(offset)
+    const x = 51 - width
+    box(cruiserColors.D, x, 3, 2 * width + 1, 4)
+    box(cruiserColors.L, x, 3, 2 * width + 1)
+    for (let i = x; i <= 51 + width; i += 2) box(cruiserColors.M, i, 4, 1, 2)
+    box(white, 51 + offset, 3, 1, 2)
+    box(Math.sin(phase) > .3 ? sun : red, 51, 1)
   })
 }
 
