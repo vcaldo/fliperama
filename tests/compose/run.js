@@ -147,8 +147,12 @@ async function verifyDev() {
       assert.match(disabled.text, /Telegram indisponível/)
     } else {
       const root = 'games/' + destinations[service].id + '/'
-      const name = { hugatto: 'Hugatto', piruckle: 'Piruckle', vestiario: 'Um Dia no Vestiário', tabelinha: 'Tabelinha' }[service]
-      assert.ok(urls.includes(name + '  http://' + address + '/' + root), service + ' — URL incorreta')
+      const name = {
+        hugatto: 'Hugatto', piruckle: 'Piruckle', vestiario: 'Um Dia no Vestiário', tabelinha: 'Tabelinha', submare: 'Submaré',
+      }[service]
+      const link = name + '  http://' + address + '/' + root
+      assert.ok(urls.includes(link), service + ' — URL incorreta em dev-up')
+      assert.ok(status.includes(link), service + ' — URL incorreta em dev-status')
       const page = await get('/' + root)
       const session = await get('/' + root + 'api/telegram/session')
       assert.deepEqual(JSON.parse(session.text), { name: 'dev' })
@@ -199,7 +203,7 @@ async function verifyRouting() {
     for (const Host of [game + '.fliperama.fun', oldHost(game)].filter(Boolean)) {
       assert.equal((await http(game, '/healthz', undefined, { Host })).status, 200)
       const { id, mount } = destinations[game]
-      if (['piruckle', 'vestiario'].includes(game)) {
+      if (['piruckle', 'vestiario', 'submare'].includes(game)) {
         assert.equal((await http(game, '/', undefined, { Host })).headers.location, mount + '/')
       }
       const routes = new Set([mount + '/', '/games/' + id + '/', mount + '/index.html', mount + '/telegram'])
@@ -229,6 +233,27 @@ async function verifyRouting() {
   assert.match((await http('hugatto', '/games/frisbee/')).text, /<title>Tabelinha/)
   assert.match((await http('tabelinha', '/')).text, /<title>Tabelinha/)
   for (const asset of ['/js/main.js', '/mensagens.json']) assert.equal((await http('tabelinha', asset)).status, 200)
+  for (const asset of ['js/dive.js', 'js/renderer.js', 'js/bay.js', 'js/hud.js', 'js/sprites.js',
+    'assets/logo.png', 'assets/icone.png', 'assets/jersey-10.woff2']) {
+    const response = await http('submare', '/games/submare/' + asset)
+    assert.equal(response.status, 200, asset)
+    if (asset.endsWith('.js')) {
+      assert.match(response.headers['content-type'], /^(text|application)\/javascript\b/i)
+      assert.ok(response.text === readFileSync('games/submare/public/' + asset, 'utf8'), asset)
+    }
+  }
+  const mp3 = readFileSync('games/submare/public/sounds/fireTorpedo.mp3')
+  const sound = await http('submare', '/games/submare/sounds/fireTorpedo.mp3?v=2', undefined, { Range: 'bytes=0-63' })
+  assert.equal(sound.status, 206)
+  assert.equal(sound.headers['content-type'], 'audio/mpeg')
+  assert.equal(sound.headers['content-range'], 'bytes 0-63/' + mp3.length)
+  assert.equal(sound.headers['content-length'], '64')
+  for (const path of ['game.html', 'docs/demo.gif', 'tests/dive.test.js', 'api/telegram/webhook']) {
+    assert.equal((await http('submare', '/games/submare/' + path)).status, 404, path)
+  }
+  for (const path of ['docs', 'tests', 'README.md']) {
+    local('exec', '-T', 'submare', 'test', '!', '-e', '/srv/fliperama/games/submare/' + path)
+  }
   assert.equal((await http('hugatto', '/', undefined, {}, port('bot'))).status, 404)
 }
 async function play(game) {
@@ -317,6 +342,11 @@ try {
   assert.equal((await scores('vestiario', { run: 'b'.repeat(32), goals: 3, conceded: 1, difficulty: 'facil' })).status, 201)
   const missed = { speed: .5, angle: .5, controls: [] }
   assert.equal((await scores('tabelinha', { launcher: 'bobeto', attempts: [missed, missed, missed] })).status, 200)
+  const dive = { seed: 1, ticks: 1833, moves: [24] } // Hold down and fire until the fourth loss.
+  assert.equal((await scores('submare', { ...dive, score: 10000 })).status, 400)
+  const result = await scores('submare', dive)
+  assert.equal(result.status, 200)
+  assert.equal(JSON.parse(result.text).total, 220)
   await update({ update_id: ++id, message: { chat: { id: -555555, type: 'supergroup' }, from: { id: 100 },
     message_id: 1, date: 1762102800, text: 'zubnifo' } })
   const daily = () => http('piruckle', '/games/piruckle/api/game', undefined, cookies.piruckle)
@@ -337,9 +367,11 @@ try {
   assert.match((await http('hugatto', '/api/scores')).text, /"score":8/)
   assert.match((await scores('vestiario')).text, /"best":3/)
   assert.match((await scores('tabelinha')).text, /"name":"Teste"/)
+  assert.deepEqual(JSON.parse((await scores('submare')).text).scores, [{ position: 1, name: 'Teste', best: 220 }])
   assert.equal((await daily()).text, before.text)
   // Repeat with fresh callbacks on the images pulled by digest, after checking old sessions.
   for (const game of games) await play(game)
+  assert.deepEqual(JSON.parse((await scores('submare', dive)).text).scores, [{ position: 1, name: 'Teste', best: 220 }])
   local('stop', 'bot', 'hugatto', 'tabelinha')
   // Exercise the rollback and split on actual SQLite files from the game images.
   docker('run', '--rm', '--network', 'none', '--user', '1000:1000',
@@ -348,7 +380,7 @@ try {
     '--tmpfs', '/volumes/shared:mode=1777', 'python:3-alpine', 'sh', '-ec',
     'python /migrate.py merge; mkdir /tmp/shared /tmp/bot /tmp/hugatto /tmp/tabelinha; cp -R /volumes/shared/. /tmp/shared/; ' +
       'python -c "from migrate import *; migrate(Path(\'/tmp\'), \'split\')"')
-  console.log('Compose local e produção, Caddy, webhook, sessões, recibos e dados dos quatro jogos OK')
+  console.log('Compose local e produção, Caddy, webhook, sessões, recibos e dados dos jogos OK')
 } finally {
   if (started) {
     local('down', '--volumes')

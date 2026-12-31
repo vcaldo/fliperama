@@ -28,10 +28,12 @@ run "migration" {
       linode_domain_record.public["bot"].name == "bot" &&
       length(linode_domain_record.public) == length(local.games) + 2 &&
       linode_domain_record.public["frisbee"].name == "tabelinha" &&
+      linode_domain_record.public["submare"].name == "submare" &&
+      local.games.submare.service == "submare" && local.games.submare.path == "/games/submare/telegram" &&
       terraform_data.stage.triggers_replace[1] == sha256(local.pin) &&
       data.external.release.query.version == ""
     )
-    error_message = "Raiz, bot, Tabelinha ou versão padrão divergente."
+    error_message = "Raiz, bot, Tabelinha, Submaré ou versão padrão divergente."
   }
 }
 

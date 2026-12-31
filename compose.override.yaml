@@ -36,6 +36,13 @@ services:
       fliperama.path: /games/frisbee/
     ports:
       - "127.0.0.1:${TABELINHA_PORT:-8184}:8080"
+  submare:
+    environment: *dev
+    labels:
+      fliperama.title: Submaré
+      fliperama.path: /games/submare/
+    ports:
+      - "127.0.0.1:${SUBMARE_PORT:-8185}:8080"
 
 volumes:
   bot:
@@ -48,3 +55,5 @@ volumes:
     name: ${COMPOSE_PROJECT_NAME}_dev_vestiario
   tabelinha:
     name: ${COMPOSE_PROJECT_NAME}_dev_tabelinha
+  submare:
+    name: ${COMPOSE_PROJECT_NAME}_dev_submare

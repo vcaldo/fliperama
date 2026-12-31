@@ -40,7 +40,7 @@ services:
     environment:
       <<: [*telegram, *piruckle]
       FLIPERAMA_SERVICE: bot
-      TELEGRAM_REMOTE_GAMES: hugatto=http://hugatto:8080,tabelinha=http://tabelinha:8080,${TELEGRAM_REMOTE_GAMES:-vestiario=http://vestiario:8080}
+      TELEGRAM_REMOTE_GAMES: hugatto=http://hugatto:8080,tabelinha=http://tabelinha:8080,submare=http://submare:8080,${TELEGRAM_REMOTE_GAMES:-vestiario=http://vestiario:8080}
       HUGATTO_TELEGRAM_GAME_SHORT_NAME: ${HUGATTO_TELEGRAM_GAME_SHORT_NAME:-${TELEGRAM_GAME_SHORT_NAME:-hugatto}}
       PIRUCKLE_TELEGRAM_GAME_SHORT_NAME: ${PIRUCKLE_TELEGRAM_GAME_SHORT_NAME:-piruckle}
     volumes: [bot:/data]
@@ -59,6 +59,13 @@ services:
       FLIPERAMA_SERVICE: frisbee
       TABELINHA_ORIGIN: ${TABELINHA_ORIGIN:-https://tabelinha.fliperama.fun}
     volumes: [tabelinha:/data]
+  submare:
+    <<: *service
+    environment:
+      <<: *telegram
+      FLIPERAMA_SERVICE: submare
+      SUBMARE_ORIGIN: ${SUBMARE_ORIGIN:-https://submare.fliperama.fun}
+    volumes: [submare:/data]
   piruckle:
     <<: *service
     build:
@@ -85,6 +92,8 @@ volumes:
     name: ${HUGATTO_DATA_VOLUME:-fliperama_hugatto}
   tabelinha:
     name: ${TABELINHA_DATA_VOLUME:-fliperama_tabelinha}
+  submare:
+    name: ${SUBMARE_DATA_VOLUME:-fliperama_submare}
   piruckle:
     name: ${PIRUCKLE_DATA_VOLUME:-piruckle_data}
   vestiario:

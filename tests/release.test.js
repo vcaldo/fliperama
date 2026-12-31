@@ -267,6 +267,16 @@ test('só o POST exato no host dedicado pode chegar ao bot', async () => {
   await assert.rejects(planRelease(reserved.request, reserved))
 })
 
+test('o mapa do Submaré bloqueia o plano da revisão anterior e fixa a imagem da revisão compatível', async () => {
+  const f = fixture()
+  f.request.games.submare = { name: 'submare', service: 'submare', path: '/games/submare/telegram' }
+  await assert.rejects(planRelease(f.request, f), /incompatíveis/)
+  f.add('submare')
+  const pin = await planRelease(f.request, f)
+  assert.equal(pin.images.submare, prefix + '/submare@' + digest)
+  assert.match(pin.html.submare, /^[a-f0-9]{64}$/)
+})
+
 test('um novo jogo exige entrada, volume exclusivo, build, imagem, origem e rota na mesma revisão', async () => {
   const f = fixture()
   f.request.games.novo = { name: 'novo', service: 'novo', path: '/games/novo/telegram' }

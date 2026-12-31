@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 export const destinations = {
   hugatto: { id: 'hugatto', mount: '/games/hugatto' },
   tabelinha: { id: 'frisbee', mount: '' },
+  submare: { id: 'submare', mount: '/games/submare' },
   piruckle: { id: 'piruckle', mount: '/games/piruckle' },
   vestiario: { id: 'vestiario', mount: '/games/vestiario' },
 }

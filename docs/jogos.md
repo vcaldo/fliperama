@@ -36,7 +36,7 @@ O objeto retornado por `create` implementa `handle(req, res, path, prefix)` e, s
 
 ## Verificar o serviço local
 
-O [Makefile](../Makefile) executa `make dev-up` com todos os serviços de [compose.yaml](../compose.yaml) e [compose.override.yaml](../compose.override.yaml). Mantenha o jogo fora de perfis opcionais. Por exemplo, para `meu-jogo`, confira se a porta `8185` está livre no host e no override. Adicione estas entradas às seções existentes.
+O [Makefile](../Makefile) executa `make dev-up` com todos os serviços de [compose.yaml](../compose.yaml) e [compose.override.yaml](../compose.override.yaml). Mantenha o jogo fora de perfis opcionais. Por exemplo, para `meu-jogo`, confira se a porta `8186` está livre no host e no override. Adicione estas entradas às seções existentes.
 
 ```yaml
 # compose.yaml
@@ -62,7 +62,7 @@ services:
       fliperama.title: Meu Jogo
       fliperama.path: /games/meu-jogo/
     ports:
-      - "127.0.0.1:${MEU_JOGO_PORT:-8185}:8080"
+      - "127.0.0.1:${MEU_JOGO_PORT:-8186}:8080"
 volumes:
   meu-jogo:
     name: ${COMPOSE_PROJECT_NAME}_dev_meu_jogo
@@ -75,8 +75,8 @@ Execute estes comandos na raiz do repositório com o Docker local e sem credenci
 ```sh
 make dev-up
 make dev-status
-curl -fsS http://127.0.0.1:8185/healthz
-curl -fsS http://127.0.0.1:8185/games/meu-jogo/
+curl -fsS http://127.0.0.1:8186/healthz
+curl -fsS http://127.0.0.1:8186/games/meu-jogo/
 make dev-logs SERVICE=meu-jogo
 ```
 

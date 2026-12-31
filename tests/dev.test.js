@@ -17,8 +17,10 @@ test('os comandos locais operam sobre todo o Compose local e preservam volumes',
   })) {
     const [first, urls] = make(['-n', target, 'SERVICE=']).split(/\r?\n/)
     assert.equal(first, compose + ' ' + command)
-    if (target === 'dev-up') {
+    if (target === 'dev-up' || target === 'dev-status') {
       assert.ok(urls.startsWith(compose + ' ps --format'))
+      assert.match(urls, /fliperama\.title/)
+      assert.match(urls, /fliperama\.path/)
       assert.match(urls, /PublishedPort/)
     } else assert.equal(urls, undefined)
   }

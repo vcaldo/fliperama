@@ -3,18 +3,22 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect } from '@playwright/test'
+import { openGame } from '../tests/open-game.js'
 import { createFliperamaServer } from '../server/server.js'
 import { games } from '../server/games.js'
 import { piruckle } from './piruckle/server.js'
 import { fixture, message } from './piruckle/tests/fixture.js'
 import { vestiario } from './vestiario/index.js'
 import { gateway } from './vestiario/tests/fixture.js'
+import { setSeed } from './submare/tests/play.js'
+import { defeat } from './submare/tests/course.js'
 
 const catalog = [
   ['hugatto', 'Hugatto', '#telegram-name'],
   ['vestiario', 'Um Dia no Vestiário', '#telegram-name'],
   ['piruckle', 'Piruckle', '#name'],
   ['tabelinha', 'Tabelinha', '#name'],
+  ['submare', 'Submaré', '#name'],
 ]
 
 for (const [game, title, identity] of catalog) {
@@ -34,17 +38,17 @@ for (const [game, title, identity] of catalog) {
       await expect(page.getByRole('link', { name: 'Abrir no Telegram' })).toHaveAttribute('href',
         'https://t.me/fliperamagamesbot?game=' + game)
       await expect(page.locator(identity)).toHaveCount(0)
-      await page.goto(entry + url.hash)
+      await openGame(page, game, () => page.goto(entry + url.hash))
       await expect(page.locator(identity)).toHaveText('Bia')
       await expect(page).toHaveURL(entry)
-      await page.reload()
+      await openGame(page, game, () => page.reload())
       await expect(page.locator(identity)).toHaveText('Bia')
       // Simulate a browser that still has the previous, API-only cookie.
       const [cookie] = await page.context().cookies(entry)
       await page.context().clearCookies()
       const path = cookie.path + (game === 'piruckle' ? 'api' : 'api/telegram')
       await page.context().addCookies([{ ...cookie, path }])
-      await page.reload()
+      await openGame(page, game, () => page.reload())
       await expect(page.locator(identity)).toHaveText('Bia')
       expect((await page.context().cookies(entry)).length).toBe(1)
       app.advance(12 * 60 * 60 * 1000)
@@ -56,7 +60,7 @@ for (const [game, title, identity] of catalog) {
   })
 }
 
-test('dev completa as quatro partidas com placares locais e sem Telegram', async ({ page }) => {
+test('dev completa as cinco partidas com placares locais e sem Telegram', async ({ page }) => {
   test.setTimeout(120_000)
   const dir = await mkdtemp(join(tmpdir(), 'fliperama-dev-'))
   const server = createFliperamaServer({ FLIPERAMA_DEV: '1', FLIPERAMA_DATA_DIR: dir }, {
@@ -113,6 +117,18 @@ test('dev completa as quatro partidas com placares locais e sem Telegram', async
     await expect(page.locator('#position')).toContainText('1º no ranking')
     await page.click('#result-board')
     await expect(page.locator('#rows .me')).toContainText('dev')
+
+    await open('submare', '#name')
+    await page.evaluate(setSeed, defeat.seed)
+    await page.click('#start')
+    await page.keyboard.down('ArrowDown')
+    await page.keyboard.down('Space')
+    await tick(30_000)
+    await page.keyboard.up('ArrowDown')
+    await page.keyboard.up('Space')
+    await expect(page.locator('#status')).toContainText('1º no ranking')
+    await page.click('#result .ranking')
+    await expect(page.locator('#rows [aria-current]')).toContainText('dev')
 
     await open('piruckle', '#name')
     for (let i = 1; i <= 7; i++) {

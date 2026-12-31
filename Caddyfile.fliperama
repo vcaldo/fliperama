@@ -57,6 +57,21 @@ tabelinha.fliperama.fun, tabelinha.dibre.fun {
 	}
 }
 
+submare.fliperama.fun {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	redir / /games/submare/ 302
+	@public path /games/submare /games/submare/* /healthz
+	handle @public {
+		reverse_proxy submare:8080 {
+			header_up Host {host}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
 piruckle.fliperama.fun, piruckle.dibre.fun {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"

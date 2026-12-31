@@ -6,12 +6,15 @@ Este é o stack do Fliperama. Ele gerencia registros na Linode e instala release
 
 A API da Linode e a delegação pública confirmaram `ns1.linode.com` a `ns5.linode.com`. Em 29/12/2026 os cinco servidores autoritativos respondiam sem A na raiz de `fliperama.fun` e com NXDOMAIN nos quatro nomes novos. A API não indicava A, AAAA ou CNAME conflitante. A zona primária `3892548` já existia. Os registros novos são criados, sem importar a zona. O A da raiz aponta ao mesmo proxy. Só `/` redireciona para [@fliperamagamesbot](https://t.me/fliperamagamesbot).
 
-| Chave em `local.games` | Nome relativo nas duas zonas | ID original em `dibre.fun` (3780846) | Serviço | Abertura HTTPS |
+| Chave em `local.games` | Nome em `fliperama.fun` | ID original em `dibre.fun` (3780846) | Serviço | Abertura HTTPS |
 | --- | --- | --- | --- | --- |
 | `hugatto` | `hugatto` | 50710099 | `hugatto` | `/games/hugatto/telegram` |
 | `frisbee` | `tabelinha` | 50764105 | `tabelinha` | `/` |
 | `piruckle` | `piruckle` | 50757696 | `piruckle` | `/games/piruckle/telegram` |
 | `vestiario` | `vestiario` | 50757399 | `vestiario` | `/games/vestiario/telegram` |
+| `submare` | `submare` | sem alias antigo | `submare` | `/games/submare/telegram` |
+
+O [Submaré](../../../games/submare/README.md) propõe somente um novo A, `submare.fliperama.fun`. Antes de publicar, confira a disponibilidade na zona e o plano com uma release que contenha serviço, origem, imagem por digest, volume e rota no Caddy. A revisão anterior sem o jogo deve ser recusada. Os números a seguir descrevem a migração original.
 
 O [mapa](main.tf) preserva `linode_domain_record.game["<id>"]` com `prevent_destroy` e os quatro IDs importados. O plano inicial mantém esses objetos e altera em lugar o alvo `172.233.123.150` para `172.233.108.136` e o TTL de 0 na API (86.400 s efetivos) para 300 s. Acrescenta cinco `linode_domain_record.public` com TTL 300 e três `terraform_data`. Não deve destruir nenhum registro. A raiz e os outros sites de `dibre.fun` ficam fora deste stack.
 

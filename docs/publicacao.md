@@ -101,7 +101,7 @@ docker exec fliperama-bot-1 node tools/telegram-webhook.js info
 docker exec fliperama-bot-1 node tools/telegram-webhook.js piruckle
 ```
 
-Exija os seis serviços saudáveis, cinco digests do manifesto e o digest versionado do proxy. Verifique [DNS, HTTPS e Telegram real](corte.md#verificação). Um `compose up` avulso perde a fixação das imagens. Não o use para atualizar o servidor.
+Exija na release do Submaré os sete serviços saudáveis, seis digests do manifesto e o digest versionado do proxy. Verifique [DNS, HTTPS e Telegram real](corte.md#verificação). Um `compose up` avulso perde a fixação das imagens. Não o use para atualizar o servidor.
 
 ### Reversão de versão
 
@@ -140,13 +140,15 @@ terraform -chdir=infra/terraform/dns test
 
 O [ensaio](../tests/compose/run.js) usa projeto e volumes com UUID e portas aleatórias em loopback. Mudar só `-p` não isola volumes com `name`. Primeiro executa `make dev-up` sem credenciais, verifica `make dev-status`, `/healthz`, as URLs impressas, o HTML de cada partida e a identidade `dev` na porta local. Depois executa `make dev-down` e confirma que os arquivos de teste nos volumes persistem após a recriação. Remove os volumes temporários de desenvolvimento e monta outros para testar a configuração de produção com `FLIPERAMA_DEV=0`.
 
-Com credenciais fictícias e a [Bot API simulada](../tests/compose/mock.mjs), o ensaio verifica os [destinos](../tests/compose/launch.js), comandos, callbacks, códigos de uso único, cookies, recibos, placares e desafios. Confere o HTML da entrada, as recusas sem sessão e, com a sessão, o HTML da partida, JS e CSS dos quatro jogos antes e depois do deploy por digest. O instalador compara o hash de `public/index.html`, a entrada pública de cada jogo.
+Com credenciais fictícias e a [Bot API simulada](../tests/compose/mock.mjs), o ensaio verifica os [destinos](../tests/compose/launch.js), comandos, callbacks, códigos de uso único, cookies, recibos, placares e desafios. Confere o HTML da entrada, as recusas sem sessão e, com a sessão, o HTML da partida, JS e CSS dos cinco jogos antes e depois do deploy por digest. O instalador compara o hash de `public/index.html`, a entrada pública de cada jogo.
 
 O registro temporário compara as tags de SHA e de versão. A [simulação](../tests/compose/rehearse.py) executa o instalador da release com Caddy HTTP restrito a loopback, confere os digests dos containers e repete a instalação sem recriá-los. Exercita também os aliases, o bloqueio de APIs e a separação e reunião dos bancos antigos. [Testes de release](../tests/release.test.js), [falhas](../tests/test_rollout.py) e [transferência](../tests/test_volumes.py) cobrem incompatibilidades e reversão. Não há DNS público, emissão ACME, envio ao Telegram real nem publicação no GitHub durante o ensaio.
 
 ## Inventário e destino
 
-No corte entre hosts os cinco volumes já estão separados. Os caminhos abaixo são relativos a `/data`. Confirme os mounts ativos na origem. Cada serviço é o único escritor de seu volume.
+O Submaré entra com volume externo próprio `fliperama_submare` (`SUBMARE_DATA_VOLUME`), com `submare/scores.sqlite` e `telegram.sqlite` em `/data`. Confira a preparação desse volume na primeira publicação. Preserve-o separadamente na reversão. A versão escolhida precisa conter o serviço e sua rota antes de o plano autorizar a criação do registro DNS.
+
+No corte original entre hosts os cinco volumes já estavam separados. Os caminhos abaixo são relativos a `/data`. Confirme os mounts ativos na origem. Cada serviço é o único escritor de seu volume.
 
 | Serviço | Volume | Arquivos SQLite e conteúdo |
 | --- | --- | --- |
@@ -156,4 +158,4 @@ No corte entre hosts os cinco volumes já estão separados. Os caminhos abaixo s
 | `piruckle` | `piruckle_data` | `piruckle.sqlite` com mensagens, palavras, desafios, tentativas e resultados, além de `telegram.sqlite` |
 | `vestiario` | `vestiario_scores` | `vestiario/scores.sqlite` com partidas e `telegram.sqlite` |
 
-O [utilitário de volumes](../tools/volumes.py) usa os nomes conferidos acima. Copia também arquivos auxiliares, compara SHA-256, tabelas, contagens, chaves estrangeiras e `integrity_check` nos nove bancos. A saída da auditoria mostra apenas um resumo. O [migrador histórico](../tools/migrate.py) serve para o antigo `hugatto_scores` compartilhado. Não faça `split` nem `merge` entre os cinco volumes atuais. Mantenha dados pessoais, sessões e mensagens fora do Git, do CI e das gravações.
+O [utilitário de volumes](../tools/volumes.py) usa os nomes conferidos acima. Copia também arquivos auxiliares, compara SHA-256, tabelas, contagens, chaves estrangeiras e `integrity_check` nos nove bancos. A saída da auditoria mostra apenas um resumo. O [migrador histórico](../tools/migrate.py) serve para o antigo `hugatto_scores` compartilhado. Não faça `split` nem `merge` entre os cinco volumes do corte. Mantenha dados pessoais, sessões e mensagens fora do Git, do CI e das gravações.

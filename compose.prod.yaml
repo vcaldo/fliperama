@@ -33,6 +33,8 @@ volumes:
     external: true
   tabelinha:
     external: true
+  submare:
+    external: true
   piruckle:
     external: true
   vestiario:
