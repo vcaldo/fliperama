@@ -4,7 +4,8 @@ import {
   AIR, CREW, LEFT, RIGHT, UP, DOWN, FIRE, SURFACE,
   mission, step, enemySpeed, formation, sharkOffset, position,
 } from '../public/js/dive.js'
-import { course, defeat } from './course.js'
+import { replay } from '../replay.js'
+import { boatCourse, course, defeat } from './course.js'
 
 function advance(s, ticks, input = 0, event) {
   for (let n = 0; n < ticks; n++) step(s, input, event)
@@ -100,6 +101,59 @@ test('dez entregas conferem velocidade, formações, teto de pontuação e vida 
     assert.equal(s.diverScore, Math.min(50 + 50 * level, 400))
     advance(s, 130)
   }
+})
+
+function nextDive(s) {
+  s.aboard = 1
+  s.submerged = true
+  s.air = AIR - 1
+  s.sub.y = SURFACE + 1
+  advance(s, 3, UP)
+  assert.equal(s.phase, 'active')
+}
+
+test('o barco estreia no nível 3, volta pela esquerda e acelera a cada nível', () => {
+  const s = openWater()
+  assert.equal(s.boat, null)
+  nextDive(s)
+  assert.equal(s.boat, null)
+  nextDive(s)
+  assert.equal(s.level, 2)
+  const start = s.boat.x
+  step(s, DOWN)
+  assert.equal(s.boat.x - start, .25)
+  s.boat.x = 163
+  step(s, 0)
+  assert.equal(s.boat.x, start)
+  assert.equal(s.boat.px, start)
+  nextDive(s)
+  step(s, DOWN)
+  assert.equal(s.boat.x - start, .28125)
+})
+
+test('passar por baixo é seguro, mas emergir sobre o barco impede a entrega dos seis', () => {
+  const s = openWater()
+  nextDive(s)
+  nextDive(s)
+  s.boat.x = s.sub.x
+  step(s, DOWN)
+  assert.equal(s.phase, 'active')
+  s.submerged = true
+  s.air = 50
+  s.aboard = CREW
+  const events = []
+  step(s, UP, kind => events.push(kind))
+  assert.deepEqual(events, ['crash'])
+  assert.deepEqual([s.phase, s.level, s.score, s.rescued], ['explosion', 2, 0, 0])
+  advance(s, 76 + 129)
+  assert.deepEqual([s.phase, s.reserves, s.aboard, s.air], ['active', 2, 5, AIR])
+  assert.ok(s.boat.x < 0)
+})
+
+test('o servidor reproduz a perda dos quatro submarinos por esperar o barco na superfície', async () => {
+  const { seed, inputs } = boatCourse
+  const moves = inputs.map(([tick, buttons]) => tick * 32 + buttons)
+  assert.equal(await replay({ seed, moves, ticks: 2809 }), 100)
 })
 
 test('um torpedo por vez, velocidade 3, direção travada e profundidade do lançador', () => {

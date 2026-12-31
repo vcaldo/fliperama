@@ -13,3 +13,12 @@ export const course = {
 }
 
 export const defeat = { seed: 1, ticks: 1833, moves: [DOWN | FIRE] }
+
+// Two single-passenger returns, then wait at the surface for the boat.
+export const boatCourse = {
+  seed: 100,
+  inputs: [
+    [129, DOWN | FIRE], [142, FIRE], [363, UP | FIRE], [376, 0],
+    [390, DOWN | FIRE], [403, FIRE], [815, UP | FIRE], [828, 0],
+  ],
+}

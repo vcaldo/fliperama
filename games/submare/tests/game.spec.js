@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { gateway } from '../../vestiario/tests/fixture.js'
 import { fixture, mount, origin } from './fixture.js'
 import { elapse, pilot, prepare } from './play.js'
-import { defeat } from './course.js'
+import { boatCourse, defeat } from './course.js'
 
 test.use({ trace: 'off' })
 
@@ -126,6 +126,22 @@ test('a partida pilotada resgata seis, recebe o bônus e entra no nível seguint
   await expect(page.locator('#rescued')).toHaveText('6')
   await expect(page.locator('#air')).toHaveText('100%')
   await expect(page.locator('.lives .lost')).toHaveCount(0)
+})
+
+test('no nível 3 o barco atinge quem fica na superfície mesmo com movimento reduzido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, boatCourse.seed)
+  await page.click('#start')
+  const fly = pilot(page, boatCourse.inputs)
+  await fly(1100 * 16)
+  await expect(page.locator('#stage')).toHaveText('3')
+  await expect(page.locator('.lives .lost')).toHaveCount(0)
+  await fly(1200 * 16)
+  await expect(page.locator('#hint')).toHaveText('Submarino atingido')
+  await fly(1380 * 16)
+  await expect(page.locator('.lives .lost')).toHaveCount(1)
+  await expect(page.locator('#air')).toHaveText('100%')
+  await expect(page.locator('#stage')).toHaveText('3')
 })
 
 test('até o fim, reenvio após perda de resposta, recorde único e nova partida', async ({ page }) => {

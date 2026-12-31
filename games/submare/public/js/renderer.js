@@ -1,4 +1,4 @@
-import { CREW, HZ, SURFACE, sharkOffset } from './dive.js'
+import { BOAT_WIDTH, CREW, HZ, SURFACE, sharkOffset } from './dive.js'
 import { interpolate as lerp } from './clock.js'
 import { sprites } from './sprites.js'
 
@@ -211,8 +211,10 @@ export function renderer(canvas, reef) {
       const r = Math.round(Math.sqrt(105 - i * i)) * 2 * k
       g.fillRect(sun - r, (region === 1 ? .57 : .43) * surface + i * 2 * k, r * 2, 2 * k + .5)
     }
-    stamp(g, art.boat, ambient * 1.8, (ambient * 16 + 264) % (WIDTH + 180) - 90,
-      surface - 14 * k + bob, 85 * k)
+    if (s.boat) {
+      stamp(g, art.boat, ambient * 1.8, x(s.boat, BOAT_WIDTH / 2),
+        surface - 14 * k + bob, toX(BOAT_WIDTH) * k)
+    }
     scenery(g, ambient, surface, height, region === 2)
     if ((s.aboard === CREW || (s.aboard && s.air <= 16)) && s.phase === 'active') {
       for (const u of [210, 480, 750]) arrow(g, u, surface + 23 * k + bob * 3, -1, '#9dffbd', k)

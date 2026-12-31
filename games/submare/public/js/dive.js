@@ -3,11 +3,13 @@
 export const STEP_MS = 16
 export const HZ = 1000 / STEP_MS
 export const SURFACE = 39
+export const BOAT_WIDTH = 14
 export const AIR = 64
 export const CREW = 6
 export const LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16
 const LANES = [61, 85, 109, 133]
 const WIDTH = 160
+const BOAT_MARGIN = 3 // Clear the larger sprite on portrait screens before wrapping.
 const EXPLOSION = 76
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
 const point = (x, y) => ({ x, y, px: x, py: y })
@@ -60,7 +62,7 @@ export function mission(seed) {
   const s = {
     seed, tick: 0, level: 0, reserves: 3, air: 0, score: 0, rescued: 0, aboard: 0,
     killScore: 20, diverScore: 50, phase: 'fill', submerged: false, blast: 0, end: '',
-    sub: { ...point(76, SURFACE), dir: 1, vx: 0, vy: 0 }, shot: null,
+    sub: { ...point(76, SURFACE), dir: 1, vx: 0, vy: 0 }, shot: null, boat: null,
     lanes: LANES.map(base => ({
       base, armed: false, copies: 1, missile: null,
       diver: { ...point(0, base - 3), active: false, rescued: true },
@@ -81,8 +83,22 @@ function award(s, amount, event) {
   s.score += amount
 }
 
+function launchBoat(s) {
+  // Level zero is the first stage on screen. Start offscreen after each refill.
+  if (s.level >= 2) s.boat = point(-BOAT_WIDTH - BOAT_MARGIN, SURFACE)
+}
+
+function patrol(s) {
+  if (!s.boat) return
+  previous(s.boat)
+  if (s.phase !== 'active') return
+  s.boat.x += enemySpeed(s.level) / 2
+  if (s.boat.x >= WIDTH + BOAT_MARGIN) launchBoat(s)
+}
+
 function advance(s, full, event) {
   s.level++
+  launchBoat(s)
   if (full && s.level <= 7) {
     s.killScore += 10
     s.diverScore += 50
@@ -150,6 +166,7 @@ function respawn(s) {
   }
   // Lock the engine until refilled, even if Down is still held after a crash.
   s.phase = 'fill'
+  launchBoat(s)
   for (const lane of s.lanes) {
     lane.missile = null
     swimmer(s, lane)
@@ -167,7 +184,13 @@ function move(s, input, event) {
   p.y = clamp(p.y + p.vy, SURFACE, 134)
   if (p.x === p.px) p.vx = 0
   if (p.y === p.py) p.vy = 0
-  if (p.y === SURFACE) surface(s, event)
+  if (p.y === SURFACE) {
+    // Resolve contact before docking, even on the first frame back above water.
+    if (s.boat && p.x <= s.boat.x + BOAT_WIDTH && p.x + 16 >= s.boat.x) {
+      return destroy(s, 'crash', event)
+    }
+    surface(s, event)
+  }
   if (p.y > 45 && s.tick % 32 === 31) {
     s.submerged = true
     s.air--
@@ -267,6 +290,7 @@ export function step(s, input, event) {
   if (s.end) return
   s.tick++
   previous(s.sub)
+  patrol(s)
   launchShot(s, input, event)
   for (const lane of s.lanes) group(s, lane, event)
   for (const lane of s.lanes) {

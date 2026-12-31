@@ -25,7 +25,9 @@ Espere o tanque encher e mergulhe. Os primeiros inimigos e mergulhadores já se 
 
 ## Resgate e níveis
 
-Há um submarino em uso e três de reserva. A carga máxima é de 64 unidades. O jogo desconta uma unidade a cada 32 passos de 16 ms em profundidade suficiente. O aviso começa em 16 unidades. A volta pode ser feita em **qualquer ponto da superfície**.
+Há um submarino em uso e três de reserva. A carga máxima é de 64 unidades. O jogo desconta uma unidade a cada 32 passos de 16 ms em profundidade suficiente. O aviso começa em 16 unidades.
+
+A partir do **nível 3**, um barco cruza a superfície da esquerda para a direita. Ele começa com 0,25 unidade por passo e acelera 0,03125 por nível, sempre à metade da velocidade inicial dos grupos inimigos. Passe por baixo dele ou espere a passagem antes de subir. Uma colisão na superfície custa uma vida e um mergulhador, se houver, mesmo ao voltar com seis. Durante o desembarque e a recarga, o submarino está protegido.
 
 | A bordo depois de consumir ar | O que acontece ao subir |
 | --- | --- |
