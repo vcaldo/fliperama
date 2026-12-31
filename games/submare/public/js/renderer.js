@@ -175,7 +175,7 @@ export function renderer(canvas, reef) {
   beam.addColorStop(0, '#fffcca89')
   beam.addColorStop(.4, '#fffbb639')
   beam.addColorStop(1, '#fffbb600')
-  let vert, k, height, pitch, lastTime, lastBubble
+  let vert, k, height, lastBubble
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight
@@ -256,8 +256,6 @@ export function renderer(canvas, reef) {
     if (s.shot) projectile(g, x(s.shot, 4), y(s.shot, .5), Math.sign(s.shot.vx), true, k)
 
     // Leave bubbles behind at their emission point, even when the sub reverses.
-    pitch += (p.vy * .16 - pitch) * (1 - Math.exp(-19 * (time - lastTime)))
-    lastTime = time
     if (!quiet && time - lastBubble > .043 && py > surface + 5 && s.phase === 'active') {
       lastBubble = time
       wake.push({ x: px - p.dir * 42 * k, y: py / vert, dir: p.dir, born: time, size: s.tick % 3 })
@@ -272,11 +270,9 @@ export function renderer(canvas, reef) {
     }
     g.globalAlpha = 1
     if (s.phase !== 'explosion') {
-      const angle = quiet ? 0 : pitch + bob * .023
       g.save()
       g.translate(px, py)
       g.scale(p.dir * k, k)
-      g.rotate(angle)
       g.fillStyle = beam
       g.beginPath()
       g.moveTo(29, 11)
@@ -285,7 +281,7 @@ export function renderer(canvas, reef) {
       g.lineTo(30, 16)
       g.fill()
       g.restore()
-      stamp(g, art.sub, time * 3.6, px, py + bob * 1.7, 103 * k, p.dir, angle)
+      stamp(g, art.sub, time * 3.6, px, py, 103 * k, p.dir)
       if (py < surface + 18 * k) {
         g.fillStyle = '#d7ffffcd'
         for (let i = 0; i < 9; i++) g.fillRect(px + (i - 4.5) * 11 * k, surface + 5 + Math.sin(i + ambient * 7) * 2, 10 * k, 3)
@@ -308,7 +304,7 @@ export function renderer(canvas, reef) {
     paint, resize,
     reset() {
       effects.length = wake.length = 0
-      pitch = lastTime = lastBubble = 0
+      lastBubble = 0
     },
     effect(kind, target, value, tick) {
       if (!['dock', 'pickup', 'hit', 'crash', 'empty', 'early', 'life', 'air'].includes(kind)) return

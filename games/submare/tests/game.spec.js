@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { DOWN, LEFT, UP } from '../public/js/dive.js'
 import { gateway } from '../../vestiario/tests/fixture.js'
 import { fixture, mount, origin } from './fixture.js'
 import { elapse, pilot, prepare } from './play.js'
@@ -90,6 +91,40 @@ test('instruções, som persistente, pausa por perda de foco e retorno à tela i
   await page.click('#paused .home-button')
   await expect(page.locator('#home')).toBeVisible()
   await expect(page.locator('#game')).toBeHidden()
+})
+
+test('o Jota Pê fica nivelado ao descer e subir e mantém a altura ao parar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page)
+  await page.click('#start')
+  const canvas = page.locator('canvas')
+  await canvas.evaluate(canvas => {
+    const g = canvas.getContext('2d')
+    const draw = g.drawImage.bind(g)
+    g.drawImage = (image, ...args) => {
+      // The player's propeller frames are 168 × 96.
+      if (image.width === 168 && image.height === 96) {
+        const { a, b, c, f } = g.getTransform()
+        canvas.hull = { direction: Math.sign(a), level: b === 0 && c === 0, y: f }
+      }
+      draw(image, ...args)
+    }
+  })
+  const fly = pilot(page, [[132, DOWN], [152, LEFT | UP], [162, 0]])
+  async function hullAt(tick) {
+    await fly(tick * 16)
+    return canvas.evaluate(canvas => canvas.hull)
+  }
+  const surface = await hullAt(131)
+  const down = await hullAt(151)
+  const up = await hullAt(161)
+  const stopped = await hullAt(166)
+  expect(down.y).toBeGreaterThan(up.y)
+  expect(up.y).toBeGreaterThan(surface.y)
+  expect(down).toMatchObject({ direction: 1, level: true })
+  expect(up).toMatchObject({ direction: -1, level: true })
+  expect(stopped.level).toBe(true)
+  expect(await hullAt(186)).toEqual(stopped)
 })
 
 test('a dica só indica setas quando há mergulhadoras no mar', async ({ page }) => {
