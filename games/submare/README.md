@@ -1,8 +1,8 @@
-# Submaré
+# Submaré · O resgate das asiáticas
 
 [**Jogar localmente com Node.js**](http://127.0.0.1:4173/games/submare/) · [**Jogar com Docker**](http://127.0.0.1:8185/games/submare/) · [**Ver a partida a 60 fps**](docs/demo.mp4)
 
-[![Submaré, submarino amarelo em um recife azul](docs/capa.png)](docs/demo.gif)
+[![Submaré, com o submarino amarelo Jota Pê e as bandeiras do Japão, da China e da Malásia](docs/capa.png)](docs/demo.gif)
 
 Pilote o submarino amarelo, abra caminho com torpedos, recolha seis mergulhadores e volte à superfície com o máximo de oxigênio possível.
 

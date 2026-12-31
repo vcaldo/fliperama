@@ -13,6 +13,26 @@ async function open(page, seed) {
   await expect(page.locator('#start')).toBeEnabled()
 }
 
+test('a abertura do Jota Pê mantém o subtítulo e adapta a arte à tela', async ({ page }) => {
+  await page.goto(mount)
+  const scene = page.locator('#scene')
+  const subtitle = page.locator('#subtitle')
+  await expect(subtitle).toHaveText('O resgate das asiáticas')
+  await expect(scene).toHaveAttribute('alt', /Jota Pê.*Japão.*China.*Malásia/)
+  for (const [width, height, image] of [
+    [390, 844, 'vertical'], [768, 1024, 'tablet'], [1024, 768, 'classica'], [568, 320, 'abertura'],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(() => scene.evaluate(img => img.currentSrc)).toContain('/assets/' + image + '.webp')
+    await scene.evaluate(img => img.decode())
+    await expect(subtitle).toBeInViewport({ ratio: .99 })
+    await expect(page.locator('#start')).toBeInViewport({ ratio: .99 })
+    const title = await subtitle.boundingBox()
+    const objective = await page.locator('#objective').boundingBox()
+    expect(title.y + title.height).toBeLessThan(objective.y)
+  }
+})
+
 test('abre pelo cartão simulado, limpa o código e pede nova sessão após a expiração', async ({ page }) => {
   const app = await fixture({ telegram: true })
   const cleanup = [app.close]
