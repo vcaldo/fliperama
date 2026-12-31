@@ -52,12 +52,13 @@ test('o submarino inimigo acompanha as cores do tubarão por todo o ciclo de ní
       return {
         shark: color(shark[0], 38, 12),
         hunter: color(hunter[0], 40, 18),
-        frames: new Set(hunter.map(frame => frame.toDataURL())).size,
+        hunterFrames: new Set(hunter.map(frame => frame.toDataURL())).size,
+        sharkFrames: new Set(shark.map(frame => frame.toDataURL())).size,
       }
     })
   })
   const cycle = [0x5adc9d, 0xfee678, 0xff84c7, 0xff8b67, 0x48c88b, 0xfee678, 0x5adc9d, 0xff8b67, 0x5adc9d]
-  expect(levels).toEqual(cycle.map(color => ({ shark: color, hunter: color, frames: 12 })))
+  expect(levels).toEqual(cycle.map(color => ({ shark: color, hunter: color, hunterFrames: 12, sharkFrames: 20 })))
 })
 
 test('o radar do navio gira em 12 quadros sem deslocar o casco na superfície', async ({ page }) => {

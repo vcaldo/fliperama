@@ -22,20 +22,7 @@ function tile(w, h, draw) {
     const n = Math.max(1, Math.ceil(Math.max(Math.abs(x - u), Math.abs(y - v))))
     for (let i = 0; i <= n; i++) box(color, x + (u - x) * i / n, y + (v - y) * i / n, weight, weight)
   }
-  function ellipse(color, cx, cy, rx, ry) {
-    for (let y = -ry; y <= ry; y++) {
-      const dx = Math.round(rx * Math.sqrt(1 - (y / (ry + 0.3)) ** 2))
-      box(color, cx - dx, cy + y, dx * 2 + 1)
-    }
-  }
-  function fin(color, x, y, u, v, width) {
-    const h = Math.abs(v - y)
-    for (let i = 0; i < h; i++) {
-      box(color, x + (u - x) * i / h, y + Math.sign(v - y) * i, Math.max(1, width * (1 - i / h)))
-    }
-  }
-
-  draw({ box, line, ellipse, fin })
+  draw({ box, line })
   const sprite = canvas(w * 3, h * 3)
   const ctx = sprite.getContext('2d')
   ctx.scale(3, 3)
@@ -112,32 +99,71 @@ const enemyColors = [
   ['#c0413e', '#ff8b67'], ['#158065', '#48c88b'],
 ]
 
-function shark(phase, palette) {
-  return tile(53, 26, ({ box, line, ellipse, fin }) => {
-    const [top, flank] = palette
-    const wave = Math.sin(phase)
-    const x = 5 + wave * 2
-    fin(navy, 10, 13, x - 1, 3 + wave, 6)
-    fin(flank, 10, 12, x, 4 + wave, 3)
-    fin(top, 10, 13, x, 22 + wave, 6)
-    line(top, 10, 12 + wave, 23, 10, 4)
-    line(ice, 12, 14 + wave, 25, 15)
-    fin(top, 23, 10, 25, 1, 12)
-    fin(flank, 28, 9, 25, 2, 6)
-    ellipse(top, 31, 13, 16, 6)
-    ellipse(flank, 34, 13, 15, 5)
-    box(flank, 43, 11, 7, 5)
-    line(ice, 31, 8, 41, 9)
-    ellipse(white, 36, 16, 12, 3)
-    box(ink, 41, 15, 9, 2)
-    box(wine, 43, 16, 5)
-    for (const tx of [42, 45, 48]) box(white, tx, 15)
-    line(ink, 40, 10, 44, 11, 2)
-    box(red, 43, 11, 2)
-    box(sun, 44, 11)
-    for (const gill of [33, 35, 37]) line(navy, gill, 12, gill - 1, 14)
-    fin(navy, 27, 16, 22 + wave, 23 + wave, 9)
-    fin(top, 28, 15, 23 + wave, 22 + wave, 7)
+// Great white in profile. The jaw and near pectoral fin move independently.
+const sharkBody = [
+  '.......................CI...................................',
+  '.......................TCII.................................',
+  '........................TTCI................................',
+  'I.......................TTTCC...............................',
+  'CI......................TTTTCC..............................',
+  'NCI.....................NTTTTCC.............................',
+  'NTCI....................NTTTTTCC............................',
+  '.TTCI..................NTTTTTTTCC...........................',
+  '.NTTCI.................TTTTTTCIIIIIIIIIIIIIC................',
+  '..NTTCC................TTTTTTTTTTTTTTTTTCCCCIIIC............',
+  '..NTTTCC.....CI......CCCCCTTTTTTTTTTTTTCCTTTTTKCCCCC........',
+  '...NTTTCC....TCCICCCCTTTTTTTTTTTTCCCCCCCCCCCCTKKKCCCC.......',
+  '....NTTTCC...CCTTTTTTTTTTTTCCTCCCCCTCCTCCTCCTCTKKKKKKCC.....',
+  '.....NTTTCCTTTTTTTTTCCCCCTCCCCCCCCNCCNCCNCCNCCCKSRRKKCCCC...',
+  '.....NTTTTTTTTTCCCCCCCCCCCCCCCCCCCKCCKCCKCCKCCCCKRVKCCCKCCC.',
+  '.....NTTCCCCCCCCCCCCCCCCCCCCCCCCCNCCNCCNCCNCCCCCCTTIIIWWWWWW',
+  '....NTTTIIIIICCCCCCCCCCCCCCCCCCCCTCCTCCTCCTCCWWWWWWWWWWWWWCC',
+  '....NTTTCIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCCWWKWWWWWWWWWWWKCC.',
+  '...NTTCCC..IIIIIIIIWWWWWIIICCCCCCCCCCCCCCCCCCKWWWKWWKWWK....',
+  '..NTTCCC.....NCIIIIIIIIIIWWWWWWWIIIIIIIIIIIIIKKWKKWKKWKK....',
+  '.NTTCC.......NC....IIIIIIIIIIWWWWWWWWWWWWWWWWWKVVVVVRRK.....',
+  '.NTCC..................IIIIIIIIIWWWWWWWWWWWWWWKVRRRRRR......',
+  'NTCC.........................INNNNNNWWWWWWWWWWWWWWC.........',
+  'NCC............................NTTTTNIWWWWWWIIIC............',
+  'NC..............................NNNTTN......................',
+  '..................................NNNNN.....................',
+  '.....................................NNN....................',
+]
+
+function shark(phase, [top, flank]) {
+  const colors = {
+    T: top, C: flank, N: navy, K: ink, I: ice, W: white,
+    S: sun, R: red, V: wine,
+  }
+  return tile(64, 32, ({ box }) => {
+    function pixels(x, y, rows) {
+      rows.forEach((row, i) => {
+        for (let j = 0; j < row.length; j++) {
+          if (row[j] !== '.') box(colors[row[j]], x + j, y + i)
+        }
+      })
+    }
+    // A wave travels from the midsection out to the tail.
+    for (let x = 3; x < 63; x++) {
+      const t = Math.max(0, 1 - x / 32)
+      const sway = Math.round(3.2 * t * Math.sin(phase - 2.6 * t))
+      const bend = Math.max(0, 1 - x / 13)
+      const fold = Math.round(3 * bend * (1 + Math.cos(phase - 2)))
+      for (let i = 0; i < sharkBody.length; i++) {
+        const color = sharkBody[i][x - 3]
+        if (color !== '.') box(colors[color], x + fold, i + 1 + sway)
+      }
+    }
+    const lift = Math.round(Math.sin(phase + .5))
+    pixels(23 + lift, 18, [
+      '.........TTTTTCC', '........NTTTTTCC', '........NTTTTCC',
+      '.......NTTTTCC', '.......NTTTCC', '......NTTTCC',
+      '.....NTTTCC', '....NTTCC', '...NTCC', '..NTCC', 'NTCC',
+    ])
+    const gape = Math.round(1.5 + 1.5 * Math.cos(phase))
+    pixels(48, 20 + gape, [
+      '...VWVVWVVW', '.VKWWKWWKWW', '.IWWWWWWWWW', 'IIWWWWWWWI',
+    ])
   })
 }
 
