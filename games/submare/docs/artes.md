@@ -17,9 +17,7 @@ A identidade visual foi criada para este projeto com o gerador de imagens do Cha
 
 ## Submarino inimigo
 
-[Veja as cores do submarino e do tubarão nos oito níveis](submarino-inimigo.gif).
-
-O sprite de 76 × 32 pixels tem casco alongado, proa arredondada, torre com mastros e planos laterais, leme na popa e hélice de três pás. Os 12 quadros da hélice são preparados na abertura. O submarino inimigo e o tubarão usam a mesma dupla de cores a cada nível. A sequência de oito níveis passa por verde-água, dourado, rosa, coral, verde, dourado, verde-água e coral. No nível 9 o ciclo recomeça. O Jota Pê continua amarelo.
+O casco de 76 × 32 pixels tem proa arredondada, torre com mastros e planos laterais, leme na popa e hélice de três pás. Os 12 quadros da hélice são preparados na abertura. O submarino inimigo e o tubarão usam a mesma dupla de cores a cada nível. A sequência de oito níveis passa por verde-água, dourado, rosa, coral, verde, dourado, verde-água e coral. No nível 9 o ciclo recomeça. O Jota Pê continua amarelo.
 
 ## Efeitos sonoros
 
