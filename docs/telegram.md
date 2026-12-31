@@ -16,6 +16,7 @@ Crie o bot com `/newbot` no [BotFather](https://t.me/BotFather) se necessário. 
 | `TABELINHA_ORIGIN` | `https://tabelinha.fliperama.fun` com abertura em `/` |
 | `PIRUCKLE_ORIGIN` | `https://piruckle.fliperama.fun` com abertura em `/games/piruckle/telegram` |
 | `VESTIARIO_ORIGIN` | `https://vestiario.fliperama.fun` com abertura em `/games/vestiario/telegram` |
+| `SUBMARE_ORIGIN` | `https://submare.fliperama.fun` com abertura em `/games/submare/telegram` (proposta) |
 
 O Compose lê o `.env`. Para rodar fora dele, use `node --env-file=.env server/server.js`. Guarde o token e o segredo no servidor. Sem as credenciais, o bot fica desativado. Isso não libera partidas em produção.
 
@@ -29,7 +30,7 @@ Para desenvolvimento, [abra as URLs locais](../README.md#executar-localmente) im
 
 ## Jogos em containers próprios
 
-O [Compose](../compose.yaml) inclui Hugatto e Tabelinha automaticamente. Mantenha `TELEGRAM_REMOTE_GAMES=vestiario=http://vestiario:8080` no `.env`. Adicione outros destinos separados por vírgulas. Esses jogos recebem o update e respondem ao Telegram pelo próprio container. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam.
+O [Compose](../compose.yaml) inclui Hugatto, Tabelinha e Submaré automaticamente. Mantenha `TELEGRAM_REMOTE_GAMES=vestiario=http://vestiario:8080` no `.env`. Adicione outros destinos separados por vírgulas. Esses jogos recebem o update e respondem ao Telegram pelo próprio container. O nome é o comando e também o nome curto do BotFather. O webhook repassa a eles os comandos e botões correspondentes, com o mesmo segredo. Se um deles não responder, o jogador recebe um aviso e os outros jogos continuam.
 
 Mantenha o Piruckle fora de `TELEGRAM_REMOTE_GAMES`. O serviço `bot` responde ao Telegram e chama a API interna do Piruckle com `PIRUCKLE_INTERNAL_SECRET`. O serviço do jogo recebe apenas os campos necessários para a sessão ou a coleta.
 
@@ -42,11 +43,14 @@ hugatto - Jogar Hugatto
 vestiario - Jogar Um Dia no Vestiário
 piruckle - Jogar Piruckle
 tabelinha - Jogar Tabelinha no Telegram com Bobeto e Rotário
+submare - Jogar Submaré
 ```
 
 Em grupos, use `/hugatto@fliperamagamesbot`, `/vestiario@fliperamagamesbot` ou `/piruckle@fliperamagamesbot`. Se o Telegram mostrar **Iniciar** no primeiro acesso, abra a conversa e envie o comando do jogo. Um link `t.me/fliperamagamesbot?start=<jogo>` equivale ao comando do jogo, e `?start=<jogo>-<detalhe>` entrega o detalhe à entrada que declara `started`, como o convite do [Vestiário](../games/vestiario/docs/telegram.md). Veja [como registrar novos comandos](jogos.md) e [como ativar a coleta do Piruckle](../games/piruckle/README.md).
 
 O comando `/tabelinha` ou `/tabelinha@fliperamagamesbot` envia o [cartão já cadastrado](https://t.me/fliperamagamesbot?game=tabelinha). **Jogar** abre `https://tabelinha.fliperama.fun/` com o código de quem tocou no botão. O [serviço da Tabelinha](../games/frisbee/README.md) mantém o ID interno `frisbee`. Preserve o `Host` no upstream.
+
+Inclua `submare` no menu real só depois de confirmar o [cadastro proposto e a publicação do Submaré](../games/submare/README.md). O ensaio usa `/submare` ou `/submare@fliperamagamesbot`, o nome curto `submare` e `https://submare.fliperama.fun/games/submare/telegram`. A conta é a de quem toca no cartão. O jogo não tem alias antigo.
 
 Os quatro aliases em `dibre.fun` continuam servindo os caminhos antigos. Os bancos preservam sessões, códigos ainda válidos e recibos. O navegador não transfere o cookie de um host para outro. Reabra pelo cartão para obter uma sessão de 12 horas na nova origem. Nunca copie cookies ou códigos entre domínios. Uma requisição de troca com `Origin` do outro host recebe 403.
 

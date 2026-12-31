@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061b4a">
+  <title>Submaré · Fliperama</title>
+  <link rel="icon" href="assets/icone.png">
+  <link rel="preload" href="assets/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M2 1h2v1h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1h-2v1H6v1H4v1H2z"/>
+    </symbol>
+    <symbol id="cup" viewBox="0 0 18 18">
+      <path fill="#f4961b" d="M4 1h10v1h4v5h-2v2h-3v2h-2v3h3v3H4v-3h3v-3H5V9H2V7H0V2h4zm10 3v3h2V4zM2 4v3h2V4z"/>
+      <path fill="#ffda34" d="M4 1h10v7h-2v2H6V8H4zM5 14h8v2H5z"/>
+      <path fill="#fffdb6" d="M5 2h7v1H7v4H5z"/>
+    </symbol>
+    <symbol id="help" viewBox="0 0 18 18">
+      <path fill="#61f7ff" d="M3 1h12v2h2v12h-2v2H3v-2H1V3h2z"/>
+      <path fill="#05317b" d="M6 4h6v1h1v4h-2v1h-1v1H8V8h2V6H8v1H5V5h1zm2 8h2v2H8z"/>
+    </symbol>
+    <symbol id="volume" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M1 7h4V6h1V5h2V3h2v14H8v-2H6v-1H5v-1H1z"/>
+      <path fill="currentColor" d="M12 7h2v6h-2zm3-3h2v2h-2zm2 2h2v8h-2zm-2 8h2v2h-2z"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M1 7h4V6h1V5h2V3h2v14H8v-2H6v-1H5v-1H1zM12 7h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M2 2h6v2H4v4H2zm10 0h6v6h-2V4h-4zM2 12h2v4h4v2H2zm14 0h2v6h-6v-2h4z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 15 13">
+      <path fill="currentColor" d="M2 0h4v1h1v1h1V1h1V0h4v2h2v5h-2v2h-2v2H9v2H6v-2H4V9H2V7H0V2h2z"/>
+      <path fill="#fff" opacity=".65" d="M2 2h3v1H3v2H2z"/>
+    </symbol>
+    <symbol id="user" viewBox="0 0 16 16">
+      <path fill="#74ffe0" d="M6 1h4v1h2v5h-2v1H6V7H4V2h2zM3 10h10v1h2v4H1v-4h2z"/>
+    </symbol>
+    <symbol id="pause-icon" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+    </symbol>
+    <symbol id="torpedo" viewBox="0 0 24 24">
+      <path fill="#692a1a" d="M3 9h3v2h2V9h11v1h2v1h2v3h-2v1h-2v1H8v-2H6v2H3zM1 6h8v1H1zm0 12h8v1H1z"/>
+    </symbol>
+  </svg>
+  <main>
+    <section id="home" aria-label="Submaré">
+      <picture>
+        <source media="(min-aspect-ratio: 13/20) and (max-aspect-ratio: 1/1)" srcset="assets/tablet.webp">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/vertical.webp">
+        <img id="scene" src="assets/abertura.webp" alt="">
+      </picture>
+      <div id="bubbles" aria-hidden="true"></div>
+      <div class="top">
+        <div class="who"><svg aria-hidden="true"><use href="#user"/></svg><bdi id="name"></bdi></div>
+        <button class="sound square" aria-label="Desligar som"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+        <button class="square" id="fullscreen" aria-label="Tela cheia" hidden><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="menu">
+        <h1><img id="logo" src="assets/logo.png" alt="Submaré"></h1>
+        <div class="actions">
+          <p id="objective">Resgate seis mergulhadores e volte à superfície antes que o ar acabe.</p>
+          <button class="gold" id="start" disabled><svg aria-hidden="true"><use href="#play"/></svg>Jogar</button>
+          <div class="options">
+            <button class="ranking"><svg aria-hidden="true"><use href="#cup"/></svg>Ranking</button>
+            <button id="help-button"><svg aria-hidden="true"><use href="#help"/></svg>Como jogar</button>
+          </div>
+          <p id="privacy">Seu nome aparece no ranking público.</p>
+        </div>
+      </div>
+      <div id="load-error" role="status" hidden>
+        <p>Não foi possível abrir o jogo.</p>
+        <button id="reload">Recarregar</button>
+        <a class="open-bot" href="https://t.me/fliperamagamesbot?game=submare" hidden>Abrir no Telegram</a>
+      </div>
+    </section>
+    <section id="game" aria-label="Partida" hidden>
+      <header id="hud">
+        <div class="points"><span>Pontos</span><strong id="score">000000</strong></div>
+        <div class="lives" aria-label="3 vidas extras">
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+          <strong id="extra" hidden></strong>
+        </div>
+        <div class="oxygen">
+          <div><span>Oxigênio</span><strong id="air">0%</strong></div>
+          <div class="tank"><div id="level"></div></div>
+        </div>
+        <div class="aboard"><span>A bordo</span><strong id="crew">0/6</strong></div>
+        <div class="saved"><span>Salvos</span><strong id="rescued">0</strong></div>
+        <div class="stage"><span>Nível</span><strong id="stage">1</strong></div>
+        <div class="game-actions">
+          <button class="sound square" aria-label="Desligar som"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+          <button class="square" id="pause" aria-label="Pausar"><svg aria-hidden="true"><use href="#pause-icon"/></svg></button>
+        </div>
+      </header>
+      <div id="viewport">
+        <canvas aria-label="Pilote o submarino amarelo, recolha os mergulhadores com a seta verde e suba à superfície com seis a bordo."></canvas>
+      </div>
+      <footer>
+        <span id="region">Baía Azul</span>
+        <span class="keys"><kbd>↑↓←→</kbd> Pilotar <kbd>Espaço</kbd> Atirar <kbd>P</kbd> Pausar</span>
+        <span id="hint" role="status"></span>
+      </footer>
+      <div id="controls">
+        <div id="stick" role="group" aria-label="Arraste para pilotar">
+          <div class="cross"></div><div id="knob"></div>
+        </div>
+        <button id="fire" aria-label="Atirar"><svg aria-hidden="true"><use href="#torpedo"/></svg></button>
+      </div>
+    </section>
+
+    <dialog id="instructions" aria-labelledby="how">
+      <h2 id="how">Como jogar</h2>
+      <div class="scroll">
+        <p>Mergulhe quando a barra de oxigênio encher. Recolha <em>seis mergulhadores</em> com a seta verde e suba em qualquer ponto da superfície.</p>
+        <p class="keys">Use as <em>setas</em> ou <em>WASD</em> para pilotar e segure <em>Espaço</em> para disparar. <em>P</em> pausa.</p>
+        <p class="touch-help">Arraste o controle da esquerda para pilotar. Mantenha o botão da direita pressionado para disparar.</p>
+        <p>Subir com <em>um a cinco</em> a bordo custa um mergulhador. Subir de mãos vazias depois de gastar ar custa uma vida.</p>
+        <p>Seu torpedo acompanha sua profundidade. Evite tubarões, submarinos e tiros. Colisões ou falta de ar custam uma vida e um mergulhador, se houver.</p>
+        <p>Cada inimigo vale <em>20 pontos</em> no início. Ao voltar com seis, ganhe 20 por unidade de ar e 50 ou mais por pessoa. Cada 10 mil pontos dão uma vida extra.</p>
+      </div>
+      <button class="back gold">Voltar</button>
+    </dialog>
+    <dialog id="board" aria-labelledby="board-title">
+      <h2 id="board-title"><svg aria-hidden="true"><use href="#cup"/></svg>Ranking</h2>
+      <p id="board-status" role="status"></p>
+      <div class="scroll">
+        <table hidden>
+          <thead><tr><th>Lugar</th><th>Jogador</th><th>Pontos</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <button id="board-retry" hidden>Tentar de novo</button>
+      <button class="back gold">Voltar</button>
+    </dialog>
+    <dialog id="paused" aria-labelledby="paused-title">
+      <h2 id="paused-title">Pausa</h2>
+      <button id="resume" class="gold"><svg aria-hidden="true"><use href="#play"/></svg>Continuar</button>
+      <button class="sound"><svg aria-hidden="true"><use href="#volume"/></svg><span>Desligar som</span></button>
+      <button class="home-button">Tela inicial</button>
+    </dialog>
+    <dialog id="result" aria-labelledby="ending">
+      <div class="result-title">
+        <h2 id="ending">Fim de jogo</h2>
+        <button class="sound square" aria-label="Desligar som"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+      </div>
+      <p id="summary"></p>
+      <strong id="total"></strong>
+      <p id="status" role="status"></p>
+      <a class="open-bot" href="https://t.me/fliperamagamesbot?game=submare" hidden>Abrir no Telegram</a>
+      <button id="retry" hidden>Reenviar resultado</button>
+      <button id="again" class="gold" autofocus>Jogar de novo</button>
+      <div class="options">
+        <button class="ranking"><svg aria-hidden="true"><use href="#cup"/></svg>Ranking</button>
+        <button class="home-button">Tela inicial</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -8,6 +8,7 @@ import { games } from '../server/games.js'
 import { createFliperamaServer } from '../server/server.js'
 import { piruckle } from '../games/piruckle/server.js'
 import { vestiario } from '../games/vestiario/index.js'
+import { defeat } from '../games/submare/tests/course.js'
 
 const registry = [...games, vestiario, piruckle]
 const fake = {
@@ -20,6 +21,7 @@ const shot = { speed: .5, angle: .5, controls: [] }
 const plays = {
   hugatto: { score: 5, run },
   frisbee: { launcher: 'bobeto', attempts: [shot, shot, shot] },
+  submare: defeat,
   vestiario: { run, goals: 2, conceded: 1, difficulty: 'facil' },
 }
 
@@ -40,7 +42,7 @@ async function serve(t, env) {
 test('produção bloqueia dev, URLs diretas e ações sem sessão mesmo com parâmetro ou nome forjado', async t => {
   const root = await mkdtemp(join(tmpdir(), 'access-'))
   try {
-    await t.test('as quatro APIs locais ignoram credenciais e nomes enviados pelo cliente', async t => {
+    await t.test('as cinco APIs locais ignoram credenciais e nomes enviados pelo cliente', async t => {
       const { request, calls } = await serve(t, { ...fake, FLIPERAMA_DEV: '1', FLIPERAMA_DATA_DIR: root })
       const webhook = await request('/api/telegram/webhook', { update_id: 1, message: { text: '/hugatto', chat: { id: 1 } } })
       assert.equal(webhook.status, 404)

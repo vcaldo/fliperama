@@ -20,6 +20,7 @@ locals {
   games = {
     hugatto   = { name = "hugatto", service = "hugatto", path = "/games/hugatto/telegram" }
     frisbee   = { name = "tabelinha", service = "tabelinha", path = "/" }
+    submare   = { name = "submare", service = "submare", path = "/games/submare/telegram" }
     piruckle  = { name = "piruckle", service = "piruckle", path = "/games/piruckle/telegram" }
     vestiario = { name = "vestiario", service = "vestiario", path = "/games/vestiario/telegram" }
   }

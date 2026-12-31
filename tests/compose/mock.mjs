@@ -22,6 +22,6 @@ globalThis.fetch = async (url, options) => {
     appendFileSync('/tmp/calls', JSON.stringify({ method, ...JSON.parse(options.body) }) + '\n')
     return Response.json({ ok: true, result: true })
   }
-  if (!['hugatto', 'tabelinha', 'vestiario', 'piruckle'].includes(target.hostname)) throw Error('Destino externo')
+  if (!['hugatto', 'tabelinha', 'vestiario', 'piruckle', 'submare'].includes(target.hostname)) throw Error('Destino externo')
   return request(url, options)
 }

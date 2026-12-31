@@ -41,6 +41,14 @@ test('rejeita jogo inexistente e URL inválida antes da requisição, sem exibir
   assert.equal(requests, 0)
 })
 
+test('Submaré recusa callback para outro jogo e uma entrada trocada no proxy', async () => {
+  const url = 'https://submare.fliperama.fun/games/submare/telegram#code=' + code
+  await assert.rejects(verifyLaunch('submare', launch, () => assert.fail()), /URL/)
+  await assert.rejects(verifyLaunch('submare', url, () => ({
+    status: 200, headers: { 'content-type': 'text/html' }, text: readFileSync('games/frisbee/public/index.html', 'utf8'),
+  })), /HTML de outro jogo/)
+})
+
 test('rejeita redirecionamento, 404, HTML de outro jogo e assets ausentes ou com tipo incorreto', async () => {
   const html = { status: 200, headers: { 'content-type': 'text/html' }, text: readFileSync('games/hugatto/public/index.html', 'utf8') }
   for (const status of [302, 404]) {

@@ -8,10 +8,13 @@ Para jogar em produção, abra o [@fliperamagamesbot](https://t.me/fliperamagame
 | [Um Dia no Vestiário](games/vestiario/README.md) | `/vestiario` | [Jogar Um Dia no Vestiário](https://t.me/fliperamagamesbot?game=vestiario) |
 | [Piruckle](games/piruckle/README.md) | `/piruckle` | [Jogar Piruckle](https://t.me/fliperamagamesbot?game=piruckle) |
 | [Tabelinha no Telegram com Bobeto e Rotário](games/frisbee/README.md) | `/tabelinha` | [Jogar Tabelinha](https://t.me/fliperamagamesbot?game=tabelinha) |
+| [Submaré](games/submare/README.md) | `/submare` | [Jogar Submaré](https://t.me/fliperamagamesbot?game=submare) (cadastro proposto) |
 
 Sem sessão válida, os endereços atuais e antigos mostram **Abra este jogo pelo Telegram** e o botão **Abrir no Telegram**. O servidor valida a sessão antes de entregar a partida e aceitar ações. O cookie pode ser usado por 12 horas. Ele comprova a sessão iniciada pelo cartão, mas não identifica o aplicativo que a está usando. Se expirar, toque novamente em **Jogar**.
 
 [fliperama.fun](https://fliperama.fun/) leva ao bot. O Telegram envia os comandos e os toques em **Jogar** ao [webhook único](docs/telegram.md) em `bot.fliperama.fun`. Os cartões abrem os jogos em `hugatto.fliperama.fun`, `tabelinha.fliperama.fun`, `piruckle.fliperama.fun` e `vestiario.fliperama.fun`. Os quatro endereços em `dibre.fun` continuam atendendo links e sessões antigos. No domínio novo, toque de novo em **Jogar** para obter o cookie desse host.
+
+O Submaré já roda localmente. O domínio `submare.fliperama.fun` e o cartão do bot aguardam publicação e cadastro.
 
 ## Criar um jogo
 
@@ -21,7 +24,7 @@ Copie o [prompt para criar um jogo no Fliperama](docs/prompt-novo-jogo.md) e pre
 
 ## Executar localmente
 
-Escolha Docker ou Node.js. Os dois modos abrem os quatro jogos como **dev**, sem login, edição de nome, credenciais ou chamadas ao Telegram. Termine uma partida e consulte o ranking para conferir o registro. No Vestiário, use **Jogar offline**. O Piruckle gera um desafio diário fictício e mantém as tentativas e o resultado do dia.
+Escolha Docker ou Node.js. Os dois modos abrem os cinco jogos como **dev**, sem login, edição de nome, credenciais ou chamadas ao Telegram. Termine uma partida e consulte o ranking para conferir o registro. No Vestiário, use **Jogar offline**. O Piruckle gera um desafio diário fictício e mantém as tentativas e o resultado do dia.
 
 | Jogo | `make dev-up` | `npm start` |
 | --- | --- | --- |
@@ -29,6 +32,9 @@ Escolha Docker ou Node.js. Os dois modos abrem os quatro jogos como **dev**, sem
 | Um Dia no Vestiário | [http://127.0.0.1:8183/games/vestiario/](http://127.0.0.1:8183/games/vestiario/) | [http://127.0.0.1:4173/games/vestiario/](http://127.0.0.1:4173/games/vestiario/) |
 | Piruckle | [http://127.0.0.1:8182/games/piruckle/](http://127.0.0.1:8182/games/piruckle/) | [http://127.0.0.1:4173/games/piruckle/](http://127.0.0.1:4173/games/piruckle/) |
 | Tabelinha | [http://127.0.0.1:8184/games/frisbee/](http://127.0.0.1:8184/games/frisbee/) | [http://127.0.0.1:4173/games/frisbee/](http://127.0.0.1:4173/games/frisbee/) |
+| Submaré | [http://127.0.0.1:8185/games/submare/](http://127.0.0.1:8185/games/submare/) | [http://127.0.0.1:4173/games/submare/](http://127.0.0.1:4173/games/submare/) |
+
+No [Submaré](games/submare/README.md), espere o tanque encher, pilote com as setas ou o direcional e segure espaço ou o botão de tiro. Recolha seis mergulhadores e suba com oxigênio para ganhar o bônus. [Veja a partida](games/submare/docs/demo.mp4).
 
 ### Bot e todos os jogos com Docker
 
@@ -61,7 +67,7 @@ npm start
 
 O script `npm start` usa `node server/server.js --dev`. A escuta padrão é `127.0.0.1:4173`. Ajuste `HOST` e `PORT` se necessário. Os dados ficam em `data/dev/` ou no subdiretório `dev/` de `FLIPERAMA_DATA_DIR`.
 
-Para testar o bloqueio, inicie `node server/server.js` sem `--dev` e sem `FLIPERAMA_DEV` e abra o Hugatto. Para os quatro serviços, use o ensaio isolado. O Compose de produção define `FLIPERAMA_DEV=0` e as imagens usam `NODE_ENV=production`, que impede o modo local mesmo se a opção for solicitada. Veja o [guia do Telegram](docs/telegram.md).
+Para testar o bloqueio, inicie `node server/server.js` sem `--dev` e sem `FLIPERAMA_DEV` e abra o Hugatto. Para os cinco jogos, use o ensaio isolado. O Compose de produção define `FLIPERAMA_DEV=0` e as imagens usam `NODE_ENV=production`, que impede o modo local mesmo se a opção for solicitada. Veja o [guia do Telegram](docs/telegram.md).
 
 ## Releases e deploy
 
@@ -80,7 +86,7 @@ Consulte as mudanças com `make prod-status`, revise o plano de `make prod-plan`
 | [tools/telegram-webhook.js](tools/telegram-webhook.js) | Registrar e consultar o webhook compartilhado |
 | [docs/](docs/) | Guias para adicionar jogos, configurar o bot e publicar o Fliperama |
 
-Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa comandos e callbacks ao Hugatto, à Tabelinha e ao [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md). Cada novo jogo exige um container no projeto `fliperama`, uma entrada no [Terraform de DNS](infra/terraform/dns/README.md) e um bloco no [Caddy](Caddyfile.fliperama). Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
+Os jogos usam caminhos sob `/games/<id>/`. O bot recebe os comandos e callbacks em um único webhook. Ele repassa comandos e callbacks ao Hugatto, à Tabelinha, ao Submaré e ao [Vestiário](games/vestiario/docs/publicacao.md) e usa a API interna do [Piruckle](games/piruckle/README.md). Cada novo jogo exige um container no projeto `fliperama`, uma entrada no [Terraform de DNS](infra/terraform/dns/README.md) e um bloco no [Caddy](Caddyfile.fliperama). Consulte o [guia para adicionar um jogo ou Mini App](docs/jogos.md) e o [guia de publicação e migração](docs/publicacao.md).
 
 ## Testes
 
