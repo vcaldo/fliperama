@@ -41,15 +41,30 @@ test('reabastece em meios pontos e só liga o motor na atualização seguinte', 
   assert.deepEqual([s.tick, s.sub.x, s.sub.y, s.air], [177, 123, 86, 63])
 })
 
-test('limites do submarino, mergulho raso e consumo só abaixo de 45 a cada 32 passos', () => {
+test('o casco para a seis unidades de cada lateral e pode inverter a direção de imediato', () => {
+  const s = openWater()
+  advance(s, 160, LEFT)
+  const left = s.sub.x
+  assert.deepEqual([left, s.sub.vx], [6, 0])
+  step(s, RIGHT)
+  assert.equal(s.sub.x, left + 1)
+  advance(s, 160, RIGHT)
+  const right = s.sub.x
+  assert.equal(160 - (right + 16), left)
+  assert.equal(s.sub.vx, 0)
+  step(s, LEFT)
+  assert.equal(s.sub.x, right - 1)
+})
+
+test('mergulho raso, limite do fundo e consumo só abaixo de 45 a cada 32 passos', () => {
   const s = openWater()
   advance(s, 6, DOWN)
   advance(s, 70, LEFT)
-  assert.deepEqual([s.sub.x, s.sub.y, s.air, s.submerged], [21, 45, AIR, false])
+  assert.deepEqual([s.sub.x, s.sub.y, s.air, s.submerged], [6, 45, AIR, false])
   advance(s, 6, UP)
   assert.equal(s.phase, 'active')
   advance(s, 120, DOWN | RIGHT)
-  assert.deepEqual([s.sub.x, s.sub.y, s.air], [134, 134, 60])
+  assert.deepEqual([s.sub.x, s.sub.y, s.air], [126, 134, 60])
   assert.equal(s.submerged, true)
   advance(s, 46, LEFT)
   assert.equal(s.air, 59)
@@ -257,7 +272,7 @@ test('um tiro inimigo acerta após o movimento e não dá pontos', () => {
   assert.equal(s.reserves, 2)
 })
 
-test('mesmos comandos do ZIP completam seis resgates sem alterar o estado diretamente', () => {
+test('a trajetória do ZIP completa seis resgates sem alterar o estado diretamente', () => {
   const s = mission(course.seed)
   const events = []
   let input = 0

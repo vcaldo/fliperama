@@ -9,6 +9,8 @@ export const CREW = 6
 export const LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16
 const LANES = [61, 85, 109, 133]
 const WIDTH = 160
+const SUB_WIDTH = 16
+const SIDE_MARGIN = 6
 const BOAT_MARGIN = 3 // Clear the larger sprite on portrait screens before wrapping.
 const EXPLOSION = 76
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x))
@@ -180,13 +182,13 @@ function move(s, input, event) {
   p.vx = +!!(input & RIGHT) - +!!(input & LEFT)
   p.vy = +!!(input & DOWN) - +!!(input & UP)
   if (p.vx) p.dir = p.vx
-  p.x = clamp(p.x + p.vx, 21, 134)
+  p.x = clamp(p.x + p.vx, SIDE_MARGIN, WIDTH - SUB_WIDTH - SIDE_MARGIN)
   p.y = clamp(p.y + p.vy, SURFACE, 134)
   if (p.x === p.px) p.vx = 0
   if (p.y === p.py) p.vy = 0
   if (p.y === SURFACE) {
     // Resolve contact before docking, even on the first frame back above water.
-    if (s.boat && p.x <= s.boat.x + BOAT_WIDTH && p.x + 16 >= s.boat.x) {
+    if (s.boat && p.x <= s.boat.x + BOAT_WIDTH && p.x + SUB_WIDTH >= s.boat.x) {
       return destroy(s, 'crash', event)
     }
     surface(s, event)
@@ -239,7 +241,7 @@ function group(s, lane, event) {
   for (let slot = 0; slot < 3; slot++) {
     if (!(lane.copies & (1 << slot))) continue
     const x = position(lane, slot)
-    const rammed = touches(x, lane.y, h, s.sub, 16, 11)
+    const rammed = touches(x, lane.y, h, s.sub, SUB_WIDTH, 11)
     if (rammed || (s.shot && touches(x, lane.y, h, s.shot, 8, 1))) {
       lane.copies &= ~(1 << slot)
       s.shot = null
@@ -277,7 +279,7 @@ function diveLane(s, lane, event) {
     return
   }
   if (touches(d.x, d.y, 14, lane, 8, lane.armed ? 11 : 7)) d.vx = lane.vx
-  if (s.aboard < CREW && touches(d.x, d.y, 14, s.sub, 16, 11)) {
+  if (s.aboard < CREW && touches(d.x, d.y, 14, s.sub, SUB_WIDTH, 11)) {
     s.aboard++
     d.active = false
     d.rescued = true
@@ -323,7 +325,7 @@ export function step(s, input, event) {
       move(s, input, event)
       if (s.phase !== 'explosion') {
         for (const { missile } of s.lanes) {
-          if (missile && touches(missile.x, missile.y, 4, s.sub, 16, 11)) {
+          if (missile && touches(missile.x, missile.y, 4, s.sub, SUB_WIDTH, 11)) {
             destroy(s, 'crash', event)
             break
           }

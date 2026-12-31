@@ -8,7 +8,7 @@ export const course = {
     [129, RIGHT | FIRE], [153, DOWN | RIGHT | FIRE], [177, DOWN | LEFT | FIRE],
     [201, LEFT | FIRE], [213, RIGHT | FIRE], [225, DOWN | FIRE], [237, DOWN | LEFT | FIRE],
     [273, UP | LEFT | FIRE], [297, UP | RIGHT | FIRE], [357, RIGHT | FIRE],
-    [369, DOWN | LEFT | FIRE], [417, LEFT | FIRE], [489, UP | FIRE], [549, 0],
+    [369, DOWN | LEFT | FIRE], [417, LEFT | FIRE], [460, FIRE], [489, UP | FIRE], [549, 0],
   ],
 }
 
