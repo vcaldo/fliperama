@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { openGame } from '../../../tests/open-game.js'
 import { DOWN, LEFT, UP } from '../public/js/dive.js'
 import { gateway } from '../../vestiario/tests/fixture.js'
 import { fixture, mount, origin } from './fixture.js'
@@ -146,7 +147,7 @@ test('abre pelo cartão simulado, limpa o código e pede nova sessão após a ex
     await expect(page.getByRole('link', { name: 'Abrir no Telegram' })).toHaveAttribute('href',
       'https://t.me/fliperamagamesbot?game=submare')
     await expect(page.locator('canvas')).toHaveCount(0)
-    await page.goto(entry + url.hash)
+    await openGame(page, 'submare', () => page.goto(entry + url.hash))
     await expect(page.locator('#name')).toHaveText('Bia')
     await expect(page).toHaveURL(entry)
     await page.reload()

@@ -74,6 +74,8 @@ node games/submare/docs/sounds.mjs "/caminho/para/sounds"
 
 O conversor verifica o SHA-256 dos nove originais antes de gravar, para evitar uma segunda redução. Ele aplica o fator 0,30, exporta em mono a 44,1 kHz com taxa variável e confere a duração e a amplitude RMS de cada arquivo. O [teste de navegador](../tests/audio.spec.js) verifica a reprodução direta, o silenciamento e a retomada durante a partida.
 
+Alguns decodificadores mantêm amostras de preenchimento no início e no fim do MP3. No WebKit do Linux, por exemplo, o torpedo tem 19.584 amostras no buffer para 17.612 do efeito original. Para comparar a amplitude, o teste usa a energia de todas as amostras e a duração original de cada efeito. Ele também verifica o tamanho do buffer e o ganho do reprodutor.
+
 ## Gerar os arquivos
 
 Na raiz, instale Node.js 20.10 ou superior, Git e FFmpeg com libx264 no PATH. Use os comandos abaixo para recriar a galeria a partir de uma cópia com histórico do PR.

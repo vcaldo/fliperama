@@ -3,11 +3,18 @@ import { mount } from './fixture.js'
 import { clips } from '../public/js/sound.js'
 import { elapse, prepare } from './play.js'
 
-// RMS measured from the untouched ZIP entries, decoded as mono at 44100 Hz.
-const original = {
-  deliverDiver: .1100486, destroyEnemySub: .0898976, destroyPlayer: .0792871,
-  destroyShark: .0487434, dropOxygen: .0832541, fireTorpedo: .0725782,
-  lowOxygen: .0859316, refitOxygen: .0604082, rescueDiver: .0724941,
+// Mono samples at 44.1 kHz from the original effects. sounds.mjs checks
+// that the re-encoded MP3s have the same gapless length as their sources.
+const reference = {
+  deliverDiver: { rms: .1100486, samples: 5504 },
+  destroyEnemySub: { rms: .0898976, samples: 22564 },
+  destroyPlayer: { rms: .0792871, samples: 65103 },
+  destroyShark: { rms: .0487434, samples: 5896 },
+  dropOxygen: { rms: .0832541, samples: 21006 },
+  fireTorpedo: { rms: .0725782, samples: 17612 },
+  lowOxygen: { rms: .0859316, samples: 23504 },
+  refitOxygen: { rms: .0604082, samples: 92864 },
+  rescueDiver: { rms: .0724941, samples: 16724 },
 }
 
 test('os nove MP3 trazem a redução de 70% e tocam sem atenuação adicional', async ({ page }) => {
@@ -54,7 +61,7 @@ test('os nove MP3 trazem a redução de 70% e tocam sem atenuação adicional', 
           input += original[i] ** 2
           output += rendered[i] ** 2
         }
-        levels.push({ name, rms: Math.sqrt(input / original.length), gain: Math.sqrt(output / input) })
+        levels.push({ name, samples: original.length, energy: input, gain: Math.sqrt(output / input) })
       }
     } else {
       await Promise.all(elements.map(el => new Promise((resolve, reject) => {
@@ -67,8 +74,14 @@ test('os nove MP3 trazem a redução de 70% e tocam sem atenuação adicional', 
   })
   expect(result.names).toEqual(clips.map(name => name + '.mp3'))
   expect(result.volumes).toEqual(clips.map(() => 1))
-  for (const { name, rms, gain } of result.levels) {
-    expect(rms / original[name], name).toBeCloseTo(.30, 2)
+  for (const { name, samples, energy, gain } of result.levels) {
+    const source = reference[name]
+    // WebKit on Linux can retain MP3 encoder delay and end padding. Compare
+    // energy over the original duration, as in sounds.mjs. A decoded clip
+    // must still fit within two extra MPEG-1 Layer III frames.
+    expect(samples, name).toBeGreaterThanOrEqual(source.samples)
+    expect(samples - source.samples, name).toBeLessThan(2 * 1152)
+    expect(Math.sqrt(energy / source.samples) / source.rms, name).toBeCloseTo(.30, 2)
     expect(gain, name).toBeCloseTo(1, 5)
   }
 })

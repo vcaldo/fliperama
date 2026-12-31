@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect } from '@playwright/test'
+import { openGame } from '../tests/open-game.js'
 import { createFliperamaServer } from '../server/server.js'
 import { games } from '../server/games.js'
 import { piruckle } from './piruckle/server.js'
@@ -37,17 +38,17 @@ for (const [game, title, identity] of catalog) {
       await expect(page.getByRole('link', { name: 'Abrir no Telegram' })).toHaveAttribute('href',
         'https://t.me/fliperamagamesbot?game=' + game)
       await expect(page.locator(identity)).toHaveCount(0)
-      await page.goto(entry + url.hash)
+      await openGame(page, game, () => page.goto(entry + url.hash))
       await expect(page.locator(identity)).toHaveText('Bia')
       await expect(page).toHaveURL(entry)
-      await page.reload()
+      await openGame(page, game, () => page.reload())
       await expect(page.locator(identity)).toHaveText('Bia')
       // Simulate a browser that still has the previous, API-only cookie.
       const [cookie] = await page.context().cookies(entry)
       await page.context().clearCookies()
       const path = cookie.path + (game === 'piruckle' ? 'api' : 'api/telegram')
       await page.context().addCookies([{ ...cookie, path }])
-      await page.reload()
+      await openGame(page, game, () => page.reload())
       await expect(page.locator(identity)).toHaveText('Bia')
       expect((await page.context().cookies(entry)).length).toBe(1)
       app.advance(12 * 60 * 60 * 1000)
