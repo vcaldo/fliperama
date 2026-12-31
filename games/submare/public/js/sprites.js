@@ -2,7 +2,7 @@
 // renderer can translate and bank them at subpixel positions without soft edges.
 const ink = '#081541', white = '#fbfffe', ice = '#98faff', blue = '#1196e3'
 const sun = '#fffba5', gold = '#ffcb13', amber = '#fc820c', rust = '#c23d23'
-const red = '#ff3941', wine = '#a6153e', mint = '#47ffba', navy = '#193378'
+const red = '#ff3941', wine = '#a6153e', navy = '#193378'
 
 function canvas(w, h) {
   const tile = document.createElement('canvas')
@@ -167,34 +167,185 @@ function hunter(phase) {
   })
 }
 
-function diver(phase) {
-  return tile(36, 22, ({ box, line, ellipse }) => {
-    const kick = Math.sin(phase) * 4
-    const stretch = Math.cos(phase) * 2
-    for (const side of [-1, 1]) {
-      const knee = 11 + side * stretch
-      const foot = 11 + side * kick
-      line(ink, 15, 10, knee, foot, 3)
-      line(ink, knee, foot, 7, foot - 1, 3)
-      line(side === 1 ? mint : '#0db995', 7, foot, 2, foot + side * 2, 2)
-      line(white, 6, foot, 3, foot + side * 2)
+// Suit (A–D), fins (F/f/L), skin (S/s/P), hair (H/h/j).
+const diverKits = {
+  my: {
+    A: '#1686ff', B: '#2345c4', C: '#7eedff', D: '#11286d',
+    F: gold, f: amber, L: sun, S: '#ffa463', s: '#d55c37', P: '#ff8058',
+    H: '#462046', h: '#a34650', j: '#ef7963',
+  },
+  cn: {
+    A: red, B: '#ba113e', C: '#ff9684', D: '#680f43',
+    F: gold, f: amber, L: sun, S: '#ffc286', s: '#e3744d', P: '#ff866d',
+    H: '#301a48', h: '#783576', j: '#e37592',
+  },
+  jp: {
+    A: white, B: '#91d7ff', C: white, D: '#4759ab',
+    F: red, f: wine, L: '#ff9991', S: '#ffcc98', s: '#ed8362', P: '#ff857d',
+    H: '#212059', h: '#4149aa', j: '#8e98ff',
+  },
+}
+
+function diver(phase, id) {
+  const kit = diverKits[id]
+  const colors = {
+    ...kit, K: ink, W: white, I: ice, T: '#15e4f9', U: blue, N: navy,
+    Y: gold, O: amber, Z: sun, R: red, V: wine,
+  }
+  // Symmetric margins keep the 52 × 26 swimmer centred at the original anchor.
+  return tile(68, 68, draw => {
+    const box = (c, x, y, w, h) => draw.box(c, x + 8, y + 21, w, h)
+    const line = (c, x, y, u, v, w) => draw.line(c, x + 8, y + 21, u + 8, v + 21, w)
+    function pixels(x, y, rows) {
+      rows.forEach((row, i) => {
+        for (let j = 0; j < row.length; j++)
+          if (row[j] !== '.') box(colors[row[j]], x + j, y + i)
+      })
     }
-    ellipse(ink, 19, 11, 7, 4)
-    box(mint, 14, 9, 3, 5)
-    box('#15bc9e', 17, 11, 6, 3)
-    box(amber, 14, 5, 9, 4)
-    box(sun, 14, 5, 9)
-    box(ink, 16, 5, 1, 4)
-    line(ink, 20, 12, 23, 15 + stretch, 2)
-    line(mint, 23, 15 + stretch, 30, 13 + stretch, 2)
-    ellipse(ink, 26, 8, 5, 5)
-    box(mint, 23, 4, 6)
-    box(sun, 26, 6, 6, 4)
-    box(ice, 27, 7, 4, 2)
-    box(white, 27, 6, 2, 2)
-    box(mint, 30, 11, 3, 2)
-    box(white, 32, 4 - stretch)
+    const kick = Math.sin(phase)
+    const reach = Math.cos(phase)
+    // The thighs, calves and flippers pivot at different points in the kick.
+    for (const side of [-1, 1]) {
+      const near = side === 1
+      const light = near ? kit.C : kit.A
+      const base = near ? kit.A : kit.B
+      const shade = near ? kit.B : kit.D
+      const kx = 16 + Math.round(side * reach)
+      const ky = 15 + Math.round(side * (kick * 2.6 + .4))
+      const hx = 9 + Math.round(side * reach)
+      const hy = 12 + Math.round(side * (kick * 6 - reach * 1.5))
+      const tx = hx - 7
+      const ty = hy + Math.round(side * (2 * kick - 2 * reach))
+      // Flippers
+      line(near ? kit.F : kit.f, hx, hy, tx, ty, 2)
+      box(near ? kit.F : kit.f, tx, ty - 1, 2, 4)
+      line(near ? kit.L : kit.F, hx - 1, hy, tx, ty - 1)
+      line(near ? kit.f : kit.D, hx, hy + 2, tx, ty + 2)
+      // Tapered neoprene panels
+      for (let x = hx; x <= 24; x++) {
+        const calf = x < kx
+        const part = calf ? (x - hx) / (kx - hx) : (x - kx) / (24 - kx)
+        const y = Math.round(calf ? hy + (ky - hy) * part : ky + (14 - ky) * part)
+        const w = calf ? (part > .32 && part < .85 ? 4 : 3)
+          : part > .68 ? 8 : part > .44 ? 7 : part > .23 ? 6 : 4
+        const top = y - Math.floor(w / 2) - (!calf && part > .55 ? 1 : 0)
+        box(ink, x, top, 1, w)
+        box(shade, x, top, 1, w - 1)
+        box(base, x, top, 1, w - 2)
+        if (w >= 4) box(light, x, top)
+        if (calf && x === hx + 1) box(kit.F, x, top, 1, 2)
+        if (!calf && part > .33) box(kit.D, x, top + w - 2)
+      }
+    }
+    // A short flexible mount clips onto the back of the cylinder.
+    const tip = 19
+    line(navy, 28, 6, tip, -12, 2)
+    line(ice, 28, 6, tip, -12)
+    box(gold, tip - 1, -14, 3, 2)
+    box(sun, tip, -14)
+    pennant(box, id, tip - 1, -12, phase)
+    // The second arm is slightly farther forward and mostly hidden in profile.
+    const sweep = Math.round(Math.sin(phase - .85))
+    line(kit.D, 36, 13, 43, 17, 3)
+    line(kit.B, 43, 17, 51, 16 + sweep, 2)
+    line(kit.D, 43, 19, 51, 18 + sweep)
+    pixels(51, 16 + sweep, ['ffsss..', 'ffSSSSs', '.fsss..'])
+    // Hip, waist and upper body
+    pixels(20, 8, [
+      '..CCCC',
+      '.CAAAAC.....KCCCC',
+      'CAAAAAAC..KCAAAAAK',
+      'AAAAAAAAYCAAAAAAAAK',
+      'AAAABBBBYAAAAABBBAAK',
+      'ABBBBDDDKBBBBBDDAAAK',
+      'BBDDDDDKKDDDDDKDBAAK',
+      'DDDDKKK....KKKKABBBK',
+      'KKK...........KBBBK',
+      '...............KDK',
+    ])
+    pixels(27, 4, [
+      '.WWNWWWWN.',
+      'ZLLKLLLLKL',
+      'LFFKFFFFKFf',
+      'fFFKFFFFKf',
+      '.ffKffffK.',
+    ])
+    box(ink, 28, 9, 7)
+    // Hair, mask and regulator
+    if (id === 'my') {
+      pixels(23, Math.round((Math.sin(phase - 1) + 1) * .5), [
+        '......hhhhhh', '..h.hhjjHHHHh', '.hHHHHHHHKKHH', 'HHHKKKKK...KK',
+      ])
+      box(ink, 28, 4, 6)
+      pixels(35, 4, ['.LY', 'LYY', 'YO', 'O'])
+    } else if (id === 'cn') {
+      pixels(31, 2, ['..hhh.', '.hjHHH', 'hjHHHHY', 'hHHHHYF', '.HHKYO', '..KKK'])
+    } else {
+      pixels(32, 5, ['....hh', '...hHH', '...jHH', '..hjHH', '..hHHH', '.HHHHH', 'hHHHHH', '.HHHK', 'HKK'])
+    }
+    pixels(35, 2, [
+      '....hhhhhh',
+      '..hhjjjHHHh',
+      '.hhjHHHHHHHh',
+      '.hHHHHHHhHHH',
+      'HHHHHHHsSSHS',
+      'KKKKKKFFFFFFF',
+      'FFFLFKWWIIIIIT',
+      'HHFFHKWIWIKKWT',
+      'HHHKSKIWWWKKIT',
+      '.HhsSKTIIIKNTT',
+      '..HsPPKUUUUUK',
+      '...KsSSSSSKLFK',
+      '....KKssSKKfN',
+    ])
+    // Regulator hose
+    pixels(39, 15, ['U....KUK', '.NUUUN'])
+    if (id === 'jp') pixels(36, 5, ['.R.R', 'RWRR', '.VR.'])
+    if (id === 'cn') pixels(36, 5, ['.Y.', 'YZY', '.O.'])
+    if (id === 'my') pixels(36, 6, ['WWRR', 'RRWW'])
+    // Relaxed glide with the forearm and palm aligned.
+    const lift = Math.round(1.3 * Math.sin(phase - .6))
+    const elbow = 18 + Math.round(.65 * Math.sin(phase - .35))
+    const wrist = 19 + lift
+    line(kit.B, 33, 13, 41, elbow, 3)
+    line(kit.A, 33, 13, 41, elbow, 2)
+    line(kit.C, 34, 13, 41, elbow)
+    line(kit.B, 42, elbow, 49, wrist, 3)
+    line(kit.A, 42, elbow, 49, wrist, 2)
+    line(kit.C, 42, elbow, 49, wrist)
+    pixels(49, wrist, ['LFSSSS.', 'FFSSSSS', 'ffsss..'])
+    pixels(32, 12, ['.CCC.', 'CAAAC', 'AAABB', 'BBB'])
   })
+}
+
+const canton = ['..........', '..YYY.....', '.YY....Y..', '.YY...YYY.', '.YY....Y..', '..YYY.....', '..........']
+const stars = ['..........', '...Y...Y..', '...Y......', '.YYYYY...Y', '..YYY.....', '..Y.Y....Y', '.......Y..']
+
+// The hoist is on the right, and the renderer mirrors everything for leftward swimming.
+function pennant(box, id, x, y, phase) {
+  const yellow = '#ffed34', scarlet = '#fc1734', cobalt = '#142774'
+  for (let u = 0; u < 16; u++) {
+    const wave = Math.sin(phase - u * .30)
+    const rise = Math.round(wave * Math.max(0, u - 8) / 6)
+    for (let v = 0; v < 10; v++) {
+      let color
+      if (id === 'my') {
+        color = v % 2 ? white : scarlet
+        if (u < 10 && v < 7) {
+          color = canton[v][u] === 'Y' ? yellow : cobalt
+        }
+      } else if (id === 'cn') {
+        color = stars[v]?.[u] === 'Y' ? yellow : scarlet
+      } else {
+        color = Math.hypot(u - 7.5, v - 4.5) <= 3 ? scarlet : white
+      }
+      if (wave < -.81 || v === 9) {
+        if (color === white) color = '#b7e7ff'
+        if (color === scarlet) color = '#d6103f'
+      }
+      box(color, x - u, y + v + rise)
+    }
+  }
 }
 
 function ship(phase) {
@@ -238,7 +389,8 @@ function ship(phase) {
 export function sprites() {
   const sequence = (make, length) => Array.from({ length }, (_, i) => make(Math.PI * 2 * i / length))
   return {
-    sub: sequence(submarine, 12), diver: sequence(diver, 20),
+    sub: sequence(submarine, 12),
+    divers: Object.keys(diverKits).map(id => sequence(phase => diver(phase, id), 20)),
     sharks: sharkColors.map(colors => sequence(phase => shark(phase, colors), 20)),
     hunter: sequence(hunter, 12), boat: sequence(ship, 12),
   }

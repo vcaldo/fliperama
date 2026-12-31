@@ -17,6 +17,7 @@ test('a abertura do Jota Pê mantém o subtítulo e adapta a arte à tela', asyn
   await page.goto(mount)
   const scene = page.locator('#scene')
   const subtitle = page.locator('#subtitle')
+  await expect(page.locator('#objective')).toContainText('seis mergulhadoras')
   await expect(subtitle).toHaveText('O resgate das asiáticas')
   await expect(scene).toHaveAttribute('alt', /Jota Pê.*Japão.*China.*Malásia/)
   for (const [width, height, image] of [
@@ -91,7 +92,7 @@ test('instruções, som persistente, pausa por perda de foco e retorno à tela i
   await expect(page.locator('#game')).toBeHidden()
 })
 
-test('a dica só indica setas quando há mergulhadores no mar', async ({ page }) => {
+test('a dica só indica setas quando há mergulhadoras no mar', async ({ page }) => {
   await open(page, 26)
   await page.click('#start')
   await page.keyboard.down('ArrowDown')
@@ -117,6 +118,7 @@ test('a partida pilotada resgata seis, recebe o bônus e entra no nível seguint
   await expect(page.locator('#crew')).toHaveText('6/6')
   await expect(page.locator('#score')).toHaveText('000160')
   await fly(710 * 16)
+  await expect(page.locator('.saved')).toContainText('Salvas')
   await expect(page.locator('#rescued')).toHaveText('4')
   await expect(page.locator('#air')).toHaveText('0%')
   await fly(875 * 16)

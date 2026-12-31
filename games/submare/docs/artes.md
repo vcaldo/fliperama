@@ -7,6 +7,7 @@ A identidade visual foi criada para este projeto com o gerador de imagens do Cha
 | [Paisagem ampla](matrizes/abertura.png) · [Paisagem 4 × 3](matrizes/classica.png) · [Celular](matrizes/vertical.png) · [Tablet](matrizes/tablet.png) | Matrizes de tela cheia. A faixa da esquerda ou a base ficam livres para o menu. |
 | [Recife](matrizes/recife.png) | Fundo da partida. O céu, o barco, a água, os peixes, a iluminação e as partículas são camadas desenhadas pelo jogo. |
 | [Submarino](submarino.png) · [Quadros da hélice](submarino-quadros.png) | O sprite do jogador segue o perfil do [Asherah](https://en.wikipedia.org/wiki/Asherah_%28submarine%29), com a lateral sem inscrições. O desenho de 56 × 32 pixels está ampliado 8 vezes no PNG. A animação tem 12 quadros de 168 × 96 pixels, organizados em 4 colunas e 3 linhas. |
+| [Malásia](malasia-quadros.png) · [China](china-quadros.png) · [Japão](japao-quadros.png) | Cada mergulhadora tem 20 quadros de 204 × 204 pixels em 5 colunas e 4 linhas. A haste prende a bandeira ao cilindro. A margem transparente mantém o corpo no centro durante a inclinação. |
 | [Logotipo](matrizes/logo.png) | PNG transparente original de 2172 × 724. A [versão web](../public/assets/logo.png) tem 1280 × 427. |
 | [Capa](capa.png) | PNG de 640 × 360 para o cartão do jogo no BotFather. |
 | [Avatar](avatar.png) | PNG de 1024 × 1024 para a identidade do jogo. O submarino cabe no recorte circular. Preserve a foto do bot compartilhado. |
@@ -36,7 +37,7 @@ node games/submare/docs/sprites.mjs
 node games/submare/docs/demo.mjs
 ```
 
-Ao mudar o desenho do submarino em [sprites.js](../public/js/sprites.js), rode apenas [sprites.mjs](sprites.mjs) para atualizar os dois PNGs. O [teste do sprite](../tests/sprites.spec.js) compara cada quadro do jogo com a imagem exportada.
+Ao mudar os desenhos do submarino ou das mergulhadoras em [sprites.js](../public/js/sprites.js), rode [sprites.mjs](sprites.mjs) para atualizar os PNGs. Os [testes dos sprites](../tests/sprites.spec.js) comparam cada quadro do jogo com as imagens exportadas.
 
 [art.mjs](art.mjs) exporta as matrizes para WebP de qualidade 94 e gera o logotipo, o ícone e o avatar. Para a capa, abre a tela inicial no Chromium e oculta os controles. O logotipo e o subtítulo são os mesmos da partida. O jogo carrega as imagens de [public/assets](../public/assets/).
 

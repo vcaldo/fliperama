@@ -37,7 +37,7 @@ function text(el, value) {
 
 function hint(s) {
   if (s.phase === 'explosion') return {
-    empty: 'Voltou sem mergulhadores', air: 'Faltou oxigênio', crash: 'Submarino atingido',
+    empty: 'Voltou sem mergulhadoras', air: 'Faltou oxigênio', crash: 'Submarino atingido',
   }[s.cause]
   if (s.phase === 'deliver') return s.air ? 'Tripulação completa' : 'Desembarcando'
   if (s.phase === 'fill' || s.sub.y === SURFACE) return 'Volte com seis a bordo'

@@ -34,7 +34,7 @@ Escolha Docker ou Node.js. Os dois modos abrem os cinco jogos como **dev**, sem 
 | Tabelinha | [http://127.0.0.1:8184/games/frisbee/](http://127.0.0.1:8184/games/frisbee/) | [http://127.0.0.1:4173/games/frisbee/](http://127.0.0.1:4173/games/frisbee/) |
 | Submaré | [http://127.0.0.1:8185/games/submare/](http://127.0.0.1:8185/games/submare/) | [http://127.0.0.1:4173/games/submare/](http://127.0.0.1:4173/games/submare/) |
 
-No [Submaré](games/submare/README.md), espere o tanque encher, pilote com as setas ou o direcional e segure espaço ou o botão de tiro. Recolha seis mergulhadores e suba com oxigênio para ganhar o bônus. [Veja a partida](games/submare/docs/demo.mp4).
+No [Submaré](games/submare/README.md), espere o tanque encher, pilote com as setas ou o direcional e segure espaço ou o botão de tiro. Recolha seis mergulhadoras e suba com oxigênio para ganhar o bônus. [Veja a partida](games/submare/docs/demo.mp4).
 
 ### Bot e todos os jogos com Docker
 

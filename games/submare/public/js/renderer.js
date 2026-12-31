@@ -155,7 +155,7 @@ function burst(g, effect, age, vert, k, quiet) {
   g.globalAlpha = Math.min(1, (1 - age) * 4)
   const label = {
     pickup: '+1', air: 'Sem ar!', crash: '−1 vida', empty: 'Voltou vazio!',
-    early: '−1 mergulhador', life: 'Vida extra!', dock: 'Resgate completo!',
+    early: '−1 mergulhadora', life: 'Vida extra!', dock: 'Resgate completo!',
   }[kind] || '+' + value
   const pos = cy < 140 * k ? cy + 74 * k : cy - (18 + 45 * age) * k
   caption(g, label, Math.max(105, Math.min(WIDTH - 105, x)), pos, color, 30 * k)
@@ -237,12 +237,15 @@ export function renderer(canvas, reef) {
         projectile(g, x(b, 4) + b.vx * 7, y(b, 3.5), b.vx, false, k)
       }
     }
-    for (const { diver: d, dir, vx } of s.lanes) {
+    for (let lane = 0; lane < s.lanes.length; lane++) {
+      const { diver: d, dir, vx } = s.lanes[lane]
       if (!d.active) continue
       const u = x(d, 4), v = y(d, 7)
       const phase = time * (d.vx === vx ? 2.2 : 1.38) + d.y / 50
-      stamp(g, art.diver, phase, u, v, 59 * k, dir, .095 * Math.sin(phase * 3.14))
-      if (s.aboard < CREW) arrow(g, u, v - (28 + 3 * bob) * k, 1, '#63ffb7', k * .83)
+      // Keep the swimmer at 59 units wide and leave room for the flag.
+      const frames = art.divers[lane % art.divers.length]
+      stamp(g, frames, phase, u, v, 59 * 68 / 52 * k, dir, .095 * Math.sin(phase * 3.14))
+      if (s.aboard < CREW) arrow(g, u + dir * 10 * k, v - (28 + 3 * bob) * k, 1, '#63ffb7', k * .83)
       if (!quiet) {
         for (let i = 0; i < 3; i++) {
           const f = (time * .78 + i / 3) % 1
@@ -296,7 +299,7 @@ export function renderer(canvas, reef) {
     const message = s.phase === 'deliver' ? (s.air ? 'Bônus de ar  +20' : 'Resgate  +' + s.diverScore) :
       s.phase === 'fill' ? 'Enchendo o tanque…' :
       s.phase !== 'active' ? '' : s.aboard === CREW ? 'Suba à superfície!' :
-      s.air <= 16 ? (s.aboard ? 'Suba à superfície!' : 'Pegue um mergulhador!') :
+      s.air <= 16 ? (s.aboard ? 'Suba à superfície!' : 'Resgate uma mergulhadora!') :
       p.y === SURFACE ? 'Mergulhe ↓' : ''
     if (message) caption(g, message, WIDTH / 2, height - 19 * k, '#ffef80', 32 * k)
   }

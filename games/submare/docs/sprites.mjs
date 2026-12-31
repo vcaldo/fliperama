@@ -10,9 +10,8 @@ try {
   await page.goto(app.url)
   const images = await page.evaluate(async () => {
     const { sprites } = await import('./js/sprites.js')
-    const { sub } = sprites()
-    const { width, height } = sub[0]
-    function png(frames, columns, w, h) {
+    const { sub, divers } = sprites()
+    function png(frames, columns, w = frames[0].width, h = frames[0].height) {
       const canvas = document.createElement('canvas')
       canvas.width = w * columns
       canvas.height = h * Math.ceil(frames.length / columns)
@@ -23,7 +22,10 @@ try {
     }
     return {
       'submarino.png': png([sub[3]], 1, 56 * 8, 32 * 8),
-      'submarino-quadros.png': png(sub, 4, width, height),
+      'submarino-quadros.png': png(sub, 4),
+      'malasia-quadros.png': png(divers[0], 5),
+      'china-quadros.png': png(divers[1], 5),
+      'japao-quadros.png': png(divers[2], 5),
     }
   })
   for (const [file, data] of Object.entries(images)) {

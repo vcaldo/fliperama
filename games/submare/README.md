@@ -4,7 +4,7 @@
 
 [![Submaré, com o submarino amarelo Jota Pê e as bandeiras do Japão, da China e da Malásia](docs/capa.png)](docs/demo.gif)
 
-Pilote o submarino amarelo, abra caminho com torpedos, recolha seis mergulhadores e volte à superfície com o máximo de oxigênio possível.
+Pilote o submarino amarelo, abra caminho com torpedos, recolha seis mergulhadoras e volte à superfície com o máximo de oxigênio possível.
 
 ## Jogar agora
 
@@ -21,21 +21,21 @@ Os dois modos usam a identidade fixa **dev** e funcionam sem credenciais, client
 
 Durante a partida, o alto-falante fica ao lado do botão de pausa. Você pode silenciar ou reativar os efeitos sem interromper o jogo. O navegador lembra a sua escolha.
 
-Espere o tanque encher e mergulhe. Os primeiros inimigos e mergulhadores já se movem durante a recarga. As setas verdes indicam quem pode embarcar. Seu torpedo acompanha sua profundidade e só pode haver um em voo. Os tiros duplos dos submarinos inimigos mantêm a profundidade de disparo. Ao sair da janela, a partida pausa e os comandos são soltos. Virar o aparelho preserva a partida.
+Espere o tanque encher e mergulhe. As mergulhadoras e os inimigos já se movem durante a recarga. As bandeiras presas aos cilindros identificam as mergulhadoras da Malásia, da China e do Japão. As setas verdes indicam quem pode embarcar. Seu torpedo acompanha sua profundidade e só pode haver um em voo. Os tiros duplos dos submarinos inimigos mantêm a profundidade de disparo. Ao sair da janela, a partida pausa e os comandos são soltos. Virar o aparelho preserva a partida.
 
 ## Resgate e níveis
 
 Há um submarino em uso e três de reserva. A carga máxima é de 64 unidades. O jogo desconta uma unidade a cada 32 passos de 16 ms em profundidade suficiente. O aviso começa em 16 unidades.
 
-A partir do **nível 3**, um barco cruza a superfície da esquerda para a direita. Ele começa com 0,25 unidade por passo e acelera 0,03125 por nível, sempre à metade da velocidade inicial dos grupos inimigos. Passe por baixo dele ou espere a passagem antes de subir. Uma colisão na superfície custa uma vida e um mergulhador, se houver, mesmo ao voltar com seis. Durante o desembarque e a recarga, o submarino está protegido.
+A partir do **nível 3**, um barco cruza a superfície da esquerda para a direita. Ele começa com 0,25 unidade por passo e acelera 0,03125 por nível, sempre à metade da velocidade inicial dos grupos inimigos. Passe por baixo dele ou espere a passagem antes de subir. Uma colisão na superfície custa uma vida e uma mergulhadora, se houver, mesmo ao voltar com seis. Durante o desembarque e a recarga, o submarino está protegido.
 
 | A bordo depois de consumir ar | O que acontece ao subir |
 | --- | --- |
-| Nenhum | Perde o submarino. |
-| De um a cinco | Perde um mergulhador, mantém os demais, recarrega e avança o nível sem aumentar os valores dos alvos. |
-| Seis | Converte cada unidade de ar restante em 20 pontos, desembarca os seis um por vez, avança o nível e recarrega. |
+| Nenhuma | Perde o submarino. |
+| De uma a cinco | Perde uma mergulhadora, mantém as demais, recarrega e avança o nível sem aumentar os valores dos alvos. |
+| Seis | Converte cada unidade de ar restante em 20 pontos, desembarca as seis uma por vez, avança o nível e recarrega. |
 
-Colidir com um inimigo, ser atingido ou ficar sem ar custa o submarino e um passageiro, se houver. Cada 10 mil pontos dão uma vida extra. O jogo termina ao perder o último submarino. Não há cronômetro de missão ou última fase predefinida.
+Colidir com um inimigo, ser atingido ou ficar sem ar custa o submarino e uma passageira, se houver. Cada 10 mil pontos dão uma vida extra. O jogo termina ao perder o último submarino. Não há cronômetro de missão ou última fase predefinida.
 
 | Nível na tela | Velocidade inicial de cada grupo em unidades por passo | Formação após eliminar o grupo anterior |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Colidir com um inimigo, ser atingido ou ficar sem ar custa o submarino e um pass
 | 5 e 6 | 0,625 e 0,6875 | Dois com intervalo de 32 |
 | 7 em diante | 0,75 e mais 0,0625 por nível | Três com intervalo de 16 |
 
-As quatro raias funcionam de forma independente. Um grupo que atravessa a tela volta como submarinos armados ou tubarões, alternadamente. Destruir a última unidade traz uma nova formação de tubarões. O grupo que já estava no mar conserva a velocidade até a próxima entrada. Um mergulhador resgatado tem 50% de chance de retornar em cada tentativa de reaparecimento da sua raia.
+As quatro raias funcionam de forma independente. Um grupo que atravessa a tela volta como submarinos armados ou tubarões, alternadamente. Destruir a última unidade traz uma nova formação de tubarões. O grupo que já estava no mar conserva a velocidade até a próxima entrada. Uma mergulhadora resgatada tem 50% de chance de retornar em cada tentativa de reaparecimento da sua raia.
 
 Cada inimigo rende inicialmente 20 pontos e cada pessoa desembarcada, 50. Ao avançar com seis para os níveis 2 a 8, os dois valores sobem em 10 e 50 respectivamente, até 90 e 400 se todos os desembarques forem completos. A velocidade continua aumentando depois disso. As três paisagens se alternam a cada nível.
 
@@ -55,7 +55,7 @@ As regras foram adaptadas do `script.js` do arquivo fornecido `seaquest-atari-cl
 - [dive.js](public/js/dive.js) simula regras e colisões nas coordenadas do código fornecido. O primeiro nível da tela corresponde à dificuldade interna zero. A partida usa uma semente reproduzível. Após uma explosão o motor fica travado durante a recarga para que segurar a seta para baixo não consuma outra vida com o tanque vazio.
 - [clock.js](public/js/clock.js) separa passos de 16 ms do desenho via `requestAnimationFrame`. Antes de trocar os botões, o jogo processa o tempo transcorrido com os comandos anteriores. [renderer.js](public/js/renderer.js) interpola posições fracionárias, suaviza a oscilação e usa quadros de animação preparados na abertura. A colisão continua no tempo da simulação.
 - [sound.js](public/js/sound.js) reproduz os MP3 no nível gravado, via Web Audio ou pelo elemento de áudio do navegador. A recarga parcial inicia no ponto proporcional à reserva. Alarme e bônus se repetem enquanto a condição durar. Pausar ou desligar o som interrompe os efeitos de imediato. Ao reativar o som, o jogo retoma os avisos que ainda se aplicam.
-- [O teste de dez entregas](tests/levels.test.js) compara 9.915 atualizações a uma referência calculada com os mesmos comandos, posições iniciais e sequência aleatória no código fornecido. Os campos são passo, x, y, ar, passageiros, pontos, reservas e dificuldade. A referência chegou ao nível 11 com 60 resgatados, seis reservas e 38.320 pontos.
+- [O teste de dez entregas](tests/levels.test.js) compara 9.915 atualizações a uma referência calculada com os mesmos comandos, posições iniciais e sequência aleatória no código fornecido. Os campos são passo, x, y, ar, passageiras, pontos, reservas e dificuldade. A referência chegou ao nível 11 com 60 resgates, seis reservas e 38.320 pontos.
 - Para repetir a medição de movimento, rode `node games/submare/docs/motion.mjs` sem outros testes de navegador em execução. O relatório separa a quantidade de posições distintas de um tubarão por segundo, o intervalo entre quadros e o tempo gasto pelo código do quadro. O número de quadros reais depende do aparelho e do navegador.
 
 Em duas medições locais com os efeitos de áudio ativos, o Chromium em modo headless apresentou média de 60 fps nos tamanhos 1366 × 768, 390 × 844 e 844 × 390. O percentil 95 do intervalo entre quadros ficou entre 16,7 e 16,8 ms. Nas duas medições, foram amostrados 1.808 quadros sem intervalos superiores a 25 ms. Na simulação de uma tela de 60 Hz, o mesmo tubarão percorreu 60 posições horizontais distintas em um segundo. Com o arredondamento inteiro do ZIP, percorreu 24. Os testes de tela de celular usam emulação no computador.
