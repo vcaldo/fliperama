@@ -150,7 +150,9 @@ async function verifyDev() {
       const name = {
         hugatto: 'Hugatto', piruckle: 'Piruckle', vestiario: 'Um Dia no Vestiário', tabelinha: 'Tabelinha', submare: 'Submaré',
       }[service]
-      assert.ok(urls.includes(name + '  http://' + address + '/' + root), service + ' — URL incorreta')
+      const link = name + '  http://' + address + '/' + root
+      assert.ok(urls.includes(link), service + ' — URL incorreta em dev-up')
+      assert.ok(status.includes(link), service + ' — URL incorreta em dev-status')
       const page = await get('/' + root)
       const session = await get('/' + root + 'api/telegram/session')
       assert.deepEqual(JSON.parse(session.text), { name: 'dev' })

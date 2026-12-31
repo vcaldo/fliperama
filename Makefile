@@ -10,13 +10,15 @@ help:
 	@echo "make prod-deploy"
 
 DEV_COMPOSE := docker compose --env-file .env.example -f compose.yaml -f compose.override.yaml
+DEV_URLS := $(DEV_COMPOSE) ps --format "{{if and .Publishers (.Label \"fliperama.title\")}}{{.Label \"fliperama.title\"}}  http://{{(index .Publishers 0).URL}}:{{(index .Publishers 0).PublishedPort}}{{.Label \"fliperama.path\"}}{{end}}"
 
 dev-up:
 	@$(DEV_COMPOSE) up -d --build --wait
-	@$(DEV_COMPOSE) ps --format "{{if .Label \"fliperama.title\"}}{{.Label \"fliperama.title\"}}  http://{{(index .Publishers 0).URL}}:{{(index .Publishers 0).PublishedPort}}{{.Label \"fliperama.path\"}}{{end}}"
+	@$(DEV_URLS)
 
 dev-status:
 	@$(DEV_COMPOSE) ps --all
+	@$(DEV_URLS)
 
 # Only pass a service name from Compose to the shell.
 override SERVICE := $(value SERVICE)

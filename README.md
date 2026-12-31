@@ -43,7 +43,7 @@ Instale GNU Make e Docker com Buildx e Compose com suporte a `--wait`. Confira c
 | Comando | O que faz |
 | --- | --- |
 | `make dev-up` | Constrói e sobe todos os serviços em segundo plano e aguarda os testes de saúde. Imprime o nome e a URL de cada jogo com a porta publicada. Repita após alterar o código. |
-| `make dev-status` | Mostra estado, saúde e portas, inclusive de contêineres parados. |
+| `make dev-status` | Mostra estado, saúde e portas, inclusive de contêineres parados, e lista os links dos jogos em execução. |
 | `make dev-logs` | Acompanha todos os logs. Use Ctrl+C para sair. |
 | `make dev-logs SERVICE=piruckle` | Acompanha só o serviço indicado pelo nome no Compose. |
 | `make dev-down` | Remove os contêineres e a rede local. Preserva o volume de cada serviço para a próxima execução. |
