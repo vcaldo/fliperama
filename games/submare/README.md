@@ -1,10 +1,12 @@
-# Submaré · O resgate das asiáticas
+# Submaré — O Resgate das Asiáticas
 
 [**Jogar localmente com Node.js**](http://127.0.0.1:4173/games/submare/) · [**Jogar com Docker**](http://127.0.0.1:8185/games/submare/) · [**Ver a partida a 60 fps**](docs/demo.mp4)
 
-[![Submaré, com o submarino amarelo Jota Pê e as bandeiras do Japão, da China e da Malásia](docs/capa.png)](docs/demo.gif)
+[![Submaré — O Resgate das Asiáticas, com o Jota Pê e as três nadadoras na Baía das Lanternas](docs/capa.png)](docs/demo.gif)
 
 Pilote o submarino amarelo, abra caminho com torpedos, recolha seis mergulhadoras e volte à superfície com o máximo de oxigênio possível.
+
+[Abertura animada](docs/abertura.gif) · [Resgate completo](docs/resgate.gif) · [Combate no nível 9](docs/partida.gif) · [Patrulha do navio](docs/patrulha.gif) · [Antes e depois](docs/comparacao.mp4)
 
 ## Jogar agora
 
@@ -25,7 +27,9 @@ Espere o tanque encher e mergulhe. As mergulhadoras e os inimigos já se movem d
 
 ## Resgate e níveis
 
-Há um submarino em uso e três de reserva. A carga máxima é de 64 unidades. O jogo desconta uma unidade a cada 32 passos de 16 ms em profundidade suficiente. O aviso começa em 16 unidades.
+**Vidas** conta o submarino em uso e os três de reserva. Com **1**, a próxima perda encerra a partida. **A bordo** indica os lugares ocupados, até seis. **Salvas** conta apenas quem já desembarcou. No celular em paisagem, o direcional e o disparo ficam fora das raias.
+
+A carga máxima é de 64 unidades. O jogo desconta uma unidade a cada 32 passos de 16 ms em profundidade suficiente. Com 16 unidades ou menos durante o mergulho, uma exclamação e faixas diagonais acompanham o alarme.
 
 A partir do **nível 3**, um barco cruza a superfície da esquerda para a direita. Ele começa com 0,25 unidade por passo e acelera 0,03125 por nível, sempre à metade da velocidade inicial dos grupos inimigos. Passe por baixo dele ou espere a passagem antes de subir. Uma colisão na superfície custa uma vida e uma mergulhadora, se houver, mesmo ao voltar com seis. Durante o desembarque e a recarga, o submarino está protegido.
 
@@ -44,7 +48,7 @@ Colidir com um inimigo, ser atingido ou ficar sem ar custa o submarino e uma pas
 | 5 e 6 | 0,625 e 0,6875 | Dois com intervalo de 32 |
 | 7 em diante | 0,75 e mais 0,0625 por nível | Três com intervalo de 16 |
 
-As quatro raias funcionam de forma independente. Um grupo que atravessa a tela volta como submarinos armados ou tubarões, alternadamente. Destruir a última unidade traz uma nova formação de tubarões. O grupo que já estava no mar conserva a velocidade até a próxima entrada. Uma mergulhadora resgatada tem 50% de chance de retornar em cada tentativa de reaparecimento da sua raia.
+O [submarino com visor vermelho](docs/submarino-inimigo.gif) sempre tem uma cor diferente da do tubarão. Ele dispara dois torpedos. As quatro raias funcionam de forma independente. Um grupo que atravessa a tela volta como submarinos armados ou tubarões, alternadamente. Destruir a última unidade traz uma nova formação de tubarões. O grupo que já estava no mar conserva a velocidade até a próxima entrada. Uma mergulhadora resgatada tem 50% de chance de retornar em cada tentativa de reaparecimento da sua raia.
 
 Cada inimigo rende inicialmente 20 pontos e cada pessoa desembarcada, 50. Ao avançar com seis para os níveis 2 a 8, os dois valores sobem em 10 e 50 respectivamente, até 90 e 400 se todos os desembarques forem completos. A velocidade continua aumentando depois disso. As três paisagens se alternam a cada nível.
 
@@ -58,7 +62,7 @@ As regras foram adaptadas do `script.js` do arquivo fornecido `seaquest-atari-cl
 - [O teste de dez entregas](tests/levels.test.js) compara 9.915 atualizações a uma referência calculada com os mesmos comandos, posições iniciais e sequência aleatória no código fornecido. Os campos são passo, x, y, ar, passageiras, pontos, reservas e dificuldade. A referência chegou ao nível 11 com 60 resgates, seis reservas e 38.320 pontos.
 - Para repetir a medição de movimento, rode `node games/submare/docs/motion.mjs` sem outros testes de navegador em execução. O relatório separa a quantidade de posições distintas de um tubarão por segundo, o intervalo entre quadros e o tempo gasto pelo código do quadro. O número de quadros reais depende do aparelho e do navegador.
 
-Em duas medições locais com os efeitos de áudio ativos, o Chromium em modo headless apresentou média de 60 fps nos tamanhos 1366 × 768, 390 × 844 e 844 × 390. O percentil 95 do intervalo entre quadros ficou entre 16,7 e 16,8 ms. Nas duas medições, foram amostrados 1.808 quadros sem intervalos superiores a 25 ms. Na simulação de uma tela de 60 Hz, o mesmo tubarão percorreu 60 posições horizontais distintas em um segundo. Com o arredondamento inteiro do ZIP, percorreu 24. Os testes de tela de celular usam emulação no computador.
+Na medição local com áudio, o Chromium em modo headless manteve cerca de 60 fps em 1366 × 768, 390 × 844 e 844 × 390. O percentil 95 do intervalo entre quadros ficou em 16,7 ms. Os tamanhos de celular foram emulados no computador. Esses dados não medem o cliente real do Telegram.
 
 ## Placar e Telegram
 
@@ -66,7 +70,7 @@ O [servidor do jogo](index.js) segue o caminho do [Hugatto](../hugatto/index.js)
 
 | Campo | Configuração proposta |
 | --- | --- |
-| Título, pasta e ID | Submaré · `games/submare/` · `submare` |
+| Título, pasta e ID | Submaré — O Resgate das Asiáticas · `games/submare/` · `submare` |
 | Comando | `/submare` ou `/submare@fliperamagamesbot` |
 | Nome curto e cartão | `submare` · [link proposto do Telegram](https://t.me/fliperamagamesbot?game=submare) |
 | Origem e abertura | `SUBMARE_ORIGIN=https://submare.fliperama.fun` · `/games/submare/telegram` |
@@ -91,6 +95,29 @@ node tests/compose/run.js
 ```
 
 O último comando usa portas e volumes temporários, [Bot API simulada](../../tests/compose/mock.mjs) e registro local. Ele confere a URL que o bot realmente entrega, o HTML de entrada, a troca por sessão, a partida, os arquivos do cliente, o placar e a persistência após recriação por digest. Não usa contas reais. Para reproduzir a [demonstração, a capa e o avatar](docs/artes.md), consulte os comandos de exportação e as matrizes.
+
+## Capturas e demonstração
+
+| Cena | Desktop | Celular |
+| --- | --- | --- |
+| Abertura | [PNG](docs/capturas/abertura.png) | [PNG](docs/capturas/abertura-celular.png) |
+| Partida com painel | [PNG](docs/capturas/partida.png) | [Retrato](docs/capturas/partida-celular.png) · [Paisagem](docs/capturas/partida-paisagem.png) |
+| Superfície com navio | [PNG](docs/capturas/superficie.png) | [PNG](docs/capturas/superficie-celular.png) |
+| Fundo do mar | [PNG](docs/capturas/fundo.png) | [PNG](docs/capturas/fundo-celular.png) |
+| Resgate | [PNG](docs/capturas/resgate.png) | [PNG](docs/capturas/resgate-celular.png) |
+| Ar crítico | [PNG](docs/capturas/ar-critico.png) | [PNG](docs/capturas/ar-critico-celular.png) |
+| Resultado | [PNG](docs/capturas/resultado.png) | [PNG](docs/capturas/resultado-celular.png) |
+
+Com o FFmpeg e libx264 no PATH, depois de instalar as dependências e o Chromium, rode na raiz do projeto.
+
+```sh
+node games/submare/docs/art.mjs
+node games/submare/docs/sprites.mjs
+node games/submare/docs/capturas.mjs
+node games/submare/docs/demo.mjs
+```
+
+Os [arquivos de divulgação](docs/artes.md) usam servidores temporários e a conta simulada `dev`. Para regenerar também o vídeo lado a lado, acrescente `--comparar` ao último comando numa cópia com o commit `a3cc9ea` disponível.
 
 ## Pendências de publicação
 

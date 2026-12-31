@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#061b4a">
-  <title>Submaré · O resgate das asiáticas · Fliperama</title>
+  <title>Submaré · O Resgate das Asiáticas · Fliperama</title>
   <link rel="icon" href="assets/icone.png">
   <link rel="preload" href="assets/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -34,9 +34,12 @@
     <symbol id="expand" viewBox="0 0 20 20">
       <path fill="currentColor" d="M2 2h6v2H4v4H2zm10 0h6v6h-2V4h-4zM2 12h2v4h4v2H2zm14 0h2v6h-6v-2h4z"/>
     </symbol>
-    <symbol id="heart" viewBox="0 0 15 13">
-      <path fill="currentColor" d="M2 0h4v1h1v1h1V1h1V0h4v2h2v5h-2v2h-2v2H9v2H6v-2H4V9H2V7H0V2h2z"/>
-      <path fill="#fff" opacity=".65" d="M2 2h3v1H3v2H2z"/>
+    <symbol id="hull" viewBox="0 0 24 16">
+      <path fill="#f58923" d="M1 5h4l2 2h13v1h2v1h1v3h-2v1h-3v1H8v-1H5v1H1Z"/>
+      <path fill="#ffd748" d="M1 6h3l3 2h3V6h2V2h7v4h1v1h2v2h1v2H1Z"/>
+      <path fill="#163263" d="M13 3h6v3h-6Z"/>
+      <path fill="#57efff" d="M14 3h4v2h-4Z"/>
+      <path fill="#fff5a4" d="M7 8h8v1H7Z"/>
     </symbol>
     <symbol id="user" viewBox="0 0 16 16">
       <path fill="#74ffe0" d="M6 1h4v1h2v5h-2v1H6V7H4V2h2zM3 10h10v1h2v4H1v-4h2z"/>
@@ -50,13 +53,7 @@
   </svg>
   <main>
     <section id="home" aria-label="Submaré">
-      <picture>
-        <source media="(min-aspect-ratio: 13/20) and (max-aspect-ratio: 1/1)" srcset="assets/tablet.webp">
-        <source media="(max-aspect-ratio: 1/1)" srcset="assets/vertical.webp">
-        <source media="(max-aspect-ratio: 8/5)" srcset="assets/classica.webp">
-        <img id="scene" src="assets/abertura.webp" alt="Submarino amarelo Jota Pê com as bandeiras do Japão, da China e da Malásia.">
-      </picture>
-      <div id="bubbles" aria-hidden="true"></div>
+      <canvas id="scene" aria-label="O submarino amarelo Jota Pê na baía ao entardecer."></canvas>
       <div class="top">
         <div class="who"><svg aria-hidden="true"><use href="#user"/></svg><bdi id="name"></bdi></div>
         <button class="sound square" aria-label="Desligar som"><svg aria-hidden="true"><use href="#volume"/></svg></button>
@@ -65,10 +62,10 @@
       <div class="menu">
         <h1>
           <img id="logo" src="assets/logo.png" alt="Submaré">
-          <span id="subtitle">O resgate das asiáticas</span>
+          <span id="subtitle">O Resgate das Asiáticas</span>
         </h1>
         <div class="actions">
-          <p id="objective">Resgate seis mergulhadoras e volte à superfície antes que o ar acabe.</p>
+          <p id="objective">Resgate seis mergulhadoras e volte à superfície.</p>
           <button class="gold" id="start" disabled><svg aria-hidden="true"><use href="#play"/></svg>Jogar</button>
           <div class="options">
             <button class="ranking"><svg aria-hidden="true"><use href="#cup"/></svg>Ranking</button>
@@ -85,12 +82,9 @@
     </section>
     <section id="game" aria-label="Partida" hidden>
       <header id="hud">
-        <div class="points"><span>Pontos</span><strong id="score">000000</strong></div>
-        <div class="lives" aria-label="3 vidas extras">
-          <svg aria-hidden="true"><use href="#heart"/></svg>
-          <svg aria-hidden="true"><use href="#heart"/></svg>
-          <svg aria-hidden="true"><use href="#heart"/></svg>
-          <strong id="extra" hidden></strong>
+        <div class="lives">
+          <span>Vidas</span>
+          <strong><svg aria-hidden="true"><use href="#hull"/></svg><b id="lives">4</b></strong>
         </div>
         <div class="oxygen">
           <div><span>Oxigênio</span><strong id="air">0%</strong></div>
@@ -99,16 +93,15 @@
         <div class="aboard"><span>A bordo</span><strong id="crew">0/6</strong></div>
         <div class="saved"><span>Salvas</span><strong id="rescued">0</strong></div>
         <div class="stage"><span>Nível</span><strong id="stage">1</strong></div>
+        <div class="points"><span>Pontos</span><strong id="score">000000</strong></div>
         <div class="game-actions">
           <button class="sound square" aria-label="Desligar som"><svg aria-hidden="true"><use href="#volume"/></svg></button>
           <button class="square" id="pause" aria-label="Pausar"><svg aria-hidden="true"><use href="#pause-icon"/></svg></button>
         </div>
       </header>
-      <div id="viewport">
-        <canvas aria-label="Pilote o submarino amarelo, recolha as mergulhadoras com a seta verde e suba à superfície com seis a bordo."></canvas>
-      </div>
+      <div id="viewport"></div>
       <footer>
-        <span id="region">Baía Azul</span>
+        <span id="region">Baía das Lanternas</span>
         <span class="keys"><kbd>↑↓←→</kbd> Pilotar <kbd>Espaço</kbd> Atirar <kbd>P</kbd> Pausar</span>
         <span id="hint" role="status"></span>
       </footer>

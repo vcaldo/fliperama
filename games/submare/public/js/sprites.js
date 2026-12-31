@@ -94,9 +94,14 @@ function submarine(phase) {
 }
 
 const enemyCycle = [0, 1, 2, 3, 4, 1, 0, 3]
+// Distinct paint on the dorsal surface and flank helps identify armed lanes
+// before the first shot. Keep the original shark colours and level order.
 const enemyColors = [
-  ['#157b71', '#5adc9d'], ['#b58934', '#fee678'], ['#ae358a', '#ff84c7'],
-  ['#c0413e', '#ff8b67'], ['#158065', '#48c88b'],
+  { fin: ['#157b71', '#5adc9d'], hull: ['#683abb', '#c598ff'] },
+  { fin: ['#b58934', '#fee678'], hull: ['#2657bf', '#78bfff'] },
+  { fin: ['#ae358a', '#ff84c7'], hull: ['#087da7', '#52edff'] },
+  { fin: ['#c0413e', '#ff8b67'], hull: ['#4736ae', '#9eacff'] },
+  { fin: ['#158065', '#48c88b'], hull: ['#9329b6', '#e596ff'] },
 ]
 
 // Great white in profile. The jaw and near pectoral fin move independently.
@@ -167,48 +172,47 @@ function shark(phase, [top, flank]) {
   })
 }
 
-// Attack submarine facing right. T and C share the shark palette.
+// Short attack sub. The swept fins, twin tubes and red visor face the shot.
+// Painted upper hull (C/T), steel keel, moving sight and twin torpedo tubes.
 const attackHull = [
-  '.............................................I.........................',
-  '.............................................I...W.....................',
-  '.........................................H...I...H.....................',
-  '.........................................H...H...H.....................',
-  '.........................................I...H...H.....................',
-  '.........................................I...H...H.....................',
-  '........................................HIIIIIIIIH.....................',
-  '........................................MDHHHHHHHCC....................',
-  '........................................MDTTTTTTCCC....................',
-  '........................................MDTTTTDKKKK....................',
-  '........................................MDTTTTDRRSK....................',
-  '......IIID..........................HHHHHIIIIIHHHHHHHH.................',
-  '......CTTD...........................DDDDDDDDDDDDDDDKK.................',
-  '......CTTD............................KKKKKKKDDDTTC....................',
-  '......CTTDD.............................MDDTTTTTTTC...HHHH.............',
-  '......CTTDD...........HHHHHHHHHHHHHHHHTMMTTTTTTTTTTIIIIIWII............',
-  '......CTTDD......CIIIIIIIIIIIIIIIIIICCCCCCCCCCCCCCCCCCCCCWWWWIIC.......',
-  '......CTTDD..IIIIIIICCCCCCCCCCCCCCTCCCCCCCCCCCCCCCCTCCCCCCCCTCCIIICTC..',
-  '......DDDDICCTTTCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCMTCCCCCCCMTTTTCCTCT.',
-  'IIHHHMDDICTTTTTTTTTTTTTTTTTTTTTTTTMTTTTTTTTTTTTTTTTMTTTTTTTTMTDDDDDDTTM',
-  'GGGHHHHHHHHHHHMMTTTDDTDDTDDTDDTTTTMTTTTTTTTTTTTTTTTMHHHHHHTTMTKRRSKMMMM',
-  'GGGDDDDDDDDDDDDDDMMMMMMMMMMMMMMMMMDMMMMMMMMMMMMMMMMDKKKKKKKMDMDDDDDDDDD',
-  'MMDDKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDKRRSKDDDM',
-  '......DDDDDDDDDDDDDDDDMMMMMMMMMTTTTTTTTTTTTTMMMMMMMDMMMMMMMMDDKKKKKDDD.',
-  '......DTDDD....KKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDKKKKKKKKDK...',
-  '......DTDD..........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK........',
-  '......DTDD...................KKKKKKKKKKKKKKKKKKKKKKKKKKKKK.............',
-  '......DTDD.............................................................',
-  '......DTDD.............................................................',
+  '...............................WWWWR',
+  '...............................HDDDR',
+  '...............................IS',
+  '............................W..IS',
+  '............................H..IS',
+  '...........................IIIIIICCC',
+  '..........................ICCCCCCCCCT',
+  '..........................ICTTTKKKKKKK',
+  '......WI..................ICTTKVROOSRK',
+  '......ICC.................ICTTKKKKKKKK',
+  '......ICCC...............ICCTTTTTTTTTC',
+  '......ICCCT............IIIIIIICCCCCCCCCC',
+  '......ICTCCT......IIIIIIIIIIIIIIIIIIIIIIII',
+  '......ICTTCC...IICCCCIIWWWWWWWIIICCCCCCCCIII',
+  '......ICTTTTCIICCCTCCCCCCCCCCCCCCTCCCCCCCCCCII',
+  '......ICCTTICCCCCTTCCCCCCCCCCCCCCTCCCCCKKCCCCCI',
+  '......TCCTCCCCCCCKTCCCTCCTCCTCCCCTCCCCCKKKKKCCCI',
+  '......TTTTTTTCCCCTCCCCTCCTCCTCCCCTTCCCCCKKRRRKKKK',
+  '..IIIITTCCCCCTTTTTTCCCTCCTCCTTTTTTTCCCCCKVROOOOSSK',
+  '.SHHHHTTTTTTTTTKKKKKKKKKKTTTTTTTTTTTTTCTKKVVVRRRRK',
+  '.DDDDDDDDTTTTTTKIKIKIKIKKTTTTTTTTTTTTTTTTKKKKKKKKC',
+  '......DDDDDDTTTKHKHKHKHKKTTTTTTTTTTTTTTTTTTTTTTTTC',
+  '......DTTTDDDDDKKKKKKKKKKDDDDDIIIIIIIICCTTTTTTTTT',
+  '......DCTDD.KDDDDDDDDDDDDDDDDHCCCCCCCCCCDDKKKDDD',
+  '......DCTD...KKDDHHHHHHDDDDDDTTTTTTTTTTDDDKRKDD',
+  '......DCT.......KKKKKKKKDDDDDDDDDDDDDDDDDDKKKD',
+  '......DT...............KKKKKKKKKKKKKKKKKKKKK',
 ]
 
 function hunter(phase, [top, flank]) {
   const colors = {
-    I: ice, C: flank, T: top, K: ink, W: white, G: gold, R: red, S: sun,
-    D: '#21283f', H: '#506581', M: '#364563',
+    I: ice, C: flank, T: top, K: ink, W: white, R: red, S: sun, O: '#ffac50',
+    D: '#243562', H: '#5389ba', V: wine,
   }
-  return tile(76, 32, ({ box, line }) => {
+  return tile(56, 32, ({ box, line }) => {
     for (let blade = 0; blade < 3; blade++) {
       const a = phase + blade * Math.PI * 2 / 3
-      const tip = 21 + Math.sin(a) * 5
+      const tip = 21 + Math.sin(a) * 6
       const x = 3 + 1.4 * Math.cos(a)
       line(amber, 3, 21, x, tip, 2)
       line(blade === 0 ? white : Math.cos(a) > 0 ? sun : gold, 3, 21, x, tip)
@@ -218,6 +222,17 @@ function hunter(phase, [top, flank]) {
         if (row[x] !== '.') box(colors[row[x]], x + 3, y + 1)
       }
     })
+    box(white, 47 + Math.sin(phase) * 2, 19, 2)
+    // The aft plane and the two recessed muzzle ports remain fixed.
+    box(ink, 7, 19, 10, 4)
+    box(ice, 7, 19, 9)
+    box(flank, 8, 20, 9)
+    box(top, 9, 21, 8)
+    for (const [x, y] of [[47, 22], [44, 25]]) {
+      box(ink, x, y, 5, 3)
+      box(red, x + 1, y + 1, 3)
+      box(sun, x + 3, y + 1)
+    }
   })
 }
 
@@ -470,9 +485,9 @@ function ship(phase) {
 
 export function sprites() {
   const sequence = (make, length) => Array.from({ length }, (_, i) => make(Math.PI * 2 * i / length))
-  const enemies = enemyColors.map(colors => ({
-    shark: sequence(phase => shark(phase, colors), 20),
-    hunter: sequence(phase => hunter(phase, colors), 12),
+  const enemies = enemyColors.map(({ fin, hull }) => ({
+    shark: sequence(phase => shark(phase, fin), 20),
+    hunter: sequence(phase => hunter(phase, hull), 12),
   }))
   return {
     sub: sequence(submarine, 12),

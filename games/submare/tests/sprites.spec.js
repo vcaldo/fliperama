@@ -3,7 +3,10 @@ import { test, expect } from '@playwright/test'
 import { mount } from './fixture.js'
 
 const sheets = [
-  { name: 'submarino', columns: 4, count: 12 },
+  { name: 'submarino', columns: 4, count: 12, sprite: 'sub' },
+  { name: 'navio', columns: 4, count: 12, sprite: 'boat' },
+  { name: 'tubarao', columns: 5, count: 20, sprite: 'shark' },
+  { name: 'submarino-inimigo', columns: 4, count: 12, sprite: 'hunter' },
   { name: 'malasia', columns: 5, count: 20, diver: 0 },
   { name: 'china', columns: 5, count: 20, diver: 1 },
   { name: 'japao', columns: 5, count: 20, diver: 2 },
@@ -15,10 +18,10 @@ for (const sheet of sheets) {
     const path = fileURLToPath(new URL('../docs/' + file, import.meta.url))
     await page.route('**/' + file, route => route.fulfill({ path }))
     await page.goto(mount)
-    const matches = await page.evaluate(async ({ file, columns, count, diver }) => {
+    const matches = await page.evaluate(async ({ file, columns, count, diver, sprite }) => {
       const { sprites } = await import('./js/sprites.js')
       const art = sprites()
-      const frames = diver === undefined ? art.sub : art.divers[diver]
+      const frames = sprite ? art[sprite] || art.enemies(0)[sprite] : art.divers[diver]
       const image = new Image()
       image.src = file
       await image.decode()
@@ -38,7 +41,7 @@ for (const sheet of sheets) {
   })
 }
 
-test('o submarino inimigo acompanha as cores do tubarão por todo o ciclo de níveis', async ({ page }) => {
+test('o casco armado e o tubarão têm cores distintas nos oito níveis e no reinício do ciclo', async ({ page }) => {
   await page.goto(mount)
   const levels = await page.evaluate(async () => {
     const { sprites } = await import('./js/sprites.js')
@@ -57,8 +60,15 @@ test('o submarino inimigo acompanha as cores do tubarão por todo o ciclo de ní
       }
     })
   })
-  const cycle = [0x5adc9d, 0xfee678, 0xff84c7, 0xff8b67, 0x48c88b, 0xfee678, 0x5adc9d, 0xff8b67, 0x5adc9d]
-  expect(levels).toEqual(cycle.map(color => ({ shark: color, hunter: color, hunterFrames: 12, sharkFrames: 20 })))
+  const sharks = [0x5adc9d, 0xfee678, 0xff84c7, 0xff8b67, 0x48c88b, 0xfee678, 0x5adc9d, 0xff8b67]
+  const hulls = [0xc598ff, 0x78bfff, 0x52edff, 0x9eacff, 0xe596ff, 0x78bfff, 0xc598ff, 0x9eacff]
+  for (const [i, level] of levels.entries()) {
+    expect(level.shark).toBe(sharks[i % sharks.length])
+    expect(level.hunter).toBe(hulls[i % hulls.length])
+    expect(sharks).not.toContain(level.hunter)
+    expect(level.hunterFrames).toBe(12)
+    expect(level.sharkFrames).toBe(20)
+  }
 })
 
 test('o radar do navio gira em 12 quadros sem deslocar o casco na superfície', async ({ page }) => {

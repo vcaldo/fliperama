@@ -233,8 +233,14 @@ async function verifyRouting() {
   assert.match((await http('hugatto', '/games/frisbee/')).text, /<title>Tabelinha/)
   assert.match((await http('tabelinha', '/')).text, /<title>Tabelinha/)
   for (const asset of ['/js/main.js', '/mensagens.json']) assert.equal((await http('tabelinha', asset)).status, 200)
-  for (const asset of ['js/dive.js', 'js/renderer.js', 'assets/recife.webp', 'assets/logo.png']) {
-    assert.equal((await http('submare', '/games/submare/' + asset)).status, 200, asset)
+  for (const asset of ['js/dive.js', 'js/renderer.js', 'js/bay.js', 'js/hud.js', 'js/sprites.js',
+    'assets/logo.png', 'assets/icone.png', 'assets/jersey-10.woff2']) {
+    const response = await http('submare', '/games/submare/' + asset)
+    assert.equal(response.status, 200, asset)
+    if (asset.endsWith('.js')) {
+      assert.match(response.headers['content-type'], /^(text|application)\/javascript\b/i)
+      assert.ok(response.text === readFileSync('games/submare/public/' + asset, 'utf8'), asset)
+    }
   }
   const mp3 = readFileSync('games/submare/public/sounds/fireTorpedo.mp3')
   const sound = await http('submare', '/games/submare/sounds/fireTorpedo.mp3?v=2', undefined, { Range: 'bytes=0-63' })

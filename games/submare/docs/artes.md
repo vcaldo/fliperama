@@ -1,23 +1,66 @@
-# Arte do Submaré
+# Arte de Submaré — O Resgate das Asiáticas
 
-A identidade visual foi criada para este projeto com o gerador de imagens do ChatGPT. Os comandos originais de geração e ajuste estão ao fim deste arquivo. A abertura, o recife e o logotipo são imagens independentes. Os personagens em movimento são desenhos originais feitos em [JavaScript](../public/js/sprites.js). A fonte [Jersey 10](../public/assets/jersey-10.woff2) veio do Hugatto, sob a [SIL Open Font License 1.1](../public/assets/OFL.txt).
+O pôr do sol, o cais e o recife pertencem à mesma [baía desenhada em pixel art](../public/js/bay.js). Na abertura, procure as iniciais no cais, a mesa posta na concha e o encontro dos dois peixes. A bolha de coração só aparece ali. Ao jogar, a câmera se afasta do Jota Pê durante a primeira recarga e libera espaço para as quatro raias.
 
-| Arquivo | Uso |
+A paisagem combina montanhas azuladas, arcos submersos sob os feixes de luz e um primeiro plano de rocha, coral e algas. Os planos se deslocam em velocidades diferentes. A luz muda a cada nível, da Baía das Lanternas aos Arcos de Coral e à Fossa Lunar. O [painel](../public/js/hud.js) usa o casco amarelo para indicar vidas, uma fração para a ocupação e uma barra listrada com exclamação para a reserva crítica de ar.
+
+## Galeria
+
+| Cena | Desktop | Celular |
+| --- | --- | --- |
+| Abertura | [PNG](capturas/abertura.png) · [Antes e depois](capturas/comparacao-abertura.png) | [Retrato](capturas/abertura-celular.png) · [Paisagem](capturas/abertura-paisagem.png) · [Comparação](capturas/comparacao-abertura-celular.png) |
+| Primeiro mergulho | [PNG](capturas/mergulho.png) | [PNG](capturas/mergulho-celular.png) |
+| Partida | [PNG](capturas/partida.png) · [Antes e depois](capturas/comparacao-partida.png) | [Retrato](capturas/partida-celular.png) · [Paisagem](capturas/partida-paisagem.png) · [Comparação](capturas/comparacao-partida-celular.png) |
+| Navio | [PNG](capturas/superficie.png) · [Antes e depois](capturas/comparacao-superficie.png) | [PNG](capturas/superficie-celular.png) · [Comparação](capturas/comparacao-superficie-celular.png) |
+| Fundo do mar | [PNG](capturas/fundo.png) | [PNG](capturas/fundo-celular.png) |
+| Resgate e retorno | [Resgate](capturas/resgate.png) · [Quatro](capturas/quatro.png) · [Seis](capturas/lotacao.png) · [Subida](capturas/retorno.png) | [Resgate](capturas/resgate-celular.png) · [Quatro](capturas/quatro-celular.png) · [Seis](capturas/lotacao-celular.png) · [Subida](capturas/retorno-celular.png) |
+| Desembarque | [Bônus](capturas/desembarque.png) · [Nível seguinte](capturas/nivel.png) | [Bônus](capturas/desembarque-celular.png) · [Nível seguinte](capturas/nivel-celular.png) |
+| Combate | [Nível 9](capturas/combate.png) · [Colisão](capturas/colisao.png) | [Nível 9](capturas/combate-celular.png) · [Colisão](capturas/colisao-celular.png) |
+| Oxigênio | [Alarme](capturas/ar-critico.png) · [Tanque vazio](capturas/sem-ar.png) | [Alarme](capturas/ar-critico-celular.png) · [Tanque vazio](capturas/sem-ar-celular.png) |
+| Pausa e fim | [Pausa](capturas/pausa.png) · [Última vida](capturas/ultima-vida.png) · [Resultado](capturas/resultado.png) | [Pausa](capturas/pausa-celular.png) · [Última vida](capturas/ultima-vida-celular.png) · [Resultado](capturas/resultado-celular.png) |
+
+As [capturas](capturas/) usam 960 × 540 no desktop, 390 × 844 no celular emulado e 844 × 390 em paisagem. Cada comparação traz a [versão anterior](antes/) à esquerda e a nova à direita, com a mesma resolução e a mesma semente. A abertura aparece a 1 s, a partida no passo 197 e o navio no passo 1.045 do percurso de patrulha.
+
+### Animações e materiais do cartão
+
+| Arquivo | Conteúdo e formato |
 | --- | --- |
-| [Paisagem ampla](matrizes/abertura.png) · [Paisagem 4 × 3](matrizes/classica.png) · [Celular](matrizes/vertical.png) · [Tablet](matrizes/tablet.png) | Matrizes de tela cheia. A faixa da esquerda ou a base ficam livres para o menu. |
-| [Recife](matrizes/recife.png) | Fundo da partida. O céu, o barco, a água, os peixes, a iluminação e as partículas são camadas desenhadas pelo jogo. |
-| [Submarino](submarino.png) · [Quadros da hélice](submarino-quadros.png) | O sprite do jogador segue o perfil do [Asherah](https://en.wikipedia.org/wiki/Asherah_%28submarine%29), com a lateral sem inscrições. O desenho de 56 × 32 pixels está ampliado 8 vezes no PNG. A animação tem 12 quadros de 168 × 96 pixels, organizados em 4 colunas e 3 linhas. |
-| [Malásia](malasia-quadros.png) · [China](china-quadros.png) · [Japão](japao-quadros.png) | Cada mergulhadora tem 20 quadros de 204 × 204 pixels em 5 colunas e 4 linhas. A haste prende a bandeira ao cilindro. A margem transparente mantém o corpo no centro durante a inclinação. |
-| [Logotipo](matrizes/logo.png) | PNG transparente original de 2172 × 724. A [versão web](../public/assets/logo.png) tem 1280 × 427. |
-| [Capa](capa.png) | PNG de 640 × 360 para o cartão do jogo no BotFather. |
-| [Avatar](avatar.png) | PNG de 1024 × 1024 para a identidade do jogo. O submarino cabe no recorte circular. Preserve a foto do bot compartilhado. |
-| [Ícone](../public/assets/icone.png) | PNG de 96 × 96 para a aba do navegador. |
-| [Demonstração GIF](demo.gif) | 640 × 360, 25 quadros por segundo, 11,8 s, repetição infinita. |
-| [Demonstração MP4](demo.mp4) | H.264, 960 × 540, 60 quadros por segundo, 11,8 s, sem áudio. |
+| [Abertura](abertura.gif) | Ciclo de 4 s com o encontro no recife |
+| [Partida](partida.gif) | 6 s de combate no nível 9 |
+| [Resgate](resgate.gif) | 10 s do mergulho à volta com seis a bordo |
+| [Patrulha](patrulha.gif) | 6 s com o navio do nível 3 e a perda de uma vida |
+| [Cartão animado](demo.gif) | 12 s com abertura e uma entrega completa. Apenas a apresentação e a primeira recarga foram encurtadas. |
+| [Demonstração](demo.mp4) | H.264, 960 × 540, 60 fps, 18 s sem cortes, da abertura ao nível 2 |
+| [Comparação](comparacao.mp4) | H.264, 1920 × 540, 30 fps, 18 s lado a lado |
+| [Capa](capa.png) | PNG de 640 × 360 com o Jota Pê e as três mergulhadoras |
+| [Avatar](avatar.png) · [Ícone](../public/assets/icone.png) | PNGs de 1024 × 1024 e 96 × 96. Preserve a foto do bot compartilhado. |
+| [Logotipo](../public/assets/logo.png) | PNG de 1280 × 427 a partir da [matriz transparente](matrizes/logo.png) |
 
-## Submarino inimigo
+Os cinco GIFs de cena têm 640 × 360, 25 fps e repetição contínua. Os vídeos são silenciosos. A fonte [Jersey 10](../public/assets/jersey-10.woff2) veio do Hugatto, sob a [SIL Open Font License 1.1](../public/assets/OFL.txt).
 
-O casco de 76 × 32 pixels tem proa arredondada, torre com mastros e planos laterais, leme na popa e hélice de três pás. Os 12 quadros da hélice são preparados na abertura. O submarino inimigo e o tubarão usam a mesma dupla de cores a cada nível. A sequência de oito níveis passa por verde-água, dourado, rosa, coral, verde, dourado, verde-água e coral. No nível 9 o ciclo recomeça. O Jota Pê continua amarelo.
+## Sprites
+
+Os [desenhos e as animações](../public/js/sprites.js) são os mesmos usados pelo [jogo](../public/js/renderer.js). O [Jota Pê](submarino.png) segue o perfil do [Asherah](https://en.wikipedia.org/wiki/Asherah_%28submarine%29). Seu desenho de 56 × 32 foi preservado. Na partida, a largura de referência passou de 103 para 90, com o farol e o rastro alinhados ao casco. O submarino inimigo tem 76 e o tubarão, 70. O redimensionamento é visual e mantém as colisões e as margens da simulação.
+
+| Elemento | Quadros | Animação |
+| --- | --- | --- |
+| Submarino amarelo | [12](submarino-quadros.png) | [Hélice](submarino.gif) |
+| Submarino armado | [12](submarino-inimigo-quadros.png) | [Oito níveis ao lado do tubarão](submarino-inimigo.gif) |
+| Tubarão | [20](tubarao-quadros.png) | [Nado](tubarao.gif) |
+| Navio | [12](navio-quadros.png) | [Radar](navio.gif) |
+| Malásia | [20](malasia-quadros.png) | [Nado](malasia.gif) |
+| China | [20](china-quadros.png) | [Nado](china.gif) |
+| Japão | [20](japao-quadros.png) | [Nado](japao.gif) |
+
+O submarino armado tem quilha de aço, visor vermelho móvel e duas bocas de torpedo. A pintura do casco difere do dorso e do flanco do tubarão durante todo o ciclo. O [nível 9](capturas/combate.png) retoma a primeira dupla. Em cada captura abaixo, procure os dois na mesma cena. As versões em [celular](capturas/) têm o sufixo `-celular`.
+
+| Nível | Tubarão | Submarino armado |
+| --- | --- | --- |
+| [1](capturas/nivel-1.png) e [7](capturas/nivel-7.png) | Verde-água | Lilás |
+| [2](capturas/nivel-2.png) e [6](capturas/nivel-6.png) | Dourado | Azul |
+| [3](capturas/nivel-3.png) | Rosa | Ciano |
+| [4](capturas/nivel-4.png) e [8](capturas/nivel-8.png) | Coral | Índigo |
+| [5](capturas/nivel-5.png) | Verde | Orquídea |
 
 ## Efeitos sonoros
 
@@ -33,29 +76,33 @@ O conversor verifica o SHA-256 dos nove originais antes de gravar, para evitar u
 
 ## Gerar os arquivos
 
-Na raiz, com Node.js 20.10 ou superior, dependências instaladas, Chromium do Playwright e FFmpeg com libwebp e libx264 disponíveis no PATH, execute os comandos abaixo.
+Na raiz, instale Node.js 20.10 ou superior, Git e FFmpeg com libx264 no PATH. Use os comandos abaixo para recriar a galeria a partir de uma cópia com histórico do PR.
 
 ```sh
+npm ci
+npx playwright install chromium
 node games/submare/docs/art.mjs
 node games/submare/docs/sprites.mjs
-node games/submare/docs/demo.mjs
+node games/submare/docs/capturas.mjs
+node games/submare/docs/demo.mjs --comparar
 ```
 
-Ao mudar os desenhos do submarino ou das mergulhadoras em [sprites.js](../public/js/sprites.js), rode [sprites.mjs](sprites.mjs) para atualizar os PNGs. Os [testes dos sprites](../tests/sprites.spec.js) comparam cada quadro do jogo com as imagens exportadas.
+- [art.mjs](art.mjs) gera o avatar, o ícone e a capa a partir do cenário, do título e dos sprites do jogo.
+- [sprites.mjs](sprites.mjs) exporta as folhas e os sete GIFs individuais. Os [testes](../tests/sprites.spec.js) comparam cada quadro com o respectivo PNG e verificam as cores dos dois inimigos.
+- [capturas.mjs](capturas.mjs) usa os [percursos de teste](../tests/course.js) com o teclado no Chromium. Os pares lado a lado usam os PNGs históricos já versionados em [antes](antes/).
+- [demo.mjs](demo.mjs) dirige a partida no navegador com relógio e semente reproduzíveis. Verifica seis resgates e 1.520 pontos antes de fechar o servidor local. A opção `--comparar` lê o cliente antigo com `git show` no commit `a3cc9ea3ca7d4c901483b314ac73f503b705fd92` para montar o vídeo duplo. Sem esse histórico, omita a opção para exportar a demonstração atual e os GIFs de cena.
 
-[art.mjs](art.mjs) exporta as matrizes para WebP de qualidade 94 e gera o logotipo, o ícone e o avatar. Para a capa, abre a tela inicial no Chromium e oculta os controles. O logotipo e o subtítulo são os mesmos da partida. O jogo carrega as imagens de [public/assets](../public/assets/).
-
-[demo.mjs](demo.mjs) abre um servidor de desenvolvimento temporário, joga a [sequência de seis resgates](../tests/course.js) com o teclado no Chromium, captura o navegador, fecha o contexto e codifica os quadros. O vídeo corta 1,44 s da primeira recarga e mantém a partida seguinte em velocidade normal. A gravação mostra apenas a identidade local `dev`.
-
-A [documentação do Telegram Games](https://core.telegram.org/bots/games) descreve a foto de apresentação e a animação opcional do cartão. As medidas aqui seguem o padrão do Fliperama. Confirme no diálogo de cadastro do BotFather a aceitação do formato, tamanho e duração atuais antes da publicação. O cadastro real permanece pendente.
+As capturas usam a conta local `dev`. A [documentação do Telegram Games](https://core.telegram.org/bots/games) descreve a foto de apresentação e a animação opcional do cartão. A aceitação do formato, tamanho e duração pelo BotFather e o cadastro real ainda precisam ser conferidos antes da publicação.
 
 ## Prompts das matrizes
 
+As ilustrações anteriores, geradas no ChatGPT, permanecem como referências históricas. A abertura atual e o recife são desenhados pelo jogo. Os cinco fundos antigos saíram dos arquivos servidos pelo navegador.
+
+[16 × 9](matrizes/abertura.png) · [4 × 3](matrizes/classica.png) · [Celular](matrizes/vertical.png) · [Tablet](matrizes/tablet.png) · [Recife](matrizes/recife.png)
+
 ### Jota Pê
 
-Na abertura de **Submaré · O resgate das asiáticas**, o Jota Pê leva as bandeiras do Japão, da China e da Malásia. O nome pintado no casco segue a caligrafia da foto do Asherah. O [HTML](../game.html) mantém o subtítulo separado da ilustração. Assim o texto acompanha o logotipo nos quatro formatos.
-
-O gerador de imagens do ChatGPT usou como referência o [sprite do jogo](submarino.png), a foto fornecida e as aberturas anteriores. As versões em pé usam a nova ilustração horizontal como referência para o submarino.
+Na ilustração anterior, o Jota Pê levava as bandeiras do Japão, da China e da Malásia. O nome pintado no casco seguia a caligrafia da foto do Asherah. O gerador usou como referência o [sprite do jogo](submarino.png), a foto fornecida e as aberturas anteriores. As versões em pé usaram a ilustração horizontal como referência para o submarino.
 
 #### Paisagem 16 × 9
 

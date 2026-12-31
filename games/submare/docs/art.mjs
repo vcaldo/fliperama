@@ -1,38 +1,48 @@
-import { execFileSync } from 'node:child_process'
+import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { fixture } from '../tests/fixture.js'
+import { prepare } from '../tests/play.js'
 
-const cwd = fileURLToPath(new URL('.', import.meta.url))
-const assets = '../public/assets/'
-function convert(name, output, ...options) {
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', 'matrizes/' + name + '.png',
-    ...options, '-frames:v', '1', output], { cwd, stdio: 'inherit' })
-}
-
-for (const name of ['abertura', 'classica', 'vertical', 'tablet', 'recife']) {
-  convert(name, assets + name + '.webp', '-c:v', 'libwebp', '-quality', '94', '-compression_level', '6')
-}
-convert('logo', assets + 'logo.png', '-vf', 'scale=1280:-1:flags=lanczos,setsar=1,format=rgba')
-const emblem = 'crop=920:920:697:0,scale='
-convert('abertura', assets + 'icone.png', '-vf', emblem + '96:96:flags=lanczos,setsar=1')
-convert('abertura', 'avatar.png', '-vf', emblem + '1024:1024:flags=lanczos,setsar=1')
-
-// Use the same logo, subtitle and typeface as the actual title screen.
 const app = await fixture({ dev: true })
 let browser
 try {
   browser = await chromium.launch()
-  const page = await browser.newPage({ viewport: { width: 640, height: 360 }, reducedMotion: 'reduce' })
+  const page = await browser.newPage({ viewport: { width: 640, height: 360 } })
+  await prepare(page)
   await page.goto(app.url)
   await page.waitForSelector('#start:enabled')
-  await page.evaluate(async () => {
+  await page.evaluate(() => document.fonts.ready)
+  await page.clock.fastForward(2240)
+  const files = await page.evaluate(async () => {
+    const { sprites } = await import('./js/sprites.js')
+    const { landscape } = await import('./js/bay.js')
+    const art = sprites()
     for (const el of document.querySelectorAll('.top, .actions')) el.hidden = true
-    const menu = document.querySelector('.menu')
-    menu.style.width = '41%'
-    menu.style.padding = '0'
-    await document.fonts.ready
+    // Freeze the title and use the space beneath it for the three swimmers.
+    const cover = document.querySelector('#scene').getContext('2d')
+    cover.setTransform(1, 0, 0, 1, 0, 0)
+    cover.imageSmoothingEnabled = false
+    art.divers.forEach((frames, i) => {
+      cover.drawImage(frames[3 + i * 6], 119 + 116 * i, 191 + (i % 2) * 24, 132, 132)
+    })
+    const background = landscape(1, 0).draw(1)
+    function emblem(size) {
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = size
+      const g = canvas.getContext('2d')
+      g.imageSmoothingEnabled = false
+      g.drawImage(background, 0, 0, size, size)
+      g.translate(size / 2, size / 2)
+      const unit = size === 96 ? 1.5 : 17
+      g.drawImage(art.sub[3], -28 * unit, -16 * unit, 56 * unit, 32 * unit)
+      return canvas.toDataURL().split(',')[1]
+    }
+    return { 'avatar.png': emblem(1024), '../public/assets/icone.png': emblem(96) }
   })
+  for (const [file, data] of Object.entries(files)) {
+    await writeFile(new URL(file, import.meta.url), data, 'base64')
+  }
   await page.screenshot({ path: fileURLToPath(new URL('capa.png', import.meta.url)) })
 } finally {
   await browser?.close()

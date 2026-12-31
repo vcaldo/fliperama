@@ -1,4 +1,4 @@
-import { AIR, CREW, SURFACE } from './dive.js'
+import { refresh } from './hud.js'
 import { run } from './clock.js'
 import { renderer } from './renderer.js'
 import { controls } from './controls.js'
@@ -7,8 +7,9 @@ import { soundButtons } from './sound.js'
 const $ = selector => document.querySelector(selector)
 const home = $('#home'), game = $('#game'), paused = $('#paused'), board = $('#board'), result = $('#result')
 const start = $('#start'), status = $('#status')
-const hud = Object.fromEntries([...$('#hud').querySelectorAll('[id]'), $('#region'), $('#hint')].map(e => [e.id, e]))
-const hearts = document.querySelectorAll('.lives svg')
+const scene = $('#scene'), viewport = $('#viewport')
+const description = scene.getAttribute('aria-label')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const audio = soundButtons()
 const hands = controls({ active: () => running, pause, beforeChange: () => advance(performance.now()) })
 let view, current, running = false, callback, lastFraction = 0
@@ -29,41 +30,6 @@ async function identify() {
   if (code !== null) await request('session', { code })
   const { name } = await request('session')
   $('#name').textContent = name
-}
-
-function text(el, value) {
-  if (el.textContent !== value) el.textContent = value
-}
-
-function hint(s) {
-  if (s.phase === 'explosion') return {
-    empty: 'Voltou sem mergulhadoras', air: 'Faltou oxigênio', crash: 'Submarino atingido',
-  }[s.cause]
-  if (s.phase === 'deliver') return s.air ? 'Tripulação completa' : 'Desembarcando'
-  if (s.phase === 'fill' || s.sub.y === SURFACE) return 'Volte com seis a bordo'
-  if (s.aboard === CREW) return 'Tripulação completa'
-  if (s.air <= AIR / 4) return 'Pouco oxigênio!'
-  return s.lanes.some(lane => lane.diver.active) ? 'Siga as setas verdes' : 'Abra caminho a tiros'
-}
-
-function refresh(s) {
-  text(hud.stage, String(s.level + 1))
-  text(hud.score, String(s.score).padStart(6, '0'))
-  text(hud.crew, s.aboard + '/' + CREW)
-  text(hud.rescued, String(s.rescued))
-  text(hud.air, Math.ceil(s.air / AIR * 100) + '%')
-  text(hud.region, ['Baía Azul', 'Arcos de Coral', 'Fossa Lunar'][s.level % 3])
-  text(hud.hint, hint(s))
-  hud.level.style.transform = 'scaleX(' + s.air / AIR + ')'
-  $('.oxygen').classList.toggle('low', s.phase === 'active' && s.air <= AIR / 4)
-  const reserves = Math.max(0, s.reserves)
-  const lives = reserves + (reserves === 1 ? ' vida extra' : ' vidas extras')
-  if (hearts[0].parentNode.getAttribute('aria-label') !== lives) {
-    hearts[0].parentNode.setAttribute('aria-label', lives)
-    hearts.forEach((heart, i) => heart.classList.toggle('lost', i >= reserves))
-    hud.extra.hidden = reserves <= 3
-    if (reserves > 3) text(hud.extra, '+' + (reserves - 3))
-  }
 }
 
 function event(kind, target, value) {
@@ -91,10 +57,21 @@ function draw(ms) {
   else callback = requestAnimationFrame(draw)
 }
 
+let entered
+function animateHome(ms) {
+  // A resize can run after the timestamp sampled for this animation frame.
+  view.opening(Math.max(0, ms - entered) / 1000)
+  if (!reduced.matches) callback = requestAnimationFrame(animateHome)
+}
+
 function resize() {
-  if (game.hidden || !view) return
-  view.resize()
-  view.paint(current.state, lastFraction)
+  if (!view) return
+  view.resize(game.hidden)
+  if (game.hidden) {
+    cancelAnimationFrame(callback)
+    entered = performance.now()
+    animateHome(entered)
+  } else view.paint(current.state, lastFraction)
 }
 
 function play() {
@@ -103,7 +80,10 @@ function play() {
   if (result.open) result.close()
   hands.clear()
   current = run(crypto.getRandomValues(new Uint32Array(1))[0])
-  view.reset()
+  cancelAnimationFrame(callback)
+  viewport.append(scene)
+  scene.setAttribute('aria-label', 'Pilote o submarino amarelo, recolha as mergulhadoras com a seta verde e suba com seis a bordo.')
+  view.reset(!game.hidden)
   home.hidden = true
   game.hidden = false
   start.blur()
@@ -141,6 +121,9 @@ function goHome() {
   home.hidden = false
   game.hidden = true
   current = undefined
+  home.prepend(scene)
+  scene.setAttribute('aria-label', description)
+  resize()
   start.focus({ preventScroll: true })
 }
 
@@ -204,15 +187,6 @@ async function showBoard() {
   }
 }
 
-for (let i = 0; i < 19; i++) {
-  const b = document.createElement('i')
-  b.style.left = (i * 43.7) % 98 + '%'
-  b.style.setProperty('--size', (i % 6) * 2 + 5 + 'px')
-  b.style.setProperty('--speed', (i % 8) + 8 + 's')
-  b.style.setProperty('--delay', -(i * 13.41 % 19) + 's')
-  $('#bubbles').append(b)
-}
-
 if (document.fullscreenEnabled) {
   $('#fullscreen').hidden = false
   $('#fullscreen').onclick = () => {
@@ -244,13 +218,21 @@ window.addEventListener('hashchange', () => { if (location.hash) location.reload
 window.addEventListener('blur', pause)
 window.addEventListener('pagehide', pause)
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
-new ResizeObserver(resize).observe($('#viewport'))
+const observer = new ResizeObserver(resize)
+observer.observe(viewport)
+observer.observe(home)
+reduced.addEventListener('change', resize)
 
-const reef = new Image()
-reef.src = 'assets/recife.webp'
+async function showBay() {
+  view = renderer(scene)
+  resize()
+  await Promise.all([$('#logo').decode(), document.fonts.load('24px Jersey')])
+}
+
 try {
-  await Promise.all([identify(), reef.decode(), document.fonts.load('24px Jersey')])
-  view = renderer($('canvas'), reef)
+  // The bay can already animate during the session exchange. Only a
+  // successful exchange and loaded title enable the first dive.
+  await Promise.all([identify(), showBay()])
   start.disabled = false
 } catch (error) {
   $('#load-error').hidden = false
