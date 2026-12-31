@@ -238,6 +238,10 @@ test('a dica só indica setas quando há mergulhadoras no mar', async ({ page })
 
 test('a partida pilotada resgata seis, recebe o bônus e entra no nível seguinte', async ({ page }) => {
   await open(page)
+  // The 60 fps recording shows its last title frame at 3,983 ms.
+  const titleMs = 3983
+  expect(await page.evaluate(() => performance.now())).toBe(0)
+  await page.clock.fastForward(titleMs)
   await page.click('#start')
   const fly = pilot(page)
   // Input changes a few milliseconds after a paint. Assign the preceding
@@ -249,6 +253,12 @@ test('a partida pilotada resgata seis, recebe o bônus e entra no nível seguint
   await expect(page.locator('#hint')).toHaveText('Siga as setas verdes')
   await expect(page.locator('#crew')).toHaveText('1/6')
   await expect(page.locator('#score')).toHaveText('000020')
+  // At tick 369 the pilot changes direction 4 ms into a 17 ms frame.
+  // Check that the paint includes the remaining 13 ms.
+  await fly(5900)
+  await page.evaluate(() => { requestAnimationFrame(ms => { window.paintedAt = ms }) })
+  await fly(5917)
+  expect(await page.evaluate(() => window.paintedAt)).toBe(titleMs + 5917)
   await fly(535 * 16)
   await expect(page.locator('.aboard')).toHaveClass(/full/)
   await expect(page.locator('#crew')).toHaveText('6/6')

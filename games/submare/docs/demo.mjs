@@ -45,6 +45,15 @@ async function record(name, route, rate, count, offset = 0) {
       await Promise.all([...document.images].map(img => img.decode()))
       await document.fonts.ready
     })
+    // The old title runs CSS animations on a separate compositor clock.
+    // Wait until all bubbles are paused before sampling the first frame.
+    const bubbles = name === 'antes' && await page.evaluateHandle(async () => {
+      const animations = document.querySelector('#bubbles').getAnimations({ subtree: true })
+      for (const animation of animations) animation.pause()
+      await Promise.all(animations.map(animation => animation.ready))
+      return animations
+    })
+    if (bubbles) assert.equal(await bubbles.evaluate(animations => animations.length), 19)
     const fly = pilot(page, route.inputs)
     const start = route === course ? intro * rate : 0
     const ms = i => Math.round(i * 1000 / rate)
@@ -52,6 +61,11 @@ async function record(name, route, rate, count, offset = 0) {
       if (i === start) await page.click('#start')
       if (i >= start) await fly(offset + ms(i - start))
       else if (i) await page.clock.fastForward(ms(i) - ms(i - 1))
+      if (bubbles && i < start) {
+        await bubbles.evaluate((animations, time) => {
+          for (const animation of animations) animation.currentTime = time
+        }, ms(i))
+      }
       if (route === course && i === start + 8 * rate) assert.equal(await page.textContent('#crew'), '5/6')
       if (route === course && i === start + 8.5 * rate) assert.equal(await page.textContent('#crew'), '6/6')
       await page.screenshot({ path: frame(name, i) })

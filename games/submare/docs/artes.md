@@ -94,6 +94,8 @@ node games/submare/docs/demo.mjs --comparar
 - [capturas.mjs](capturas.mjs) usa os [percursos de teste](../tests/course.js) com o teclado no Chromium. Os pares lado a lado usam os PNGs históricos já versionados em [antes](antes/).
 - [demo.mjs](demo.mjs) dirige a partida no navegador com relógio e semente reproduzíveis. Verifica seis resgates e 1.520 pontos antes de fechar o servidor local. A opção `--comparar` lê o cliente antigo com `git show` no commit `a3cc9ea3ca7d4c901483b314ac73f503b705fd92` para montar o vídeo duplo. Sem esse histórico, omita a opção para exportar a demonstração atual e os GIFs de cena.
 
+O [piloto das capturas](../tests/play.js) pausa o relógio do navegador antes da navegação. Assim, a animação começa no mesmo instante a cada gravação. O [teste da partida](../tests/game.spec.js) confere a virada no passo 369, quando uma troca de direção divide um quadro de 17 ms em dois intervalos de 4 e 13 ms. Na comparação em vídeo, o gerador sincroniza as 19 bolhas animadas por CSS da abertura anterior com o tempo de cada quadro.
+
 As capturas usam a conta local `dev`. A [documentação do Telegram Games](https://core.telegram.org/bots/games) descreve a foto de apresentação e a animação opcional do cartão. A aceitação do formato, tamanho e duração pelo BotFather e o cadastro real ainda precisam ser conferidos antes da publicação.
 
 ## Prompts das matrizes

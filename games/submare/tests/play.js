@@ -5,9 +5,9 @@ const keys = [[LEFT, 'ArrowLeft'], [RIGHT, 'ArrowRight'], [UP, 'ArrowUp'], [DOWN
 
 // Only control the clock and the initial seed. Drive the real page with keys.
 export async function prepare(page, seed = course.seed) {
-  const time = Date.now()
-  await page.clock.install({ time })
-  await page.clock.pauseAt(time + 1000)
+  // Pause in one operation before navigation. Separate install and pause
+  // calls leave a variable offset on the 16 ms animation frame grid.
+  await page.clock.pauseAt(Date.now() + 1000)
   await page.addInitScript(setSeed, seed)
 }
 
